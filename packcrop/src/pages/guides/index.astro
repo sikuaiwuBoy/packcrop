@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+
+const categories = [
+  {
+    name: 'Thermal Printing & Daily Fulfillment',
+    guides: [
+      {
+        href: '/guides/thermal-printer-setup',
+        title: 'Thermal Printer Setup Guide (4×6 & DPI)',
+        summary: 'Fix blurry barcodes, MediaBox clipping, and driver scaling for Rollo, Munbyn, Zebra, and Brother.',
+      },
+      {
+        href: '/guides/poshmark-ebay-etsy-thermal-workflow',
+        title: 'Poshmark, eBay & Etsy 4×6 Thermal Workflow',
+        summary: 'Batch-crop mixed marketplace PDFs, strip packing slips, and cut dispatch time in half.',
+      },
+      {
+        href: '/guides/ecommerce-packing-station-checklist',
+        title: 'E-Commerce Packing Station Checklist',
+        summary: 'Printers, fanfold labels, scales, tape dispensers, and zero-waste sticker habits for small teams.',
+      },
+    ],
+  },
+  {
+    name: 'Amazon FBA & Barcodes',
+    guides: [
+      {
+        href: '/guides/amazon-fba-label-requirements',
+        title: 'Amazon FBA Label Requirements Guide',
+        summary: 'FNSKU 30-up / 24-up sheets, 4×6 outer carton labels, and Amazon 25″ / 50 lb box limits.',
+      },
+      {
+        href: '/guides/fnsku-vs-upc-barcode-labels',
+        title: 'FNSKU vs UPC vs EAN-13 Barcode Labels',
+        summary: 'Choose the right symbology, check-digit rule, and thermal roll size for FBA, WMS, and retail.',
+      },
+    ],
+  },
+  {
+    name: 'ZPL & Label Automation',
+    guides: [
+      {
+        href: '/guides/zpl-printing-and-conversion-guide',
+        title: 'ZPL II Printing & Local Conversion Guide',
+        summary: 'Understand 203 vs 300 DPI dot density, ^PW/^LL commands, and private browser-local ZPL-to-PDF conversion.',
+      },
+    ],
+  },
+  {
+    name: 'Packaging & Dimensional Weight',
+    guides: [
+      {
+        href: '/guides/dimensional-weight-guide',
+        title: '2026 Dimensional Weight Divisors Guide',
+        summary: 'Side-by-side comparison of UPS/FedEx 139, USPS 166 (1 ft³ threshold), and DHL 5,000 rules.',
+      },
+      {
+        href: '/guides/how-to-avoid-carrier-dim-weight-surcharges',
+        title: 'How to Avoid Carrier Dim-Weight Surcharges',
+        summary: 'Practical box-resizing, poly-mailer switching, and rounding fixes that cut shipping bills 10–30%.',
+      },
+      {
+        href: '/guides/packaging-dieline-guide',
+        title: 'Packaging Dieline Prep Guide',
+        summary: 'Cut vs crease lines, 3–5 mm bleed margins, board thickness (GSM / E-flute / B-flute), and FEFCO codes.',
+      },
+      {
+        href: '/guides/print-ready-packaging-dielines-dxf-svg',
+        title: 'Print-Ready Dielines: SVG vs PDF vs AutoCAD DXF',
+        summary: 'Pick the right 1:1 vector format for Illustrator, laser die-cutters, factories, and sample proofers.',
+      },
+    ],
+  },
+];
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'PackCrop Seller Shipping, Barcode & Packaging Guides',
+  url: `${siteOrigin}/guides`,
+  description:
+    'Ten practical reference guides covering 4x6 thermal printing, ZPL II conversion, Amazon FBA FNSKU barcodes, carrier dim-weight math, and CAD packaging dielines.',
+};
+---
+
+<BaseLayout
+  title="Shipping Label, ZPL, FBA Barcode & Packaging Guides (10 Free) | PackCrop"
+  description="Practical e-commerce fulfillment guides covering 4×6 thermal printers, ZPL to PDF conversion, FNSKU vs UPC barcodes, 2026 dim-weight surcharges, and SVG/DXF dielines."
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Reference Library</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      E-Commerce Fulfillment &amp; Packaging Guides
+    </h1>
+    <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+      Ten field-tested operational manuals written for solo sellers, prep centers, and small brands
+      running daily 4×6 thermal printing, FBA prep, ZPL workflows, and custom box production.
+    </p>
+
+    <div class="mt-10 space-y-10">
+      {categories.map((cat) => (
+        <section>
+          <h2 class="text-lg font-bold text-slate-900">{cat.name}</h2>
+          <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {cat.guides.map((g) => (
+              <a
+                href={g.href}
+                class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-orange-400 hover:shadow-md"
+              >
+                <span class="text-[10px] font-bold uppercase tracking-wider text-orange-700">
+                  Guide
+                </span>
+                <h3 class="mt-1 text-base font-bold text-slate-900 group-hover:text-orange-700">
+                  {g.title}
+                </h3>
+                <p class="mt-2 text-xs leading-relaxed text-slate-600">{g.summary}</p>
+                <span class="mt-3 inline-flex text-xs font-semibold text-orange-600">
+                  Read guide →
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <GearRecommendations />
+  </div>
+</BaseLayout>

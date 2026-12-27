@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import {
   MM_TO_PT,
+  dielineToDxf,
   dielineToPdf,
   dielineToSvg,
   generateDieline,
@@ -60,6 +61,15 @@ describe('parametric packaging dieline engine', () => {
       const { width, height } = doc.getPage(0).getSize();
       expect(width).toBeCloseTo(geom.sheetWidthMm * MM_TO_PT, 1);
       expect(height).toBeCloseTo(geom.sheetHeightMm * MM_TO_PT, 1);
+
+      const dxf = dielineToDxf(geom, input);
+      expect(dxf).toContain('AC1009');
+      expect(dxf).toContain('LAYER');
+      expect(dxf).toContain('\nCUT\n');
+      expect(dxf).toContain('\nCREASE\n');
+      expect(dxf).toContain('\nBLEED\n');
+      expect(dxf).toContain('\nLINE\n');
+      expect(dxf.trim().endsWith('EOF')).toBe(true);
     });
   }
 });

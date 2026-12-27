@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Small E-Commerce Packing Station Setup Checklist',
+  url: `${siteOrigin}/guides/ecommerce-packing-station-checklist`,
+  author: { '@type': 'Organization', name: 'PackCrop' },
+  publisher: { '@type': 'Organization', name: 'PackCrop' },
+};
+---
+
+<BaseLayout
+  title="E-Commerce Packing Station Setup Checklist (Solo to 100 Orders/Day) | PackCrop"
+  description="Practical home and warehouse packing station checklist: 4×6 thermal printers, fanfold label stock, shipping scales, tape guns, and zero-waste barcode workflows."
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <nav class="mb-4 flex items-center gap-2 text-xs text-slate-500">
+      <a href="/" class="hover:text-orange-600">Home</a>
+      <span>/</span>
+      <a href="/guides" class="hover:text-orange-600">Guides</a>
+      <span>/</span>
+      <span class="font-semibold text-slate-800">Packing Station Checklist</span>
+    </nav>
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Operations</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      E-Commerce Packing Station Setup Checklist
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Whether you ship 5 orders a week from a spare desk or 150 parcels a day from a garage unit,
+      arranging your packing bench left-to-right (Pick → Pack → Weigh → Label → Dispatch) cuts
+      order-handling time dramatically without buying expensive warehouse software.
+    </p>
+
+    <section class="mt-8 grid gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 class="text-base font-bold text-slate-900">Essential Hardware</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600">
+          <li>4×6″ Direct Thermal Printer (USB or Bluetooth; 203 or 300 DPI)</li>
+          <li>Digital parcel scale rated to at least 50–86 lb (0.1 oz precision)</li>
+          <li>Heavy-duty ergonomic 2″ or 3″ packing tape dispenser</li>
+          <li>Retractable box knife + carton sizer/scorer for dim-weight trimming</li>
+          <li>Flexible steel ruler or yardstick attached flat to bench edge</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 class="text-base font-bold text-slate-900">Labels &amp; Consumables</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600">
+          <li>4×6″ perforated fanfold thermal labels (lays flat, no curling)</li>
+          <li>2.25×1.25″ thermal stickers for Amazon FNSKU / SKU labeling</li>
+          <li>Avery 5160 30-up sheets (reused via partial-sheet skipping)</li>
+          <li>3 core box sizes + poly mailers matching your top 80% SKUs</li>
+          <li>Tamper-evident kraft tape or fragile/battery warning stickers</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+      <h2 class="text-xl font-bold text-slate-900">Zero-Cost Browser Bookmark Folder</h2>
+      <p class="text-sm text-slate-600">
+        Pin these PackCrop tools to your shipping computer’s bookmark bar — they work even if shop
+        Wi-Fi drops briefly during peak dispatch:
+      </p>
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="/crop" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-800 hover:bg-orange-50 hover:text-orange-800">4×6 Label Cropper</a>
+        <a href="/sticker-sheet" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-800 hover:bg-orange-50 hover:text-orange-800">Sticker Sheet Saver</a>
+        <a href="/fba-splitter" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-800 hover:bg-orange-50 hover:text-orange-800">FBA 30-Up Splitter</a>
+        <a href="/zpl-viewer" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-800 hover:bg-orange-50 hover:text-orange-800">ZPL Viewer</a>
+        <a href="/barcode-generator" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-800 hover:bg-orange-50 hover:text-orange-800">Barcode Generator</a>
+        <a href="/box-packer" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-800 hover:bg-orange-50 hover:text-orange-800">Box &amp; Dim-Weight</a>
+      </div>
+    </section>
+
+    <AdSlot slotKey="inGuide" />
+    <GearRecommendations />
+  </article>
+</BaseLayout>

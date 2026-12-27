@@ -15,14 +15,18 @@ const path = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const navLinks = [
-  { href: '/crop', label: 'Label Cropper' },
-  { href: '/sticker-sheet', label: 'Sticker Saver' },
-  { href: '/fba-splitter', label: 'FBA Splitter' },
-  { href: '/box-packer', label: 'Box Packer' },
-  { href: '/box-dieline', label: 'Box Dieline' },
-  { href: '/guides/thermal-printer-setup', label: 'Guides' },
+  { href: '/crop', label: 'Crop' },
+  { href: '/sticker-sheet', label: 'Stickers' },
+  { href: '/fba-splitter', label: 'FBA' },
+  { href: '/zpl-viewer', label: 'ZPL' },
+  { href: '/barcode-generator', label: 'Barcodes' },
+  { href: '/box-packer', label: 'Packer' },
+  { href: '/box-dieline', label: 'Dieline' },
+  { href: '/guides', label: 'Guides' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isNavActive = (href: string) =>
+  currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
 <!doctype html>
@@ -70,15 +74,13 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
           </div>
         </a>
 
-        <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
           {navLinks.map((link) => {
-            const isActive =
-              currentPath === link.href ||
-              (link.href === '/crop' && currentPath.startsWith('/crop/'));
+            const isActive = isNavActive(link.href);
             return (
               <a
                 href={link.href}
-                class={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                class={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition xl:px-3 ${
                   isActive
                     ? 'bg-slate-900 text-white'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -91,7 +93,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
         </nav>
 
         <div class="flex shrink-0 items-center gap-2">
-          <span class="hidden shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 sm:inline-flex">
+          <span class="hidden shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 xl:inline-flex">
             <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
             Works Offline
           </span>
@@ -107,9 +109,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
       <!-- Mobile Scrollable Sub-Nav -->
       <div class="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 lg:hidden">
         {navLinks.map((link) => {
-          const isActive =
-            currentPath === link.href ||
-            (link.href === '/crop' && currentPath.startsWith('/crop/'));
+          const isActive = isNavActive(link.href);
           return (
             <a
               href={link.href}
@@ -147,8 +147,10 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               <li><a href="/crop" class="hover:text-orange-600">Thermal Label Cropper</a></li>
               <li><a href="/sticker-sheet" class="hover:text-orange-600">Partial Sticker Sheet Saver</a></li>
               <li><a href="/fba-splitter" class="hover:text-orange-600">FBA 30-Up → Thermal Splitter</a></li>
-              <li><a href="/box-packer" class="hover:text-orange-600">3D Box & Dim-Weight Calculator</a></li>
-              <li><a href="/box-dieline" class="hover:text-orange-600">3D Box Dieline Generator</a></li>
+              <li><a href="/zpl-viewer" class="hover:text-orange-600">Local ZPL Viewer &amp; PDF</a></li>
+              <li><a href="/barcode-generator" class="hover:text-orange-600">Bulk Barcode &amp; FNSKU</a></li>
+              <li><a href="/box-packer" class="hover:text-orange-600">3D Box &amp; Dim-Weight Calculator</a></li>
+              <li><a href="/box-dieline" class="hover:text-orange-600">3D Box Dieline (SVG/PDF/DXF)</a></li>
             </ul>
           </div>
           <div>
@@ -161,12 +163,13 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
             </ul>
           </div>
           <div>
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Trust & Resources</h3>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Trust &amp; Resources</h3>
             <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li><a href="/guides" class="hover:text-orange-600 font-semibold text-slate-800">All 10 Seller Guides</a></li>
               <li><a href="/guides/thermal-printer-setup" class="hover:text-orange-600">Thermal Printer Setup Guide</a></li>
+              <li><a href="/guides/zpl-printing-and-conversion-guide" class="hover:text-orange-600">ZPL II Conversion Guide</a></li>
+              <li><a href="/guides/fnsku-vs-upc-barcode-labels" class="hover:text-orange-600">FNSKU vs UPC Guide</a></li>
               <li><a href="/guides/dimensional-weight-guide" class="hover:text-orange-600">2026 Dim-Weight Guide</a></li>
-              <li><a href="/guides/amazon-fba-label-requirements" class="hover:text-orange-600">Amazon FBA Label Guide</a></li>
-              <li><a href="/guides/packaging-dieline-guide" class="hover:text-orange-600">Packaging Dieline Guide</a></li>
               <li><a href="/privacy" class="hover:text-orange-600">Privacy Policy (Zero Upload)</a></li>
               <li><a href="/about" class="hover:text-orange-600">About PackCrop</a></li>
               <li><a href="/terms" class="hover:text-orange-600">Terms of Use</a></li>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How to Avoid Carrier Dimensional Weight Surcharges in 2026',
+  url: `${siteOrigin}/guides/how-to-avoid-carrier-dim-weight-surcharges`,
+  author: { '@type': 'Organization', name: 'PackCrop' },
+  publisher: { '@type': 'Organization', name: 'PackCrop' },
+};
+---
+
+<BaseLayout
+  title="How to Avoid Carrier Dim-Weight Surcharges (2026 Playbook) | PackCrop"
+  description="Cut UPS, FedEx, USPS, and DHL dimensional weight adjustments by 10–30% using right-sized cartons, 1-inch rounding discipline, and the USPS 1,728 in³ exemption."
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <nav class="mb-4 flex items-center gap-2 text-xs text-slate-500">
+      <a href="/" class="hover:text-orange-600">Home</a>
+      <span>/</span>
+      <a href="/guides" class="hover:text-orange-600">Guides</a>
+      <span>/</span>
+      <span class="font-semibold text-slate-800">Avoid Dim-Weight Surcharges</span>
+    </nav>
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Shipping Cost Control</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      How to Avoid Carrier Dim-Weight Surcharges (2026)
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Post-shipment carrier billing adjustments happen when an automated laser dimensioner measures
+      a box slightly larger than what was entered at label creation. Five simple packing habits
+      eliminate almost all surprise dim-weight fees.
+    </p>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Five High-Impact Tactics</h2>
+      <div class="space-y-3 text-sm leading-relaxed text-slate-600">
+        <p><strong>1. Exploit the USPS 1 Cubic Foot Threshold (1,728 in³):</strong> Packages measuring <code>12×12×12″</code> or less skip USPS dim weight entirely. Shrinking a <code>13×12×12″</code> box (1,872 in³) by just one inch immediately drops a 12 lb billed parcel back down to actual scale weight.</p>
+        <p><strong>2. Always Measure Outside Dimensions &amp; Round Up:</strong> Carrier conveyors scan the widest bulging point including tape seams. Round <code>12.2″</code> up to <code>13″</code> before buying the label so your bill never gets re-rated plus an adjustment fee.</p>
+        <p><strong>3. Replace Over-Sized Boxes with Rigid Mailers or Poly Mailers:</strong> Soft goods (apparel, plush, blankets) lose up to 40% in billed weight when moved from corrugated boxes into snug poly mailers.</p>
+        <p><strong>4. Keep a Tight 3-Size Box Inventory:</strong> Instead of stuffing every item into a giant <code>14×10×8″</code> box full of air pillows, stock one small mailer, one mid carton, and one telescoping box-slicer tool.</p>
+        <p><strong>5. Watch the 48-Inch &amp; 50 lb Cliffs:</strong> UPS and FedEx trigger steep Additional Handling fees once the longest side exceeds 48″, the second-longest side exceeds 30″, or actual weight passes 50 lb.</p>
+      </div>
+    </section>
+
+    <AdSlot slotKey="inGuide" />
+
+    <section class="mt-8 rounded-2xl border border-orange-200 bg-orange-50/60 p-6">
+      <h2 class="text-lg font-bold text-slate-900">Check Billable Weight Before Printing</h2>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a href="/box-packer" class="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700">
+          3D Box &amp; Dim-Weight Calculator
+        </a>
+        <a href="/guides/dimensional-weight-guide" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          2026 Divisors Reference
+        </a>
+      </div>
+    </section>
+
+    <GearRecommendations />
+  </article>
+</BaseLayout>

@@ -616,3 +616,98 @@ export async function dielineToPdf(
 
   return doc.save({ useObjectStreams: true });
 }
+
+/**
+ * Exports exact 1:1 millimeter AutoCAD R12 (AC1009) ASCII DXF with separate
+ * CUT, CREASE, BLEED, and LABELS layers for laser/die-cutters and CAD software.
+ */
+export function dielineToDxf(geom: DielineGeometry, input: DielineInput): string {
+  const lines: string[] = [
+    '999',
+    `PackCrop 1:1 Dieline - ${input.style} (${geom.boundingWidthMm}x${geom.boundingHeightMm} mm)`,
+    '0', 'SECTION',
+    '2', 'HEADER',
+    '9', '$ACADVER',
+    '1', 'AC1009',
+    '9', '$INSUNITS',
+    '70', '4',
+    '9', '$EXTMIN',
+    '10', '0.0',
+    '20', '0.0',
+    '30', '0.0',
+    '9', '$EXTMAX',
+    '10', String(geom.sheetWidthMm),
+    '20', String(geom.sheetHeightMm),
+    '30', '0.0',
+    '0', 'ENDSEC',
+    '0', 'SECTION',
+    '2', 'TABLES',
+    '0', 'TABLE',
+    '2', 'LTYPE',
+    '70', '2',
+    '0', 'LTYPE',
+    '2', 'CONTINUOUS',
+    '70', '0',
+    '3', 'Solid line',
+    '72', '65',
+    '73', '0',
+    '40', '0.0',
+    '0', 'LTYPE',
+    '2', 'DASHED',
+    '70', '0',
+    '3', 'Dashed crease/bleed line',
+    '72', '65',
+    '73', '2',
+    '40', '5.0',
+    '49', '3.0',
+    '49', '-2.0',
+    '0', 'ENDTAB',
+    '0', 'TABLE',
+    '2', 'LAYER',
+    '70', '4',
+    '0', 'LAYER', '2', 'CUT', '70', '0', '62', '1', '6', 'CONTINUOUS',
+    '0', 'LAYER', '2', 'CREASE', '70', '0', '62', '5', '6', 'DASHED',
+    '0', 'LAYER', '2', 'BLEED', '70', '0', '62', '3', '6', 'DASHED',
+    '0', 'LAYER', '2', 'LABELS', '70', '0', '62', '8', '6', 'CONTINUOUS',
+    '0', 'ENDTAB',
+    '0', 'ENDSEC',
+    '0', 'SECTION',
+    '2', 'ENTITIES',
+  ];
+
+  const layerFor = (kind: DielineSegment['kind']) =>
+    kind === 'cut' ? 'CUT' : kind === 'crease' ? 'CREASE' : 'BLEED';
+
+  for (const s of geom.segments) {
+    const y1 = r2(geom.sheetHeightMm - s.y1);
+    const y2 = r2(geom.sheetHeightMm - s.y2);
+    lines.push(
+      '0', 'LINE',
+      '8', layerFor(s.kind),
+      '10', String(s.x1),
+      '20', String(y1),
+      '30', '0.0',
+      '11', String(s.x2),
+      '21', String(y2),
+      '31', '0.0'
+    );
+  }
+
+  for (const p of geom.panels) {
+    const cx = r2(p.x + p.w / 2);
+    const cy = r2(geom.sheetHeightMm - (p.y + p.h / 2));
+    const h = r2(Math.max(3, Math.min(8, Math.min(p.w, p.h) * 0.14)));
+    lines.push(
+      '0', 'TEXT',
+      '8', 'LABELS',
+      '10', String(cx),
+      '20', String(cy),
+      '30', '0.0',
+      '40', String(h),
+      '1', p.label
+    );
+  }
+
+  lines.push('0', 'ENDSEC', '0', 'EOF', '');
+  return lines.join('\n');
+}

@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BarcodeGeneratorApp from '../../components/BarcodeGeneratorApp';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+import { BARCODE_PAGES } from '../../data/barcodePages';
+
+const faqs = [
+  {
+    q: 'Are generated barcodes sharp enough for Amazon FBA and retail scanners?',
+    a: 'Yes. Every barcode is drawn directly as mathematical vector rectangles inside the exported PDF (never blurry screenshots), maintaining full ISO/IEC 15417 and GS1 quiet zones at 203, 300, or 600 DPI.',
+  },
+  {
+    q: 'Can I generate hundreds of different barcodes at once from a CSV?',
+    a: 'Yes. Switch to Batch CSV mode and paste Code, Title, Note, Qty lines from Excel or Google Sheets (up to 1,000 labels per PDF).',
+  },
+  {
+    q: 'Can I print barcodes onto partially used Avery 5160 sheets?',
+    a: 'Yes. When a sheet layout (Avery 5160 30-Up or A4 24-Up) is selected, click any peeled slots on Sheet 1 to skip them — overflow labels flow automatically onto fresh sheets.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'PackCrop Free Bulk Thermal Barcode & FNSKU Generator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web Browser (100% Local)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Free Bulk Barcode & FNSKU Label Generator (Thermal & 30-Up PDF) | PackCrop"
+  description="Generate crisp vector Code 128B (Amazon FNSKU), Code 39 warehouse bins, UPC-A & EAN-13 barcode PDFs from CSV. Export to 2.25×1.25″ rolls or partial Avery 5160 sheets."
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div class="mb-8 max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-wider text-orange-600">
+        100% Local Vector Barcodes
+      </p>
+      <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Bulk Thermal Barcode &amp; FNSKU Generator
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600">
+        Build razor-sharp vector{' '}<strong>Code 128B</strong>,{' '}<strong>Code 39</strong>,{' '}
+        <strong>UPC-A</strong>, and{' '}<strong>EAN-13</strong> labels individually or straight from
+        CSV — formatted for thermal rolls or partial Avery 5160 / A4 24-up sticker sheets.
+      </p>
+    </div>
+
+    <BarcodeGeneratorApp client:load />
+
+    <AdSlot slotKey="belowTool" />
+
+    <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Dedicated Barcode Workflows</h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        {BARCODE_PAGES.map((p) => (
+          <a
+            href={`/barcode-generator/${p.slug}`}
+            class="rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-orange-400 hover:bg-orange-50/40"
+          >
+            <div class="text-[10px] font-bold uppercase tracking-wider text-orange-700">
+              {p.badge}
+            </div>
+            <div class="mt-1 text-sm font-bold text-slate-900">{p.shortName}</div>
+            <div class="mt-1 text-xs text-slate-500">
+              Preset: {p.symbology.toUpperCase()} • {p.format}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="mt-4 divide-y divide-slate-100">
+        {faqs.map((item) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <h3 class="text-sm font-semibold text-slate-900">{item.q}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <GearRecommendations />
+  </div>
+</BaseLayout>

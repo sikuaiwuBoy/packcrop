@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import {
+  dielineToDxf,
   dielineToPdf,
   dielineToSvg,
   generateDieline,
@@ -374,6 +375,19 @@ export default function BoxDielineApp({
     }
   };
 
+  const handleDownloadDxf = () => {
+    const dxf = dielineToDxf(geom, input);
+    const blob = new Blob([dxf], { type: 'application/dxf;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `packcrop-${style}-${lengthMm}x${widthMm}x${heightMm}mm.dxf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
+
   const applyPreset = (p: (typeof QUICK_PRESETS)[number]) => {
     setStyle(p.style);
     setLengthMm(p.l);
@@ -563,7 +577,7 @@ export default function BoxDielineApp({
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-5">
           <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-            Free 1:1 vector SVG &amp; PDF exports — zero paywall, zero upload.
+            Free 1:1 SVG, PDF &amp; AutoCAD DXF exports — zero paywall, zero upload.
           </div>
 
           {/* Style selector */}
@@ -694,6 +708,14 @@ export default function BoxDielineApp({
             >
               <Download className="h-4 w-4" />
               {busy ? 'Generating PDF...' : 'Download Print-Ready PDF (1:1)'}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadDxf}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:border-orange-400 hover:bg-orange-50/40"
+            >
+              <Ruler className="h-4 w-4 text-orange-600" />
+              Download AutoCAD DXF (1:1 mm)
             </button>
           </div>
         </div>

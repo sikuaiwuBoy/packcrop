@@ -14,19 +14,26 @@
 
 ---
 
-## 二、四大核心工具矩阵
+## 二、七大核心工具矩阵（91 页全本地静态站 + 10 篇实战指南）
 
-1. **热敏面单智能裁切与合并器（`/crop` 及 21 个 `/crop/[slug]` 专属预设页）**
+1. **热敏面单智能裁切与合并器（`/crop` 及 37 个 `/crop/[slug]` 专属预设页）**
    - 底层：`pdf-lib` `embedPage` 矢量裁切 + 全新 `MediaBox` 生成（绝非热敏驱动常忽略的 `setCropBox`）。
    - 支持自动 90° 旋转居中、多种热敏规格（`4×6"`、`4×6"` 横版、`2.25×1.25"`、`2×1"`、`A6`、保留原比例）、奇偶页过滤、多 PDF 一键合并。
-2. **半张不干胶省纸排版器（`/sticker-sheet`）**
+2. **半张不干胶省纸排版器（`/sticker-sheet` 及 8 个模板页）**
    - 支持 Avery 5160 30-up、Letter 4-up/2-up/40-up、A4 4-up/2-up/24-up/21-up。
    - 用户直接点选**第一页已用掉的贴纸格**跳过，溢出页自动从满格新纸开始排版，帮卖家省下大量贴纸耗材。
-3. **Amazon FBA 30-up → 热敏单张拆分器（`/fba-splitter`）**
+3. **Amazon FBA 30-up → 热敏单张拆分器（`/fba-splitter` 及 4 个模板页）**
    - 将 A4/Letter 多宫格 FNSKU PDF 逐格精准切成热敏单张页面，可指定有效标签数量跳过末尾空白格，保持条码 100% 矢量锐利。
-4. **3D 托盘/集装箱装箱优化 & 快递抛重比价器（`/box-packer`）**
+4. **本地 ZPL II 查看器 & 4×6 矢量 PDF 转换器（`/zpl-viewer` 及 3 个场景页）**
+   - 纯 TypeScript 解析 `^XA..^XZ` 多标签批处理、`^FO`/`^A0`/`^FR`/`^GB`/`^GC`/`^BC`/`^B3`/`^GFA`（含游程压缩），无需上传客户隐私地址到 Labelary 等远程 API。
+5. **批量热敏条码 & FNSKU 生成器（`/barcode-generator` 及 3 个场景页）**
+   - 完整 ISO/IEC 15417 Code 128B、Code 39、GS1 UPC-A/EAN-13（自动计算与校验位检查），支持 CSV 批量（最多 1,000 张）、热敏卷纸以及半张 Avery 5160 / A4 24-up 跳过已用格。
+6. **3D 托盘/集装箱装箱优化 & 快递抛重比价器（`/box-packer` 及 10 个承运商/集装箱页）**
    - 一屏对比 **UPS / FedEx / USPS / DHL Express / Amazon FBA** 的实重、体积重与计费重（含 USPS `> 1728 in³` 阈值判断）。
-   - 内置交互式可拖拽旋转的 3D 等轴测装箱 Canvas（支持美标/欧标托盘、20GP/40GP/40HQ 集装箱及 FBA `25×25×25 in / 50 lb` 箱规上限），含逐层查看滑块与余料条带旋转补排算法。
+7. **3D 包装刀版生成器（`/box-dieline` 及 4 个盒型页）**
+   - 支持折盒、飞机盒 (0427)、平口箱 (0201)、天地盖，3D 折叠预览，免费导出 1:1 mm **SVG / PDF / AutoCAD R12 DXF**。
+
+> **分发资产**：Firefox Add-ons (AMO) 与 Microsoft Edge Add-ons 扩展已免费提审（0 元）；开源外链仓库 `sikuaiwuBoy/thermal-label-toolkit`（MIT）直链核心工具；冷启动清单与 Creem 个人支付宝收款指南见 `GROWTH_KIT.md`。
 
 ---
 

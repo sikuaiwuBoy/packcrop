@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'ZPL II Printing & Browser-Local Conversion Guide (203 vs 300 DPI)',
+  url: `${siteOrigin}/guides/zpl-printing-and-conversion-guide`,
+  author: { '@type': 'Organization', name: 'PackCrop' },
+  publisher: { '@type': 'Organization', name: 'PackCrop' },
+};
+---
+
+<BaseLayout
+  title="ZPL II Printing & Local Conversion Guide (203 vs 300 DPI) | PackCrop"
+  description="Learn how Zebra ZPL II coordinates, ^PW/^LL dimensions, 203 vs 300 DPI dot densities, and ^BC Code 128 barcodes work — and how to convert ZPL to 4×6 PDF privately."
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <nav class="mb-4 flex items-center gap-2 text-xs text-slate-500">
+      <a href="/" class="hover:text-orange-600">Home</a>
+      <span>/</span>
+      <a href="/guides" class="hover:text-orange-600">Guides</a>
+      <span>/</span>
+      <span class="font-semibold text-slate-800">ZPL Printing Guide</span>
+    </nav>
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">ZPL &amp; Automation</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      ZPL II Printing &amp; Private Conversion Guide
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Zebra Programming Language (ZPL II) describes thermal shipping labels as compact plain-text
+      instructions instead of heavy images. It is fast and reliable on industrial printers, but
+      viewing or printing raw <code>.zpl</code> files on non-Zebra hardware (Rollo, Munbyn, Brother,
+      or macOS AirPrint) usually requires converting ZPL into a 4×6 PDF first.
+    </p>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">1. Exact Dot Dimensions: 203 DPI vs 300 DPI</h2>
+      <p class="mt-2 text-sm text-slate-600">
+        The single most common ZPL printing bug is feeding a 203 DPI layout (8 dpmm) to a 300 DPI
+        printer (12 dpmm), which shrinks the label to roughly 68% size and crowds quiet zones.
+      </p>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[480px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <th class="py-2 pr-4">Label Size</th>
+              <th class="py-2 pr-4">203 DPI (8 dpmm)</th>
+              <th class="py-2">300 DPI (12 dpmm)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 tabular-nums">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">4 × 6 in (Carrier Standard)</td>
+              <td class="py-2.5 pr-4">812 × 1,218 dots</td>
+              <td class="py-2.5">1,200 × 1,800 dots</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">4 × 8 in (Doc-Tab Label)</td>
+              <td class="py-2.5 pr-4">812 × 1,624 dots</td>
+              <td class="py-2.5">1,200 × 2,400 dots</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">4 × 2 in (Warehouse Bin)</td>
+              <td class="py-2.5 pr-4">812 × 406 dots</td>
+              <td class="py-2.5">1,200 × 600 dots</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">2.25 × 1.25 in (FNSKU)</td>
+              <td class="py-2.5 pr-4">457 × 254 dots</td>
+              <td class="py-2.5">675 × 375 dots</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+      <h2 class="text-xl font-bold text-slate-900">2. Essential ZPL Commands to Recognize</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li><code>^XA ... ^XZ</code>: Starts and ends one thermal label block. Multiple blocks in one file create a batch.</li>
+        <li><code>^PW</code> / <code>^LL</code>: Print width and label length in dots (sets the canvas bounds).</li>
+        <li><code>^FOx,y</code> / <code>^FS</code>: Positions a field origin from the top-left corner and closes the field.</li>
+        <li><code>^A0N,h,w</code>: Scalable font height and width in dots (e.g., <code>^A0N,36,34</code> for a recipient city line).</li>
+        <li><code>^GBw,h,t</code>: Draws horizontal dividers, borders, or solid black bars when thickness equals half the box height.</li>
+        <li><code>^FR</code>: Field reverse — prints white characters over a solid black rectangle for service indicators like <code>CA 941</code>.</li>
+        <li><code>^BC</code> / <code>^B3</code>: Linear Code 128 and Code 39 barcodes paired with <code>^BY</code> module width.</li>
+        <li><code>^GFA</code>: ASCII hex graphic bitmap with optional ZPL run-length compression (<code>G–Z</code>, <code>g–z</code>, <code>,</code>, <code>!</code>, <code>:</code>).</li>
+      </ul>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 space-y-2">
+      <h2 class="text-lg font-bold text-emerald-950">3. Why Convert ZPL Locally Instead of Remote APIs?</h2>
+      <p class="text-sm leading-relaxed text-emerald-900">
+        Production shipping labels contain real buyer names, street addresses, and phone numbers.
+        Sending raw ZPL files to third-party cloud renderers exposes PII unnecessarily and runs
+        into hourly API throttling during peak holiday batches. Browser-local parsing keeps every
+        byte inside your own computer memory.
+      </p>
+    </section>
+
+    <AdSlot slotKey="inGuide" />
+
+    <section class="mt-8 rounded-2xl border border-orange-200 bg-orange-50/60 p-6">
+      <h2 class="text-lg font-bold text-slate-900">Try the Zero-Upload ZPL Converter</h2>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a href="/zpl-viewer" class="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700">
+          Open ZPL Viewer
+        </a>
+        <a href="/zpl-viewer/ups-zpl-to-pdf" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          UPS ZPL → 4×6 PDF
+        </a>
+        <a href="/zpl-viewer/amazon-fba-zpl-to-pdf" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          Amazon FBA ZPL → PDF
+        </a>
+      </div>
+    </section>
+
+    <GearRecommendations />
+  </article>
+</BaseLayout>
