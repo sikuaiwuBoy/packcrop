@@ -20,7 +20,7 @@
 | 2026-12-27 | 阶段 0 | 期初注资 | `+100.00` | `100.00` | 项目启动本金（名义预算，未扣款） |
 | 2026-12-27 | 阶段 0 | 支出 | `0.00` | `100.00` | 本地完成 PackCrop 全栈静态应用、单测与构建（Astro + Cloudflare Pages 免费方案） |
 | 2026-12-27 | 阶段 1 | 支出 | `-82.08` | `17.92` | 实付 `$12.29 USD`（`82.08 CNY`）via Google Pay / 招行万事达借记卡 / Cloudflare Registrar 注册 `packcrop.com`（1 年，2027-12-27 到期） |
-| 2026-12-27 | 阶段 2 | 支出 | `0.00` | `17.92` | 免费上架 Firefox AMO + Microsoft Edge Add-ons 扩展商店；扩建至 **7 大本地工具 / 10 篇实战指南 / 91 页静态站**（新增 ZPL 查看器转 PDF、批量条码/FNSKU 生成器、Box Dieline AutoCAD DXF 导出）；发布 MIT 开源引流库 `sikuaiwuBoy/thermal-label-toolkit` 与 `GROWTH_KIT.md` |
+| 2026-12-27 | 阶段 2 | 支出 | `0.00` | `17.92` | 免费上架 Firefox AMO + Microsoft Edge Add-ons 扩展商店；扩建至 **7 大本地工具 / 10 篇实战指南 / 92 页静态站**（含 ZPL 查看器、批量条码/FNSKU、DXF 导出、`/pricing` 与 14 天退款政策）；开通 Cloudflare 免费邮箱 `support@packcrop.com`；创建 Creem `$19` 商品 `PackCrop Commercial Pro Pack`（`prod_2l0ecWGrrESgB3YPCSktYq`）并接入 `/pricing/`；发布 MIT 开源引流库 `sikuaiwuBoy/thermal-label-toolkit` 与 `GROWTH_KIT.md` |
 
 ---
 
