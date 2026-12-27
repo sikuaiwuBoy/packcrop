@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { MONETIZATION } from '../data/monetization';
 
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 
@@ -132,12 +133,12 @@ const jsonLd = [
         </ul>
 
         <a
-          href="https://www.creem.io/product/prod_2l0ecWGrrESgB3YPCSktYq"
+          href={MONETIZATION.proPack.checkoutUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
         >
-          Buy Commercial Pro ($19) →
+          Buy Commercial Pro ({MONETIZATION.proPack.priceLabel}) →
         </a>
         <p class="mt-2.5 text-center text-[11px] text-slate-500">
           Secure one-time checkout via Creem (Card, Apple Pay, Google Pay) • Instant digital download.

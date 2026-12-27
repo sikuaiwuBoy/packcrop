@@ -13,6 +13,13 @@ export interface GearItem {
  * so zero empty ad boxes or placeholder links render before live accounts are connected.
  */
 export const MONETIZATION = {
+  proPack: {
+    enabled: true,
+    name: 'PackCrop Commercial Pro Pack',
+    priceLabel: '$19',
+    productId: 'prod_2l0ecWGrrESgB3YPCSktYq',
+    checkoutUrl: 'https://www.creem.io/product/prod_2l0ecWGrrESgB3YPCSktYq',
+  },
   adsensePublisherId: '',
   adSlots: {
     belowTool: '',

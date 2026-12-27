@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BarcodeGeneratorApp from '../../components/BarcodeGeneratorApp';
 import AdSlot from '../../components/AdSlot.astro';
 import GearRecommendations from '../../components/GearRecommendations.astro';
+import ProPackCallout from '../../components/ProPackCallout.astro';
 import {
   BARCODE_PAGES,
   getBarcodePageBySlug,
@@ -143,6 +144,8 @@ const jsonLd = [
         </a>
       </div>
     </section>
+
+    <ProPackCallout context="barcode" />
 
     <GearRecommendations />
   </div>

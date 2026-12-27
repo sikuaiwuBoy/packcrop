@@ -1,0 +1,62 @@
+---
+import { MONETIZATION } from '../data/monetization';
+
+interface Props {
+  context?: 'dieline' | 'barcode' | 'general';
+}
+
+const { context = 'general' } = Astro.props;
+const { enabled, priceLabel, checkoutUrl } = MONETIZATION.proPack;
+
+const copy =
+  context === 'dieline'
+    ? {
+        badge: 'Commercial CAD Bundle • One-Time Download',
+        title: 'Want 32 ready-to-manufacture box sizes right now?',
+        body: 'Skip sizing every SKU manually. Grab 96 exact 1:1 mm files (SVG, Print PDF & AutoCAD R12 DXF) across tuck-end cartons, FEFCO 0427 mailers, FEFCO 0201 cartons & rigid lid boxes — plus commercial license.',
+      }
+    : context === 'barcode'
+      ? {
+          badge: 'Seller Starter Kit • One-Time Download',
+          title: 'Need bulk barcode CSV kits + 32 commercial box dielines?',
+          body: 'Get ready-to-import Amazon FNSKU, warehouse bin, UPC-A & EAN-13 CSV templates, sample ZPL files, print-prep cheatsheet, and 96 1:1 SVG/PDF/DXF packaging dielines with perpetual commercial license.',
+        }
+      : {
+          badge: 'Commercial License • Zero Subscription',
+          title: 'Upgrade once with PackCrop Commercial Pro Pack',
+          body: '32 ready-to-manufacture box dielines (96 1:1 mm SVG, PDF & AutoCAD DXF files), 5 bulk CSV/ZPL starter kits, and a commercial license for brands, prep centers, and studios.',
+        };
+---
+
+{enabled && (
+  <section class="mt-10 rounded-2xl border border-orange-200 bg-gradient-to-br from-slate-900 to-slate-800 p-6 text-white shadow-sm">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center rounded-full bg-orange-500/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-300 ring-1 ring-orange-400/30">
+          {copy.badge}
+        </span>
+        <h2 class="mt-2 text-xl font-bold tracking-tight text-white">{copy.title}</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-300">{copy.body}</p>
+        <p class="mt-2 text-[11px] text-slate-400">
+          Secure checkout via Creem (Card, Apple Pay, Google Pay) • Instant ZIP download • 14-day full refund guarantee
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+        <a
+          href={checkoutUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-500"
+        >
+          Buy Pro Pack ({priceLabel}) →
+        </a>
+        <a
+          href="/pricing"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-800/80 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:text-white"
+        >
+          See All 104 Files
+        </a>
+      </div>
+    </div>
+  </section>
+)}

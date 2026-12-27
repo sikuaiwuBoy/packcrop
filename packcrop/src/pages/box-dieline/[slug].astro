@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BoxDielineApp from '../../components/BoxDielineApp';
 import AdSlot from '../../components/AdSlot.astro';
 import GearRecommendations from '../../components/GearRecommendations.astro';
+import ProPackCallout from '../../components/ProPackCallout.astro';
 import {
   DIELINE_PAGES,
   getDielinePageBySlug,
@@ -133,6 +134,8 @@ const jsonLd = [
         </a>
       </div>
     </section>
+
+    <ProPackCallout context="dieline" />
 
     <GearRecommendations />
   </div>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import GearRecommendations from '../../components/GearRecommendations.astro';
+import ProPackCallout from '../../components/ProPackCallout.astro';
 
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 const jsonLd = {
@@ -104,6 +105,8 @@ const jsonLd = {
         </a>
       </div>
     </section>
+
+    <ProPackCallout context="barcode" />
 
     <GearRecommendations />
   </article>
