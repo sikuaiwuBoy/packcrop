@@ -3,23 +3,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { MONETIZATION } from '../data/monetization';
 
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+const batchExternal = MONETIZATION.batchPro.checkoutUrl.startsWith('http');
 
 const faqs = [
   {
-    q: 'Is PackCrop Commercial Pro a subscription or a one-time payment?',
-    a: 'It is a single $19 USD one-time payment with no recurring subscription fees and no surprise renewals.',
+    q: 'Are PackCrop Batch Pro and Commercial Pro subscriptions or one-time payments?',
+    a: 'Both are single one-time USD payments with zero recurring subscription fees and zero surprise renewals.',
   },
   {
-    q: 'How are the digital files delivered after purchase?',
-    a: 'Files are delivered digitally immediately after checkout confirmation as downloadable SVG, 1:1 print-ready PDF, AutoCAD R12 DXF, and CSV template bundles.',
+    q: 'How does the $15 Batch Pro license key work?',
+    a: 'After checkout on Creem you instantly receive a lifetime license key usable on up to 3 devices. Paste it inside the Batch Pro drawer on /crop to activate directly in your browser — once activated, it works 100% offline with zero uploads.',
   },
   {
-    q: 'What does the commercial license cover?',
-    a: 'You may use the included packaging dielines and barcode CSV starter templates for your own e-commerce brand, prep center, warehouse, or client print production runs without attribution.',
+    q: 'Is basic 4×6 label cropping still free forever?',
+    a: 'Yes. Cropping, rotating, merging, and page-filtering across all 47 marketplace & carrier presets remain 100% free and unlimited with zero watermarks. Batch Pro only unlocks automated blank-page skipping, SKU sorting, pick-code footer stamping, and CSV picking list export.',
+  },
+  {
+    q: 'How are the $19 Commercial Pro dieline files delivered?',
+    a: 'Immediately after checkout confirmation as a downloadable ZIP containing 96 exact 1:1 mm SVG, Print PDF, and AutoCAD R12 DXF files across 32 box sizes, 5 CSV/ZPL starter kits, and a perpetual commercial license.',
   },
   {
     q: 'What is your refund policy?',
-    a: 'We offer a straightforward 14-day full refund guarantee. If the Commercial Pro pack does not fit your workflow, email support@packcrop.com within 14 days of purchase with your order ID for a prompt refund.',
+    a: 'We offer a straightforward 14-day full refund guarantee on both products. Email support@packcrop.com within 14 days of purchase with your order ID for a prompt refund.',
   },
 ];
 
@@ -86,16 +91,31 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    name: 'PackCrop Batch Pro — Lifetime License',
+    description:
+      'One-time lifetime license key (3 devices) unlocking unlimited local SKU/FNSKU sorting, blank & invoice page skipping, pick-code footer stamping on 4x6 thermal labels, and CSV picking list export.',
+    url: `${siteOrigin}/pricing`,
+    offers: {
+      '@type': 'Offer',
+      price: '15.00',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: batchExternal ? MONETIZATION.batchPro.checkoutUrl : `${siteOrigin}/pricing`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
     name: 'PackCrop Commercial Pro Pack',
     description:
-      'One-time digital download and commercial license featuring 30+ ready-to-manufacture packaging dielines (SVG, PDF & AutoCAD DXF) plus bulk CSV barcode starter templates.',
+      'One-time digital download and commercial license featuring 32 ready-to-manufacture packaging dielines (96 SVG, PDF & AutoCAD DXF files) plus bulk CSV barcode starter templates.',
     url: `${siteOrigin}/pricing`,
     offers: {
       '@type': 'Offer',
       price: '19.00',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: `${siteOrigin}/pricing`,
+      url: MONETIZATION.proPack.checkoutUrl,
     },
   },
   {
@@ -111,84 +131,126 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Pricing — Free Local Tools & $19 Commercial Pro Pack | PackCrop"
-  description="Use all 7 browser-local PackCrop tools free forever, or unlock the $19 one-time Commercial Pro Pack with 32 SVG/PDF/DXF packaging dielines (96 CAD files) and CSV kits."
+  title="Pricing — Free Tools, $15 Batch Pro License & $19 Dieline Pack | PackCrop"
+  description="Use all 7 local tools & 47 presets free forever. Upgrade once with $15 Batch Pro (SKU sort, blank skip, pick-code footer, CSV pick list) or $19 Commercial Dieline Pack."
   ogImage="/pro-pack-preview.png"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-xs font-bold uppercase tracking-wider text-orange-600">
-        Simple, Transparent Pricing
+        One-Time Pricing • Zero Subscriptions
       </p>
       <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-        Free Core Tools. Optional Pro Pack.
+        Free Core Tools. Optional Lifetime Upgrades.
       </h1>
       <p class="mt-3 text-base leading-relaxed text-slate-600">
-        All 7 browser-local shipping label, ZPL, barcode, and dieline generators stay{' '}
-        <strong>$0 forever</strong>. Upgrade once only if you want ready-to-manufacture commercial
-        template bundles.
+        All 7 browser-local utilities and 47 marketplace presets stay{' '}
+        <strong>$0 forever</strong>. Pay once only if you need high-volume warehouse SKU batch
+        automation or ready-to-cut CAD packaging packs.
       </p>
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
       <!-- Free Tier -->
-      <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-xs">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xl font-bold text-slate-900">Free Local Tools</h2>
-          <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+      <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-slate-900">Free Local Tools</h2>
+          <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
             Always Free
           </span>
         </div>
         <div class="mt-4 flex items-baseline gap-1">
           <span class="text-4xl font-extrabold tracking-tight text-slate-900">$0</span>
-          <span class="text-sm font-medium text-slate-500">forever • no account</span>
+          <span class="text-xs font-medium text-slate-500">forever • no account</span>
         </div>
-        <p class="mt-2 text-sm text-slate-600">
-          Everything solo sellers and warehouses need for daily zero-upload fulfillment.
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          Unlimited daily cropping, splitting, and label design — 100% private in your browser.
         </p>
 
-        <ul class="mt-6 flex-1 space-y-2.5 text-sm text-slate-700">
-          <li>✓ 4×6 Thermal Label Cropper (37 marketplace &amp; carrier presets)</li>
-          <li>✓ Partial Sticker Sheet Saver (Avery 5160, 4-up, 2-up, A4)</li>
+        <ul class="mt-5 flex-1 space-y-2 text-xs leading-relaxed text-slate-700">
+          <li>✓ Unlimited 4×6 Thermal Label Cropper (<strong>47 presets</strong> incl. Flipkart, Meesho, Temu, Shopee)</li>
+          <li>✓ Partial Sticker Sheet Saver (Avery 5160, 4-up, A4)</li>
           <li>✓ Amazon FBA 30-Up → Thermal Label Splitter</li>
           <li>✓ Local ZPL II Viewer &amp; 4×6 Vector PDF Converter</li>
-          <li>✓ Bulk Barcode &amp; FNSKU CSV Generator (Code 128/39, UPC, EAN)</li>
-          <li>✓ 3D Pallet/Container Packer &amp; 2026 Dim-Weight Calculator</li>
-          <li>✓ 3D Box Dieline Studio (SVG, PDF &amp; AutoCAD DXF export)</li>
+          <li>✓ Bulk Barcode &amp; FNSKU CSV Generator</li>
+          <li>✓ 3D Pallet/Container Packer &amp; Dim-Weight Calculator</li>
+          <li>✓ 3D Box Dieline Studio (SVG, PDF &amp; DXF export)</li>
+          <li>✓ Free Batch Pro preview (first {MONETIZATION.batchPro.freePreviewLimit} labels per run)</li>
         </ul>
 
         <a
           href="/crop"
-          class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
+          class="mt-7 inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
         >
           Use Free Tools →
         </a>
       </div>
 
-      <!-- Commercial Pro Pack -->
-      <div class="flex flex-col rounded-2xl border-2 border-orange-500 bg-white p-7 shadow-md">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xl font-bold text-slate-900">PackCrop Commercial Pro</h2>
-          <span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-bold text-orange-800">
-            One-Time License
+      <!-- Batch Pro License (Highlighted) -->
+      <div class="relative flex flex-col rounded-2xl border-2 border-orange-500 bg-white p-6 shadow-lg ring-4 ring-orange-50">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-slate-900">Batch Pro License</h2>
+          <span class="rounded-full bg-orange-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
+            Most Popular
           </span>
         </div>
         <div class="mt-4 flex items-baseline gap-1">
-          <span class="text-4xl font-extrabold tracking-tight text-slate-900">$19</span>
-          <span class="text-sm font-medium text-slate-500">USD • one-time payment</span>
+          <span class="text-4xl font-extrabold tracking-tight text-slate-900">{MONETIZATION.batchPro.priceLabel}</span>
+          <span class="text-xs font-medium text-slate-500">USD • lifetime (3 devices)</span>
         </div>
-        <p class="mt-2 text-sm text-slate-600">
-          Production-ready digital download &amp; commercial license for brands, prep centers, and
-          print studios.
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          Built for warehouses &amp; high-volume Flipkart, Meesho, Amazon, eBay, Etsy &amp; Temu
+          sellers packing 20–500+ orders a day.
         </p>
 
-        <ul class="mt-6 flex-1 space-y-2.5 text-sm text-slate-700">
-          <li>✓ <strong>30+ commercial box dieline templates</strong> (tuck-end, FEFCO 0427 mailers, FEFCO 0201 cartons &amp; rigid lid boxes)</li>
-          <li>✓ Clean 1:1 mm <strong>SVG, PDF &amp; AutoCAD R12 DXF</strong> files with CUT / CREASE / BLEED layers</li>
-          <li>✓ Bulk CSV barcode &amp; warehouse bin starter pack (FNSKU, UPC-A/EAN-13, rack tags)</li>
-          <li>✓ Commercial usage license for brand packaging &amp; client print runs</li>
-          <li>✓ Instant digital delivery • zero recurring subscription</li>
+        <ul class="mt-5 flex-1 space-y-2 text-xs leading-relaxed text-slate-700">
+          <li>✓ <strong>Unlimited</strong> Batch Pro PDF exports (no 3-label cap)</li>
+          <li>✓ <strong>Auto-skip blank &amp; invoice-only pages</strong> (preserves real carrier labels)</li>
+          <li>✓ <strong>Auto SKU, FNSKU, Qty &amp; Order extraction</strong> + custom regex support</li>
+          <li>✓ <strong>Sort 4×6 labels A–Z / Z–A by SKU</strong> before printing</li>
+          <li>✓ <strong>Crisp vector pick-code footer stamp</strong> inside reserved bottom band (zero barcode overlap)</li>
+          <li>✓ <strong>CSV picking list export</strong> (SKU, Label Count, Total Qty, Source Pages)</li>
+          <li>✓ <strong>Works 100% offline</strong> after 1-time license activation</li>
+          <li>✓ <strong>14-day full refund guarantee</strong> via support@packcrop.com</li>
+        </ul>
+
+        <a
+          href={MONETIZATION.batchPro.checkoutUrl}
+          target={batchExternal ? '_blank' : undefined}
+          rel={batchExternal ? 'noopener noreferrer' : undefined}
+          class="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+        >
+          Buy Batch Pro ({MONETIZATION.batchPro.priceLabel}) →
+        </a>
+        <p class="mt-2 text-center text-[10px] text-slate-500">
+          Instant license key via Creem (Card, Apple Pay, Google Pay) • Up to 3 devices.
+        </p>
+      </div>
+
+      <!-- Commercial Box Dieline Pack -->
+      <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-slate-900">Commercial Pro Pack</h2>
+          <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+            CAD Bundle
+          </span>
+        </div>
+        <div class="mt-4 flex items-baseline gap-1">
+          <span class="text-4xl font-extrabold tracking-tight text-slate-900">{MONETIZATION.proPack.priceLabel}</span>
+          <span class="text-xs font-medium text-slate-500">USD • one-time ZIP</span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          Production-ready digital download &amp; commercial license for packaging brands, prep
+          centers, and print studios.
+        </p>
+
+        <ul class="mt-5 flex-1 space-y-2 text-xs leading-relaxed text-slate-700">
+          <li>✓ <strong>32 commercial box dielines</strong> (tuck-end, FEFCO 0427 mailers, FEFCO 0201 cartons &amp; rigid lid boxes)</li>
+          <li>✓ <strong>96 exact 1:1 mm files</strong> (SVG, Print PDF &amp; AutoCAD R12 DXF with CUT / CREASE / BLEED layers)</li>
+          <li>✓ 5 bulk CSV barcode &amp; warehouse bin starter kits + sample ZPL files</li>
+          <li>✓ Print-prep cheatsheet &amp; perpetual commercial usage license</li>
+          <li>✓ Instant ZIP download • zero recurring subscription</li>
           <li>✓ <strong>14-day full refund guarantee</strong> via support@packcrop.com</li>
         </ul>
 
@@ -196,23 +258,27 @@ const jsonLd = [
           href={MONETIZATION.proPack.checkoutUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+          class="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-slate-800"
         >
-          Buy Commercial Pro ({MONETIZATION.proPack.priceLabel}) →
+          Buy Dieline Pack ({MONETIZATION.proPack.priceLabel}) →
         </a>
-        <p class="mt-2.5 text-center text-[11px] text-slate-500">
-          Secure one-time checkout via Creem (Card, Apple Pay, Google Pay) • Instant digital download.
+        <p class="mt-2 text-center text-[10px] text-slate-500">
+          Secure checkout via Creem • Instant digital ZIP download.
         </p>
       </div>
     </div>
 
     <!-- Trust strip -->
     <div class="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-700">
-      Questions about file formats, licensing, or refunds? Email{' '}
+      Already purchased a Batch Pro key? Open{' '}
+      <a href="/crop" class="font-semibold text-orange-700 hover:underline">
+        /crop → Key / $15
+      </a>{' '}
+      to activate on this browser. Questions or refunds? Email{' '}
       <a href="mailto:support@packcrop.com" class="font-semibold text-orange-700 hover:underline">
         support@packcrop.com
       </a>{' '}
-      — see our{' '}
+      — see{' '}
       <a href="/terms" class="font-semibold text-slate-900 hover:underline">
         Terms &amp; 14-Day Refund Policy
       </a>{' '}
@@ -234,8 +300,8 @@ const jsonLd = [
         />
       </div>
       <div class="space-y-4 lg:col-span-5">
-        <span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-800">
-          What You Actually Download
+        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+          Inside the $19 Commercial Pro ZIP
         </span>
         <h2 class="text-2xl font-bold tracking-tight text-slate-900">
           104 Ready-to-Use Files for $19 Once
@@ -251,7 +317,7 @@ const jsonLd = [
             href={MONETIZATION.proPack.checkoutUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-700"
+            class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
           >
             Download Pro Pack ($19) →
           </a>
@@ -270,7 +336,7 @@ const jsonLd = [
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2 class="text-xl font-bold text-slate-900">
-            Complete 32-Box Dieline Manifest (Inside the ZIP)
+            Complete 32-Box Dieline Manifest (Inside the $19 ZIP)
           </h2>
           <p class="mt-1 text-xs text-slate-600">
             Every box size ships in 3 exact 1:1 mm formats: <code>.svg</code> (Illustrator / Inkscape),{' '}
@@ -299,7 +365,7 @@ const jsonLd = [
 
     <!-- FAQ -->
     <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-      <h2 class="text-xl font-bold text-slate-900">Pricing &amp; Refund FAQ</h2>
+      <h2 class="text-xl font-bold text-slate-900">Pricing, License Key &amp; Refund FAQ</h2>
       <div class="mt-4 divide-y divide-slate-100">
         {faqs.map((item) => (
           <div class="py-4 first:pt-0 last:pb-0">

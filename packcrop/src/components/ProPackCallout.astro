@@ -2,30 +2,48 @@
 import { MONETIZATION } from '../data/monetization';
 
 interface Props {
-  context?: 'dieline' | 'barcode' | 'general';
+  context?: 'dieline' | 'barcode' | 'batch' | 'general';
 }
 
 const { context = 'general' } = Astro.props;
-const { enabled, priceLabel, checkoutUrl } = MONETIZATION.proPack;
+const isBatch = context === 'batch';
+const enabled = isBatch ? MONETIZATION.batchPro.enabled : MONETIZATION.proPack.enabled;
+const priceLabel = isBatch ? MONETIZATION.batchPro.priceLabel : MONETIZATION.proPack.priceLabel;
+const checkoutUrl = isBatch ? MONETIZATION.batchPro.checkoutUrl : MONETIZATION.proPack.checkoutUrl;
+const isExternal = checkoutUrl.startsWith('http');
 
 const copy =
-  context === 'dieline'
+  context === 'batch'
     ? {
-        badge: 'Commercial CAD Bundle • One-Time Download',
-        title: 'Want 32 ready-to-manufacture box sizes right now?',
-        body: 'Skip sizing every SKU manually. Grab 96 exact 1:1 mm files (SVG, Print PDF & AutoCAD R12 DXF) across tuck-end cartons, FEFCO 0427 mailers, FEFCO 0201 cartons & rigid lid boxes — plus commercial license.',
+        badge: 'Lifetime License • Up to 3 Devices',
+        title: 'Packing 20–500 orders a day? Sort labels A–Z by SKU automatically.',
+        body: 'Basic cropping stays free forever. Upgrade once to unlock unlimited Batch Pro: auto-skip blank & invoice-only pages, SKU/FNSKU extraction, crisp vector pick-code footer stamping on 4×6 labels, and CSV picking list export — 100% offline after activation.',
+        primaryCta: `Unlock Batch Pro (${priceLabel}) →`,
+        secondaryCta: 'Compare All Plans',
       }
-    : context === 'barcode'
+    : context === 'dieline'
       ? {
-          badge: 'Seller Starter Kit • One-Time Download',
-          title: 'Need bulk barcode CSV kits + 32 commercial box dielines?',
-          body: 'Get ready-to-import Amazon FNSKU, warehouse bin, UPC-A & EAN-13 CSV templates, sample ZPL files, print-prep cheatsheet, and 96 1:1 SVG/PDF/DXF packaging dielines with perpetual commercial license.',
+          badge: 'Commercial CAD Bundle • One-Time Download',
+          title: 'Want 32 ready-to-manufacture box sizes right now?',
+          body: 'Skip sizing every SKU manually. Grab 96 exact 1:1 mm files (SVG, Print PDF & AutoCAD R12 DXF) across tuck-end cartons, FEFCO 0427 mailers, FEFCO 0201 cartons & rigid lid boxes — plus commercial license.',
+          primaryCta: `Buy Pro Pack (${priceLabel}) →`,
+          secondaryCta: 'See All 104 Files',
         }
-      : {
-          badge: 'Commercial License • Zero Subscription',
-          title: 'Upgrade once with PackCrop Commercial Pro Pack',
-          body: '32 ready-to-manufacture box dielines (96 1:1 mm SVG, PDF & AutoCAD DXF files), 5 bulk CSV/ZPL starter kits, and a commercial license for brands, prep centers, and studios.',
-        };
+      : context === 'barcode'
+        ? {
+            badge: 'Seller Starter Kit • One-Time Download',
+            title: 'Need bulk barcode CSV kits + 32 commercial box dielines?',
+            body: 'Get ready-to-import Amazon FNSKU, warehouse bin, UPC-A & EAN-13 CSV templates, sample ZPL files, print-prep cheatsheet, and 96 1:1 SVG/PDF/DXF packaging dielines with perpetual commercial license.',
+            primaryCta: `Buy Pro Pack (${priceLabel}) →`,
+            secondaryCta: 'See All 104 Files',
+          }
+        : {
+            badge: 'Commercial License • Zero Subscription',
+            title: 'Upgrade once with PackCrop Commercial Pro Pack',
+            body: '32 ready-to-manufacture box dielines (96 1:1 mm SVG, PDF & AutoCAD DXF files), 5 bulk CSV/ZPL starter kits, and a commercial license for brands, prep centers, and studios.',
+            primaryCta: `Buy Pro Pack (${priceLabel}) →`,
+            secondaryCta: 'See All 104 Files',
+          };
 ---
 
 {enabled && (
@@ -38,23 +56,25 @@ const copy =
         <h2 class="mt-2 text-xl font-bold tracking-tight text-white">{copy.title}</h2>
         <p class="mt-1.5 text-sm leading-relaxed text-slate-300">{copy.body}</p>
         <p class="mt-2 text-[11px] text-slate-400">
-          Secure checkout via Creem (Card, Apple Pay, Google Pay) • Instant ZIP download • 14-day full refund guarantee
+          {isBatch
+            ? 'One-time license key via Creem (Card, Apple Pay, Google Pay) • Works offline • 14-day full refund guarantee'
+            : 'Secure checkout via Creem (Card, Apple Pay, Google Pay) • Instant ZIP download • 14-day full refund guarantee'}
         </p>
       </div>
       <div class="flex shrink-0 flex-wrap items-center gap-2.5">
         <a
           href={checkoutUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
           class="inline-flex items-center justify-center rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-500"
         >
-          Buy Pro Pack ({priceLabel}) →
+          {copy.primaryCta}
         </a>
         <a
           href="/pricing"
           class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-800/80 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:text-white"
         >
-          See All 104 Files
+          {copy.secondaryCta}
         </a>
       </div>
     </div>

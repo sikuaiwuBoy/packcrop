@@ -39,6 +39,8 @@ export async function createSampleShippingLabelPdf(): Promise<Uint8Array> {
       street: '742 EVERGREEN TERRACE',
       city: 'AUSTIN, TX 78701',
       item: '1x Insulated Travel Mug (Matte Slate)',
+      sku: 'MUG-SLATE-16OZ',
+      qty: 1,
     },
     {
       orderId: 'ORD-2026-4813',
@@ -47,6 +49,8 @@ export async function createSampleShippingLabelPdf(): Promise<Uint8Array> {
       street: '1850 MARKET STREET STE 400',
       city: 'PHILADELPHIA, PA 19103',
       item: '2x Ceramic Pour-Over Dripper (Ivory)',
+      sku: 'DRIP-IVORY-02',
+      qty: 2,
     },
   ];
 
@@ -141,6 +145,13 @@ export async function createSampleShippingLabelPdf(): Promise<Uint8Array> {
       size: 10,
       font: fontReg,
       color: rgb(0.28, 0.33, 0.41),
+    });
+    page.drawText(`SKU: ${order.sku} | Qty: ${order.qty}`, {
+      x: 62,
+      y: 244,
+      size: 10,
+      font: fontBold,
+      color: rgb(0.12, 0.16, 0.23),
     });
     page.drawText('Thank you for supporting our small business!', {
       x: 62,

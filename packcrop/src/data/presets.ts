@@ -10,7 +10,7 @@ export interface LabelPreset {
   name: string;
   shortName: string;
   category: 'marketplace' | 'carrier';
-  region: 'US' | 'UK/EU' | 'CA' | 'AU' | 'Global';
+  region: 'US' | 'UK/EU' | 'CA' | 'AU' | 'IN' | 'SEA' | 'Global';
   paperSource: string;
   defaultCrop: NormalizedRect;
   targetSize: TargetLabelSize;
@@ -1581,6 +1581,426 @@ export const LABEL_PRESETS: LabelPreset[] = [
       },
     ],
     relatedSlugs: ['canada-post-4x6', 'ups-label-crop', 'fedex-label-crop', 'dhl-express-4x6'],
+  },
+  {
+    slug: 'flipkart-label-crop',
+    name: 'Flipkart Label Crop to 4×6 Thermal',
+    shortName: 'Flipkart',
+    category: 'marketplace',
+    region: 'IN',
+    paperSource: 'A4 PDF (label + tax invoice)',
+    defaultCrop: { x: 0.22, y: 0.02, width: 0.56, height: 0.44 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Flipkart Shipping Label Cropper (Remove Invoice → 4×6)',
+    title: 'Free Flipkart Label Cropper — Auto Crop A4 PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Flipkart Seller Hub A4 shipping labels, strip the bottom tax invoice, keep barcodes razor-sharp, and export 4×6 thermal PDFs locally.',
+    intro:
+      'Strip the bottom tax invoice from Flipkart Seller Hub A4 downloads and convert bulk manifests into exact 4×6 thermal shipping labels with zero server uploads.',
+    printerTips: [
+      'Use Batch Pro to auto-skip blank pages, group orders A–Z by SKU, and stamp pick-codes beneath each 4×6 label.',
+      'Check the orange frame around the outer Flipkart barcode border before batch exporting.',
+      'Print at 100% / Actual Size on 4×6 direct thermal rolls (TSC, Argox, Zebra, Munbyn).',
+    ],
+    faqs: [
+      {
+        question: 'Does PackCrop crop Flipkart labels without uploading customer data?',
+        answer:
+          'Yes. Every Flipkart PDF is parsed, cropped, and merged 100% inside your browser memory using pdf-lib — buyer addresses and GST invoices never leave your computer.',
+      },
+      {
+        question: 'Can I sort Flipkart bulk labels by SKU before printing?',
+        answer:
+          'Yes. Toggle Batch Pro ON inside the cropper to detect SKUs, sort labels A–Z, stamp compact pick-codes below the barcode, and export a CSV picking list.',
+      },
+      {
+        question: 'Why are Flipkart barcodes blurry on some crop tools?',
+        answer:
+          'Many web tools convert PDFs into low-DPI screenshots. PackCrop embeds the original vector PDF page into a clean 4×6 MediaBox so scanners read every tracking bar cleanly.',
+      },
+    ],
+    relatedSlugs: ['meesho-label-crop', 'myntra-label-crop', 'amazon-india-4x6', 'amazon-fba-4x6'],
+  },
+  {
+    slug: 'meesho-label-crop',
+    name: 'Meesho Label Crop to 4×6 Thermal',
+    shortName: 'Meesho',
+    category: 'marketplace',
+    region: 'IN',
+    paperSource: 'A4 PDF (shipping label + invoice)',
+    defaultCrop: { x: 0.04, y: 0.02, width: 0.92, height: 0.44 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Meesho Shipping Label Cropper (A4 Invoice → 4×6)',
+    title: 'Free Meesho Label Cropper — Bulk Crop Supplier PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Crop Meesho Supplier Panel A4 PDFs into crisp 4×6 thermal labels, remove tax invoice halves, and sort multi-order batches by SKU locally.',
+    intro:
+      'Remove the bottom tax invoice section from Meesho Supplier Panel shipping PDFs and output print-ready 4×6 thermal labels for high-speed warehouse dispatch.',
+    printerTips: [
+      'Adjust the bottom edge of the orange box just above the fold line separating the tax invoice.',
+      'Enable Batch Pro to sort Meesho batches by SKU and skip blank manifest pages automatically.',
+      'Print at 203 or 300 DPI with scaling locked at 100%.',
+    ],
+    faqs: [
+      {
+        question: 'How do I crop bulk Meesho orders into 4×6 thermal size?',
+        answer:
+          'Drop your full Meesho manifest PDF (or multiple files at once), align the orange crop frame once on page 1, and download a single merged 4×6 thermal PDF.',
+      },
+      {
+        question: 'Can I keep SKU and quantity visible on the cropped Meesho label?',
+        answer:
+          'Yes. Batch Pro extracts SKU and quantity from the invoice text before cropping it off and stamps a clean pick-code line below each 4×6 label.',
+      },
+      {
+        question: 'Is there any daily order limit for basic cropping?',
+        answer:
+          'Standard cropping and merging are 100% free with zero daily limits and zero watermarks.',
+      },
+    ],
+    relatedSlugs: ['flipkart-label-crop', 'myntra-label-crop', 'amazon-india-4x6', 'shopify-4x6'],
+  },
+  {
+    slug: 'myntra-label-crop',
+    name: 'Myntra Partner Label to 4×6',
+    shortName: 'Myntra',
+    category: 'marketplace',
+    region: 'IN',
+    paperSource: 'A4 PDF (partner shipping label)',
+    defaultCrop: { x: 0.04, y: 0.02, width: 0.92, height: 0.46 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Myntra Partner Shipping Label Cropper (4×6 Thermal)',
+    title: 'Free Myntra Label Cropper — Convert A4 PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Myntra Partner Portal A4 shipping labels into exact 4×6 vector thermal PDFs with auto-rotation and zero cloud upload.',
+    intro:
+      'Prepare Myntra Partner Portal dispatch PDFs for thermal printing in seconds with vector-sharp AWB barcodes and optional SKU batch sorting.',
+    printerTips: [
+      'Keep Auto-Rotate enabled when cropping horizontal top-half dispatch labels.',
+      'Use Batch Pro to group identical apparel styles/SKUs together for faster picking.',
+      'Verify thermal darkness settings so fine Myntra QR/barcodes scan reliably.',
+    ],
+    faqs: [
+      {
+        question: 'Does this work with Myntra PPMP and omni-channel PDFs?',
+        answer:
+          'Yes. Drag the crop frame to match any Myntra PDF layout once and PackCrop applies the exact same coordinates across every page in the batch.',
+      },
+      {
+        question: 'Are customer phone numbers and addresses uploaded?',
+        answer:
+          'Never. Processing runs entirely inside your local browser with zero server storage.',
+      },
+      {
+        question: 'Does it preserve AWB barcode sharpness?',
+        answer:
+          'Yes — vector embedding retains crisp original PDF curves and text at any thermal DPI.',
+      },
+    ],
+    relatedSlugs: ['flipkart-label-crop', 'meesho-label-crop', 'amazon-india-4x6', 'dhl-express-4x6'],
+  },
+  {
+    slug: 'amazon-india-4x6',
+    name: 'Amazon.in Easy Ship Label to 4×6',
+    shortName: 'Amazon.in',
+    category: 'marketplace',
+    region: 'IN',
+    paperSource: 'A4 PDF (Easy Ship label + invoice)',
+    defaultCrop: { x: 0.04, y: 0.02, width: 0.92, height: 0.46 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'odd',
+    h1: 'Amazon India Easy Ship Label Cropper (4×6 Thermal)',
+    title: 'Free Amazon.in Easy Ship Label Cropper — Strip Invoice to 4×6 | PackCrop',
+    metaDescription:
+      'Convert Amazon India Seller Central Easy Ship A4 PDFs into 4×6 thermal labels. Automatically skip invoice-only pages and keep barcodes sharp.',
+    intro:
+      'Turn Amazon.in Easy Ship 2-page-per-order PDFs (label + GST invoice) into clean 4×6 thermal rolls by filtering odd pages or enabling Batch Pro auto-skip.',
+    printerTips: [
+      'Easy Ship PDFs commonly alternate label (odd pages) and GST invoice (even pages) — keep Page Filter on "odd" or use Batch Pro.',
+      'Need to print FNSKU sheets? Pair with our FBA 30-Up Splitter tool.',
+      'Set margin to 4 pt so Amazon routing boxes never clip on 102×152 mm stock.',
+    ],
+    faqs: [
+      {
+        question: 'How do I remove GST invoice pages from Amazon.in Easy Ship PDFs?',
+        answer:
+          'Select "odd" under Page Filter to instantly keep only shipping label pages, or toggle Batch Pro to skip invoice-only pages automatically by keyword.',
+      },
+      {
+        question: 'Can I merge several Easy Ship manifests into one roll?',
+        answer:
+          'Yes. Drop multiple Amazon.in PDFs together and download a single print-ready 4×6 PDF.',
+      },
+      {
+        question: 'Is PackCrop free for daily Amazon.in cropping?',
+        answer:
+          'Yes — standard cropping, page filtering, and PDF merging are free forever with zero uploads.',
+      },
+    ],
+    relatedSlugs: ['amazon-fba-4x6', 'flipkart-label-crop', 'meesho-label-crop', 'myntra-label-crop'],
+  },
+  {
+    slug: 'temu-seller-4x6',
+    name: 'Temu Seller Label to 4×6 Thermal',
+    shortName: 'Temu Seller',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'US Letter / A4 PDF',
+    defaultCrop: { x: 0.04, y: 0.03, width: 0.92, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Temu Seller Shipping Label Cropper (4×6 Thermal)',
+    title: 'Free Temu Seller Label Cropper — Resize PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Temu Seller Center USPS, UPS, FedEx, and carrier PDFs into exact 4×6 thermal labels locally. Zero upload, vector barcodes, optional SKU sort.',
+    intro:
+      'Trim excess whitespace and packing slips from Temu Seller Center PDFs so multi-order shipments print edge-to-edge on 4×6 thermal label printers.',
+    printerTips: [
+      'Adjust the preset frame if your Temu carrier export places the barcode slightly lower or sideways.',
+      'Enable Auto-Rotate so landscape half-sheet labels fill portrait 4×6 stock cleanly.',
+      'Use Batch Pro to stamp SKU pick-codes below each barcode before packing.',
+    ],
+    faqs: [
+      {
+        question: 'Does PackCrop work with Temu local-warehouse USPS and UPS labels?',
+        answer:
+          'Yes. Any US Letter or A4 Temu Seller Center PDF can be cropped to exact 4×6 (288×432 pt) or A6 MediaBox dimensions.',
+      },
+      {
+        question: 'Can I batch-crop 100+ Temu labels at once?',
+        answer:
+          'Yes — local browser processing handles large multi-page manifests rapidly without server upload limits.',
+      },
+      {
+        question: 'Do tracking barcodes stay 100% vector crisp?',
+        answer:
+          'Yes. PackCrop embeds original vector PDF instructions directly instead of converting to bitmap images.',
+      },
+    ],
+    relatedSlugs: ['shein-marketplace-4x6', 'tiktok-shop-4x6', 'aliexpress-4x6', 'amazon-fba-4x6'],
+  },
+  {
+    slug: 'shein-marketplace-4x6',
+    name: 'SHEIN Marketplace Label to 4×6',
+    shortName: 'SHEIN',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'US Letter / A4 PDF',
+    defaultCrop: { x: 0.04, y: 0.03, width: 0.92, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'SHEIN Marketplace Shipping Label Cropper (4×6)',
+    title: 'Free SHEIN Label Cropper — Convert Seller PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop SHEIN Marketplace shipping PDFs to crisp 4×6 thermal labels in your browser. Remove margins and packing slips with zero data upload.',
+    intro:
+      'Convert SHEIN Marketplace dispatch PDFs into exact 4×6 thermal labels with crisp carrier barcodes, auto-rotation, and zero cloud uploads.',
+    printerTips: [
+      'Check the first preview page and snap the orange box cleanly around the carrier border.',
+      'Turn on Batch Pro to group identical apparel SKUs A–Z and print a picking CSV.',
+      'Disable "Fit to Page" in your printer dialog so labels print at true 1:1 scale.',
+    ],
+    faqs: [
+      {
+        question: 'Is PackCrop safe for SHEIN buyer addresses?',
+        answer:
+          'Yes — everything runs strictly in local browser memory with zero remote transmission.',
+      },
+      {
+        question: 'Can I remove extra margin around SHEIN 4×6 exports?',
+        answer:
+          'Yes. Drag the handles tightly around the border and leave a 4 pt safety margin so borders never clip.',
+      },
+      {
+        question: 'What thermal printers are supported?',
+        answer:
+          'Any standard 4×6 or A6 printer including Rollo, Munbyn, Zebra, Nelko, Jadens, and TSC.',
+      },
+    ],
+    relatedSlugs: ['temu-seller-4x6', 'tiktok-shop-4x6', 'aliexpress-4x6', 'shopify-4x6'],
+  },
+  {
+    slug: 'shopee-awb-a6',
+    name: 'Shopee AWB Air Waybill to A6 Thermal',
+    shortName: 'Shopee AWB',
+    category: 'marketplace',
+    region: 'SEA',
+    paperSource: 'A4 PDF (AWB air waybill)',
+    defaultCrop: { x: 0.03, y: 0.02, width: 0.48, height: 0.49 },
+    targetSize: 'a6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Shopee AWB Air Waybill Cropper (A4 → A6 Thermal)',
+    title: 'Free Shopee AWB Cropper — Convert A4 PDF to A6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Shopee Seller Centre A4 air waybills into exact A6 (105×148 mm) or 4×6 thermal stickers locally. Zero upload and sharp QR/barcodes.',
+    intro:
+      'Crop Shopee Seller Centre A4 air waybills into print-ready A6 (105×148 mm) thermal stickers for SPX, J&T Express, Flash, and Ninja Van parcels.',
+    printerTips: [
+      'Use the "Top-Left Quarter" snap button if your Shopee PDF places 4 AWBs per A4 page.',
+      'Switch Output Size to 4×6" Portrait if your warehouse uses 100×150 mm rolls instead of A6.',
+      'Turn on Batch Pro to extract SKU pick-codes and sort high-volume Shopee batches A–Z.',
+    ],
+    faqs: [
+      {
+        question: 'Does this support Shopee AWB PDFs for SPX, J&T, and Ninja Van?',
+        answer:
+          'Yes — crop coordinates apply to any carrier AWB exported from Shopee Seller Centre across SG, MY, PH, TH, VN, and ID.',
+      },
+      {
+        question: 'Can I choose 100×150 mm (4×6) instead of A6?',
+        answer:
+          'Yes. Change Output Thermal Label Size to 4×6" Portrait right inside the controls panel.',
+      },
+      {
+        question: 'Do Shopee QR codes stay scannable?',
+        answer:
+          'Yes. Vector PDF embedding keeps QR modules and tracking barcodes crisp with zero blur.',
+      },
+    ],
+    relatedSlugs: ['lazada-awb-a6', 'tiktok-shop-4x6', 'aliexpress-4x6', 'dhl-express-4x6'],
+  },
+  {
+    slug: 'lazada-awb-a6',
+    name: 'Lazada AWB Air Waybill to A6 Thermal',
+    shortName: 'Lazada AWB',
+    category: 'marketplace',
+    region: 'SEA',
+    paperSource: 'A4 PDF (Lazada AWB)',
+    defaultCrop: { x: 0.03, y: 0.02, width: 0.5, height: 0.49 },
+    targetSize: 'a6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Lazada AWB Shipping Label Cropper (A4 → A6 Thermal)',
+    title: 'Free Lazada AWB Cropper — Convert A4 PDF to A6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Lazada Seller Center A4 air waybills into exact A6 or 4×6 thermal PDFs inside your browser. Zero upload, crisp LEX/J&T barcodes.',
+    intro:
+      'Convert Lazada Seller Center A4 shipping PDFs into clean A6 (105×148 mm) or 4×6 thermal stickers with zero uploads and crisp LEX, J&T, and Flash barcodes.',
+    printerTips: [
+      'Snap the orange box cleanly around the outer Lazada AWB frame before exporting.',
+      'Combine multiple Lazada order PDFs in one drop to print sequentially.',
+      'Print at 100% scale with borders disabled.',
+    ],
+    faqs: [
+      {
+        question: 'Can I convert Lazada A4 AWBs to 4×6 thermal stickers?',
+        answer:
+          'Yes — switch the Output Thermal Label Size dropdown between A6 and 4×6" Portrait anytime.',
+      },
+      {
+        question: 'Does PackCrop upload buyer contact details?',
+        answer:
+          'No. Processing is 100% browser-local and works offline once loaded.',
+      },
+      {
+        question: 'Is basic cropping unlimited?',
+        answer:
+          'Yes — crop and merge unlimited Lazada PDFs for free with zero watermarks.',
+      },
+    ],
+    relatedSlugs: ['shopee-awb-a6', 'tiktok-shop-4x6', 'aliexpress-4x6', 'dhl-express-4x6'],
+  },
+  {
+    slug: 'aliexpress-4x6',
+    name: 'AliExpress / Cainiao Label to 4×6',
+    shortName: 'AliExpress',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'A4 PDF (Cainiao / carrier waybill)',
+    defaultCrop: { x: 0.04, y: 0.02, width: 0.92, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'AliExpress & Cainiao Shipping Label Cropper (4×6)',
+    title: 'Free AliExpress / Cainiao Label Cropper — A4 PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Crop AliExpress and Cainiao A4 cross-border shipping labels into exact 4×6 or A6 thermal PDFs locally with zero cloud uploads.',
+    intro:
+      'Resize AliExpress Seller Center and Cainiao A4 waybills into crisp 4×6 or A6 thermal labels for faster cross-border dispatch without exposing buyer data.',
+    printerTips: [
+      'Use Output Size "A6" for EU/UK/SEA parcel stock or "4×6" for US/global rolls.',
+      'Keep Auto-Rotate enabled to orient horizontal Cainiao exports properly.',
+      'Check customs declaration text sharpness at 100% print scale.',
+    ],
+    faqs: [
+      {
+        question: 'Does this preserve customs CN22/CN23 mini-labels?',
+        answer:
+          'Yes — vector embedding retains every fine customs line and HS code without pixelation.',
+      },
+      {
+        question: 'Can I batch-crop multiple Cainiao PDFs at once?',
+        answer:
+          'Yes. Drop multiple PDFs together to download one combined thermal roll PDF.',
+      },
+      {
+        question: 'Is there any upload to external servers?',
+        answer:
+          'Never. Every byte stays in your local browser memory.',
+      },
+    ],
+    relatedSlugs: ['temu-seller-4x6', 'shein-marketplace-4x6', 'shopee-awb-a6', 'dhl-express-4x6'],
+  },
+  {
+    slug: 'faire-wholesale-4x6',
+    name: 'Faire Wholesale Label to 4×6',
+    shortName: 'Faire',
+    category: 'marketplace',
+    region: 'US',
+    paperSource: 'US Letter PDF (label + packing note)',
+    defaultCrop: { x: 0.08, y: 0.03, width: 0.84, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Faire Wholesale Shipping Label Cropper (Letter → 4×6)',
+    title: 'Free Faire Wholesale Label Cropper — Convert PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Crop Faire Wholesale US Letter UPS/USPS/FedEx shipping PDFs into exact 4×6 thermal labels in your browser. Zero uploads and vector barcodes.',
+    intro:
+      'Strip extra whitespace from Faire Wholesale portal shipping PDFs and merge multi-carton orders into clean 4×6 thermal labels locally.',
+    printerTips: [
+      'Multi-box wholesale orders? Drop all Faire label PDFs together to merge them into one roll.',
+      'Keep Auto-Rotate enabled for sideways UPS/FedEx wholesale labels.',
+      'Pair with our 3D Box & Dim-Weight calculator to avoid surprise UPS/FedEx dimensional surcharges.',
+    ],
+    faqs: [
+      {
+        question: 'Does PackCrop work with Faire multi-box UPS shipments?',
+        answer:
+          'Yes. Every page in a multi-carton shipment PDF is cropped to exact 4×6 inches (288×432 pt) sequentially.',
+      },
+      {
+        question: 'Can I keep retailer addresses private?',
+        answer:
+          'Yes — 100% browser-local execution means no store or recipient data ever leaves your computer.',
+      },
+      {
+        question: 'Will UPS/FedEx tracking barcodes remain sharp?',
+        answer:
+          'Yes — vector PDF embedding preserves razor-sharp original carrier barcodes.',
+      },
+    ],
+    relatedSlugs: ['shopify-4x6', 'ups-label-crop', 'fedex-label-crop', 'usps-click-n-ship-4x6'],
   },
 ];
 

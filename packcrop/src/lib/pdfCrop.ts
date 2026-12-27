@@ -1,4 +1,4 @@
-import { PDFDocument, degrees } from 'pdf-lib';
+import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 
 export interface NormalizedRect {
   /** Left edge in [0, 1] relative to page width */
@@ -164,20 +164,22 @@ export function computePlacement(
   targetSize: TargetLabelSize,
   autoRotate: boolean,
   marginPt: number,
-  fitMode: FitMode = 'contain'
+  fitMode: FitMode = 'contain',
+  footerBandPt = 0
 ): CropPlacement {
   const safeMargin = Math.max(0, Number.isFinite(marginPt) ? marginPt : 0);
+  const safeFooter = Math.max(0, Number.isFinite(footerBandPt) ? footerBandPt : 0);
 
   if (targetSize === 'exact') {
     const targetWidth = Math.max(1, srcW + safeMargin * 2);
-    const targetHeight = Math.max(1, srcH + safeMargin * 2);
+    const targetHeight = Math.max(1, srcH + safeMargin * 2 + safeFooter);
     return {
       targetWidth,
       targetHeight,
       drawWidth: srcW,
       drawHeight: srcH,
       x: safeMargin,
-      y: safeMargin,
+      y: safeMargin + safeFooter,
       rotateDeg: 0,
     };
   }
@@ -186,7 +188,7 @@ export function computePlacement(
   const targetWidth = spec.widthPt;
   const targetHeight = spec.heightPt;
   const availW = Math.max(1, targetWidth - safeMargin * 2);
-  const availH = Math.max(1, targetHeight - safeMargin * 2);
+  const availH = Math.max(1, targetHeight - safeMargin * 2 - safeFooter);
 
   const srcIsLandscape = srcW > srcH * 1.05;
   const srcIsPortrait = srcH > srcW * 1.05;
@@ -205,11 +207,13 @@ export function computePlacement(
 
   const drawWidth = srcW * scale;
   const drawHeight = srcH * scale;
+  const areaBottom = safeMargin + safeFooter;
+  const areaHeight = targetHeight - safeMargin - areaBottom;
 
   if (shouldRotate) {
     // Visual bounding box after 90° CCW rotation spans [x - drawHeight, x] × [y, y + drawWidth]
     const x = (targetWidth + drawHeight) / 2;
-    const y = (targetHeight - drawWidth) / 2;
+    const y = areaBottom + (areaHeight - drawWidth) / 2;
     return {
       targetWidth,
       targetHeight,
@@ -222,7 +226,7 @@ export function computePlacement(
   }
 
   const x = (targetWidth - drawWidth) / 2;
-  const y = (targetHeight - drawHeight) / 2;
+  const y = areaBottom + (areaHeight - drawHeight) / 2;
   return {
     targetWidth,
     targetHeight,
@@ -311,6 +315,128 @@ export async function cropAndMergePdfs(
 
   if (outputCount === 0) {
     throw new Error('No pages matched the selected page filter.');
+  }
+
+  const bytes = await outDoc.save({ useObjectStreams: true });
+  return {
+    bytes,
+    pageCount: outputCount,
+    widthPt: Number(lastWidth.toFixed(2)),
+    heightPt: Number(lastHeight.toFixed(2)),
+  };
+}
+
+export interface BatchPlanItem {
+  fileIndex: number;
+  pageIndex: number;
+  stampText?: string;
+}
+
+/**
+ * Crops, reorders, and optionally stamps a crisp vector pick-code footer band
+ * onto each thermal label strictly in memory according to a precomputed batch plan.
+ */
+export async function cropAndMergeWithBatchPlan(
+  pdfBuffers: Uint8Array[],
+  options: CropOptions,
+  plan: BatchPlanItem[],
+  footerBandPt = 18
+): Promise<CropResult> {
+  if (!pdfBuffers.length) {
+    throw new Error('Please upload at least one PDF file.');
+  }
+  if (!plan.length) {
+    throw new Error('No pages remain after filtering.');
+  }
+
+  const crop = clampNormalizedRect(options.crop);
+  const outDoc = await PDFDocument.create();
+  outDoc.setTitle('PackCrop Batch Pro Thermal Labels');
+  outDoc.setProducer('PackCrop Batch Pro (100% Local Browser Processing)');
+
+  const hasAnyStamp = plan.some((item) => Boolean(item.stampText && item.stampText.trim()));
+  const fontBold = hasAnyStamp ? await outDoc.embedFont(StandardFonts.HelveticaBold) : null;
+
+  // Load each source PDF once
+  const loadedDocs: PDFDocument[] = [];
+  for (const raw of pdfBuffers) {
+    loadedDocs.push(await PDFDocument.load(raw, { ignoreEncryption: true }));
+  }
+
+  let outputCount = 0;
+  let lastWidth = 0;
+  let lastHeight = 0;
+
+  for (const item of plan) {
+    const srcDoc = loadedDocs[item.fileIndex];
+    if (!srcDoc) continue;
+    const srcPages = srcDoc.getPages();
+    const srcPage = srcPages[item.pageIndex];
+    if (!srcPage) continue;
+
+    const { width: pageW, height: pageH } = srcPage.getSize();
+    const left = Math.max(0, Math.min(pageW - 1, crop.x * pageW));
+    const right = Math.max(left + 1, Math.min(pageW, (crop.x + crop.width) * pageW));
+    const top = Math.max(1, Math.min(pageH, pageH - crop.y * pageH));
+    const bottom = Math.max(0, Math.min(top - 1, pageH - (crop.y + crop.height) * pageH));
+
+    const cropW = right - left;
+    const cropH = top - bottom;
+    const stampText = item.stampText?.trim() ?? '';
+    const activeFooter = stampText && fontBold ? Math.max(12, footerBandPt) : 0;
+
+    const embedded = await outDoc.embedPage(srcPage, { left, bottom, right, top });
+    const placement = computePlacement(
+      cropW,
+      cropH,
+      options.targetSize,
+      options.autoRotate,
+      options.marginPt,
+      options.fitMode ?? 'contain',
+      activeFooter
+    );
+
+    const newPage = outDoc.addPage([placement.targetWidth, placement.targetHeight]);
+    newPage.drawPage(embedded, {
+      x: placement.x,
+      y: placement.y,
+      width: placement.drawWidth,
+      height: placement.drawHeight,
+      rotate: placement.rotateDeg ? degrees(placement.rotateDeg) : undefined,
+    });
+
+    if (stampText && fontBold && activeFooter > 0) {
+      const sepY = activeFooter;
+      newPage.drawLine({
+        start: { x: 8, y: sepY },
+        end: { x: Math.max(9, placement.targetWidth - 8), y: sepY },
+        thickness: 0.6,
+        color: rgb(0.15, 0.2, 0.28),
+      });
+
+      const maxTextW = Math.max(20, placement.targetWidth - 16);
+      let fontSize = 8.5;
+      while (fontSize > 5.5 && fontBold.widthOfTextAtSize(stampText, fontSize) > maxTextW) {
+        fontSize -= 0.5;
+      }
+      const textWidth = fontBold.widthOfTextAtSize(stampText, fontSize);
+      const textX = Math.max(8, (placement.targetWidth - textWidth) / 2);
+      newPage.drawText(stampText, {
+        x: textX,
+        y: 5.5,
+        size: fontSize,
+        font: fontBold,
+        color: rgb(0.06, 0.09, 0.16),
+      });
+    }
+
+    outputCount++;
+    lastWidth = placement.targetWidth;
+    lastHeight = placement.targetHeight;
+  }
+
+  if (outputCount === 0) {
+    throw new Error('No pages matched the batch plan.');
   }
 
   const bytes = await outDoc.save({ useObjectStreams: true });

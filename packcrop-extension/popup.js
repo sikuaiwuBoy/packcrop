@@ -36,6 +36,16 @@ const SITE_MAP = [
   { match: 'canadapost', label: 'Canada Post', slug: 'canada-post-4x6' },
   { match: 'purolator.com', label: 'Purolator', slug: 'purolator-4x6' },
   { match: 'auspost.com.au', label: 'Australia Post', slug: 'australia-post-4x6' },
+  { match: 'seller.flipkart.com', label: 'Flipkart', slug: 'flipkart-label-crop' },
+  { match: 'supplier.meesho.com', label: 'Meesho', slug: 'meesho-label-crop' },
+  { match: 'partners.myntrainfo.com', label: 'Myntra', slug: 'myntra-label-crop' },
+  { match: 'sellercentral.amazon.in', label: 'Amazon.in', slug: 'amazon-india-4x6' },
+  { match: 'seller.temu.com', label: 'Temu Seller', slug: 'temu-seller-4x6' },
+  { match: 'seller.shein.com', label: 'SHEIN', slug: 'shein-marketplace-4x6' },
+  { match: 'seller.shopee.', label: 'Shopee AWB', slug: 'shopee-awb-a6' },
+  { match: 'sellercenter.lazada.', label: 'Lazada AWB', slug: 'lazada-awb-a6' },
+  { match: 'gsp.aliexpress.com', label: 'AliExpress', slug: 'aliexpress-4x6' },
+  { match: 'faire.com', label: 'Faire Wholesale', slug: 'faire-wholesale-4x6' },
 ];
 
 const extApi = typeof browser !== 'undefined' ? browser : typeof chrome !== 'undefined' ? chrome : null;

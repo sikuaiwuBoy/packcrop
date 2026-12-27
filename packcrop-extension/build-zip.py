@@ -86,9 +86,10 @@ def build_zip(out_name: str, manifest_obj: dict) -> str:
     return out_path
 
 
-ff_zip = build_zip("packcrop-firefox-v1.0.0.zip", base_manifest)
-edge_zip = build_zip("packcrop-edge-v1.0.0.zip", edge_manifest)
-legacy_zip = os.path.join(ROOT, "packcrop-extension-v1.0.0.zip")
+version = base_manifest.get("version", "1.1.0")
+ff_zip = build_zip(f"packcrop-firefox-v{version}.zip", base_manifest)
+edge_zip = build_zip(f"packcrop-edge-v{version}.zip", edge_manifest)
+legacy_zip = os.path.join(ROOT, f"packcrop-extension-v{version}.zip")
 shutil.copyfile(edge_zip, legacy_zip)
 
 print(f"Built {ff_zip} ({os.path.getsize(ff_zip)} bytes)")

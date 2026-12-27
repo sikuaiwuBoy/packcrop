@@ -13,6 +13,14 @@ export interface GearItem {
  * so zero empty ad boxes or placeholder links render before live accounts are connected.
  */
 export const MONETIZATION = {
+  batchPro: {
+    enabled: true,
+    name: 'PackCrop Batch Pro — Lifetime License',
+    priceLabel: '$15',
+    freePreviewLimit: 3,
+    productId: 'prod_3WkdFfsJGDSqAvJFFVPof2',
+    checkoutUrl: 'https://www.creem.io/product/prod_3WkdFfsJGDSqAvJFFVPof2',
+  },
   proPack: {
     enabled: true,
     name: 'PackCrop Commercial Pro Pack',

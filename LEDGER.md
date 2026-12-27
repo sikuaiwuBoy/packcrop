@@ -21,6 +21,7 @@
 | 2026-12-27 | 阶段 0 | 支出 | `0.00` | `100.00` | 本地完成 PackCrop 全栈静态应用、单测与构建（Astro + Cloudflare Pages 免费方案） |
 | 2026-12-27 | 阶段 1 | 支出 | `-82.08` | `17.92` | 实付 `$12.29 USD`（`82.08 CNY`）via Google Pay / 招行万事达借记卡 / Cloudflare Registrar 注册 `packcrop.com`（1 年，2027-12-27 到期） |
 | 2026-12-27 | 阶段 2 | 支出 | `0.00` | `17.92` | 免费上架 Firefox AMO + Microsoft Edge Add-ons 扩展商店；扩建至 **7 大本地工具 / 10 篇实战指南 / 92 页静态站**（含 ZPL 查看器、批量条码/FNSKU、DXF 导出、`/pricing` 与 14 天退款政策）；开通 Cloudflare 免费邮箱 `support@packcrop.com`；创建 Creem `$19` 商品 `PackCrop Commercial Pro Pack`（`prod_2l0ecWGrrESgB3YPCSktYq`）并接入 `/pricing/`；发布 MIT 开源引流库 `sikuaiwuBoy/thermal-label-toolkit` 与 `GROWTH_KIT.md` |
+| 2026-12-27 | 阶段 2.5 | 支出 | `0.00` | `17.92` | 上线 **`$15` PackCrop Batch Pro 终身授权**（Creem `prod_3WkdFfsJGDSqAvJFFVPof2`，免后端客户端 License Key 校验、离线可用、最多 3 台设备）；新增 10 个高搜索量未饱和平台预设（**37 → 47 预设 / 104 静态页**：Flipkart、Meesho、Myntra、Amazon.in、Temu、SHEIN、Shopee、Lazada、AliExpress、Faire）；升级 3 档 `/pricing/` 与插件 `v1.1.0` 本地打包；触发规则：首单到账（≥ `$15`）后立即拨出 `$5`（`~36 CNY`）开通 Chrome Web Store 开发者账号 |
 
 ---
 

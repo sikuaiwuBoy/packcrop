@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LabelCropperApp from '../../components/LabelCropperApp';
 import AdSlot from '../../components/AdSlot.astro';
+import ProPackCallout from '../../components/ProPackCallout.astro';
 import GearRecommendations from '../../components/GearRecommendations.astro';
 import { LABEL_PRESETS, getRelatedPresets, type LabelPreset } from '../../data/presets';
 
@@ -145,6 +146,8 @@ const jsonLd = [
         </a>
       </div>
     </section>
+
+    <ProPackCallout context="batch" />
 
     <GearRecommendations />
   </div>

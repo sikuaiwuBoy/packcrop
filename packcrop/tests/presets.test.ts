@@ -8,8 +8,8 @@ import { SHEET_TEMPLATES } from '../src/lib/sheetImposer';
 import { CONTAINER_PRESETS } from '../src/lib/dimWeight';
 
 describe('SEO presets and landing page registries', () => {
-  it('contains 37 unique, valid marketplace and carrier presets', () => {
-    expect(LABEL_PRESETS.length).toBe(37);
+  it('contains 47 unique, valid marketplace and carrier presets', () => {
+    expect(LABEL_PRESETS.length).toBe(47);
     const slugs = new Set<string>();
     for (const p of LABEL_PRESETS) {
       expect(slugs.has(p.slug)).toBe(false);
