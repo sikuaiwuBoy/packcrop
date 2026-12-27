@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProPackCallout from '../../components/ProPackCallout.astro';
+
+const faqs = [
+  {
+    q: 'Can I download free 1:1 SVG, PDF, and DXF dielines without a subscription?',
+    a: 'Yes. PackCrop Box Dieline Studio exports parametric tuck-end cartons, FEFCO 0427 mailers, FEFCO 0201 shipping boxes, and rigid lid boxes in SVG, PDF, and AutoCAD R12 DXF completely free — no account or paywall.',
+  },
+  {
+    q: 'When should I buy the $19 PackCrop Commercial Pro Pack instead of using the free generator?',
+    a: 'If you want 32 standard industry box sizes pre-exported as 96 clean manufacturing files (SVG, PDF, and DXF) plus 5 CSV/ZPL barcode starter kits and a perpetual commercial license in one instant download, Pro saves hours of sizing work.',
+  },
+  {
+    q: 'When is a paid 3D mockup subscription still better?',
+    a: 'If you specifically need photorealistic ray-traced studio lighting renders or branded video spin mockups for marketing campaigns, a dedicated mockup subscription makes sense. For production dielines and CAD files, PackCrop covers the job for $0 (or $19 once).',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Best Free Pacdora Alternative for 1:1 SVG, PDF & DXF Dielines | PackCrop"
+  description="Looking for a free Pacdora alternative to export 1:1 mm box dielines in SVG, PDF & AutoCAD DXF without a monthly subscription? Compare features and generate dielines free."
+  ogImage="/pro-pack-preview.png"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <nav class="mb-4 flex items-center gap-2 text-xs text-slate-500">
+      <a href="/" class="hover:text-orange-600">Home</a>
+      <span>/</span>
+      <a href="/box-dieline" class="hover:text-orange-600">Box Dieline</a>
+      <span>/</span>
+      <span class="font-semibold text-slate-800">Pacdora Alternative</span>
+    </nav>
+
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">
+      Honest Tool Comparison
+    </p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Free Pacdora Alternative for Production Box Dielines
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Subscription packaging platforms like Pacdora excel at photorealistic marketing renders,
+      but many small e-commerce brands only need accurate{' '}<strong>1:1 millimeter dielines</strong>{' '}
+      for their printer or steel-rule die maker. PackCrop exports clean SVG, PDF, and AutoCAD R12
+      DXF dielines directly in your browser with zero monthly fees.
+    </p>
+
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <table class="w-full min-w-[540px] text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+            <th class="px-5 py-3">Feature</th>
+            <th class="px-5 py-3 text-slate-900">PackCrop</th>
+            <th class="px-5 py-3">Typical Paid Mockup SaaS</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-5 py-3 font-semibold">1:1 SVG / PDF / DXF Export</td>
+            <td class="px-5 py-3 font-semibold text-emerald-700">$0 Free Forever</td>
+            <td class="px-5 py-3 text-slate-600">Paid subscription tier (~$29+/mo)</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">Account Required</td>
+            <td class="px-5 py-3 font-semibold text-emerald-700">No Account / Works Offline</td>
+            <td class="px-5 py-3 text-slate-600">Mandatory login + cloud project storage</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">3D Fold Preview</td>
+            <td class="px-5 py-3">Interactive Canvas folding slider</td>
+            <td class="px-5 py-3 text-slate-600">Ray-traced photorealistic renders</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">Bulk Commercial Pack</td>
+            <td class="px-5 py-3 font-semibold text-slate-900">$19 one-time (32 sizes / 96 CAD files)</td>
+            <td class="px-5 py-3 text-slate-600">Recurring monthly/annual billing</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">Privacy</td>
+            <td class="px-5 py-3 font-semibold text-emerald-700">100% Browser-Local (Zero Upload)</td>
+            <td class="px-5 py-3 text-slate-600">Files processed on remote servers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/box-dieline"
+        class="rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-700"
+      >
+        Open Free 3D Box Dieline Studio →
+      </a>
+      <a
+        href="/pricing"
+        class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+      >
+        Inspect $19 Commercial Pro Pack (104 Files)
+      </a>
+    </div>
+
+    <ProPackCallout context="dieline" />
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="mt-4 divide-y divide-slate-100">
+        {faqs.map((item) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <h3 class="text-sm font-semibold text-slate-900">{item.q}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

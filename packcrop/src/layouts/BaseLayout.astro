@@ -6,13 +6,17 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  ogImage?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description, canonicalPath, jsonLd } = Astro.props;
+const { title, description, canonicalPath, ogImage, jsonLd } = Astro.props;
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 const path = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
+const ogImageUrl = ogImage
+  ? `${siteOrigin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+  : undefined;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const navLinks = [
   { href: '/crop', label: 'Crop' },
@@ -43,9 +47,11 @@ const isNavActive = (href: string) =>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
     <meta name="theme-color" content="#0f172a" />
 
     {hasActiveAdSense() && (

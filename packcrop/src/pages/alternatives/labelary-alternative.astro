@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProPackCallout from '../../components/ProPackCallout.astro';
+
+const faqs = [
+  {
+    q: 'Why choose a browser-local Labelary alternative?',
+    a: 'Every live UPS, FedEx, USPS, or Amazon FBA ZPL label contains real customer names, addresses, and tracking numbers. Rendering ZPL strictly inside browser memory keeps PII completely off third-party servers and avoids API throttling.',
+  },
+  {
+    q: 'Does PackCrop support multi-label .zpl batches and 300 DPI?',
+    a: 'Yes. Drop any .zpl or .txt file with multiple ^XA...^XZ blocks, toggle between 203 DPI (8 dpmm) and 300 DPI (12 dpmm), inspect each label visually, and download a single exact-scale multi-page vector PDF.',
+  },
+  {
+    q: 'What ZPL commands are supported right now?',
+    a: '^PW, ^LL, ^LH, ^CF, ^BY, ^FO/^FT, ^A0/^A, ^FB, ^FH, ^FR reverse text, ^GB boxes/lines, ^GC circles, ^BC Code 128, ^B3 Code 39, and ^GFA ASCII hex bitmaps with run-length compression.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Private Labelary Alternative — Zero-Upload ZPL Viewer & PDF Converter | PackCrop"
+  description="Need a private Labelary alternative that never uploads customer addresses? Preview Zebra ZPL II batches and export 4×6 vector PDFs 100% offline inside your browser."
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <nav class="mb-4 flex items-center gap-2 text-xs text-slate-500">
+      <a href="/" class="hover:text-orange-600">Home</a>
+      <span>/</span>
+      <a href="/zpl-viewer" class="hover:text-orange-600">ZPL Viewer</a>
+      <span>/</span>
+      <span class="font-semibold text-slate-800">Labelary Alternative</span>
+    </nav>
+
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">
+      Privacy-First ZPL Comparison
+    </p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Zero-Upload Labelary Alternative (100% Local ZPL → PDF)
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Remote ZPL APIs like Labelary are convenient for synthetic test strings, but production
+      shipping labels carry real buyer PII. PackCrop parses ZPL II commands and generates crisp
+      4×6 vector PDFs strictly inside your browser — disconnect Wi-Fi and it still works.
+    </p>
+
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <table class="w-full min-w-[540px] text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+            <th class="px-5 py-3">Criterion</th>
+            <th class="px-5 py-3 text-slate-900">PackCrop ZPL Viewer</th>
+            <th class="px-5 py-3">Cloud ZPL APIs</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-5 py-3 font-semibold">Buyer Address Privacy</td>
+            <td class="px-5 py-3 font-semibold text-emerald-700">100% Local (Zero Upload)</td>
+            <td class="px-5 py-3 text-slate-600">Sent over HTTPS to remote server</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">Rate Limits</td>
+            <td class="px-5 py-3 font-semibold text-emerald-700">Unlimited (your CPU)</td>
+            <td class="px-5 py-3 text-slate-600">Per-second / daily API quotas</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">Works Offline</td>
+            <td class="px-5 py-3 font-semibold text-emerald-700">Yes</td>
+            <td class="px-5 py-3 text-slate-600">No</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">Output Format</td>
+            <td class="px-5 py-3">Multi-page Vector PDF + PNG</td>
+            <td class="px-5 py-3 text-slate-600">PNG / PDF via HTTP response</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3 font-semibold">Proprietary `:Z64:` Logos</td>
+            <td class="px-5 py-3 text-slate-600">Flagged with warning (ASCII `^GFA` supported)</td>
+            <td class="px-5 py-3 text-slate-600">Full server-side ZPL engine</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/zpl-viewer"
+        class="rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-700"
+      >
+        Open Local ZPL Viewer →
+      </a>
+      <a
+        href="https://github.com/sikuaiwuBoy/thermal-label-toolkit"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+      >
+        Free MIT ZPL CLI Toolkit (GitHub)
+      </a>
+    </div>
+
+    <ProPackCallout context="barcode" />
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="mt-4 divide-y divide-slate-100">
+        {faqs.map((item) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <h3 class="text-sm font-semibold text-slate-900">{item.q}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

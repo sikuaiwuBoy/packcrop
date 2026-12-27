@@ -23,6 +23,65 @@ const faqs = [
   },
 ];
 
+const manifestGroups = [
+  {
+    folder: '01-Tuck-End-Cartons/ (10 sizes × SVG, PDF, DXF = 30 files)',
+    spec: '0.4–0.5 mm SBS cardstock • 3 mm bleed',
+    items: [
+      'Cosmetic Dropper 30ml (40×40×115 mm)',
+      'Serum Bottle (55×55×155 mm)',
+      'Lipstick Tube (26×26×90 mm)',
+      'Candle 8oz (85×85×105 mm)',
+      'Candle 12oz (95×95×115 mm)',
+      'Supplement Bottle (65×65×120 mm)',
+      'Perfume 50ml (60×38×130 mm)',
+      'Soap Bar (90×65×32 mm)',
+      'Tea Carton (80×70×140 mm)',
+      'Phone Case Box (105×22×185 mm)',
+    ],
+  },
+  {
+    folder: '02-Mailer-Boxes-FEFCO-0427/ (10 sizes × SVG, PDF, DXF = 30 files)',
+    spec: '1.5 mm E-Flute corrugated • 3 mm bleed',
+    items: [
+      'Jewelry Mailer (140×100×40 mm)',
+      'Skincare Trio (200×140×65 mm)',
+      'Standard Brand Mailer (220×160×75 mm)',
+      'Apparel Tee Mailer (260×200×55 mm)',
+      'Coffee Roaster Box (240×180×90 mm)',
+      'Subscription Small (210×150×70 mm)',
+      'Subscription Medium (280×210×85 mm)',
+      'Subscription Large (340×240×100 mm)',
+      'Book / Journal Mailer (250×180×45 mm)',
+      'Electronics Kit (230×170×65 mm)',
+    ],
+  },
+  {
+    folder: '03-Shipping-Cartons-FEFCO-0201/ (6 sizes × SVG, PDF, DXF = 18 files)',
+    spec: '3.0 mm B-Flute corrugated • 3 mm bleed',
+    items: [
+      'USPS Sub-1ft³ Compact (254×203×152 mm / 10×8×6″)',
+      'Standard Parcel (305×254×203 mm / 12×10×8″)',
+      'Exact 1-Cubic-Foot (304×304×304 mm / ~12×12×12″)',
+      'Amazon FBA Small (355×254×203 mm / 14×10×8″)',
+      'Amazon FBA Medium (457×355×305 mm / 18×14×12″)',
+      'Amazon FBA Master (508×406×355 mm / 20×16×14″)',
+    ],
+  },
+  {
+    folder: '04-Rigid-Lid-Boxes/ (6 sizes × SVG, PDF, DXF = 18 files)',
+    spec: '2.0 mm greyboard / chipboard • auto lid clearance',
+    items: [
+      'Watch / Jewelry Rigid (100×100×65 mm)',
+      'Luxury Candle Gift (120×120×125 mm)',
+      'Skincare Gift Set (210×150×70 mm)',
+      'Artisan Chocolate Box (220×160×40 mm)',
+      'Apparel / Scarf Rigid (280×220×65 mm)',
+      'Footwear / Handbag Rigid (330×220×125 mm)',
+    ],
+  },
+];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -53,7 +112,8 @@ const jsonLd = [
 
 <BaseLayout
   title="Pricing — Free Local Tools & $19 Commercial Pro Pack | PackCrop"
-  description="Use all 7 browser-local PackCrop tools free forever, or unlock the $19 one-time Commercial Pro Pack with 30+ SVG/PDF/DXF packaging dielines and bulk CSV barcode kits."
+  description="Use all 7 browser-local PackCrop tools free forever, or unlock the $19 one-time Commercial Pro Pack with 32 SVG/PDF/DXF packaging dielines (96 CAD files) and CSV kits."
+  ogImage="/pro-pack-preview.png"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
@@ -161,6 +221,81 @@ const jsonLd = [
         Privacy Policy
       </a>.
     </div>
+
+    <!-- Visual Bundle Preview & Value Anchor -->
+    <section class="mt-12 grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <img
+          src="/pro-pack-preview.png"
+          alt="PackCrop Commercial Pro Pack preview — 32 box dielines and 96 SVG, PDF, and AutoCAD DXF files"
+          width="1280"
+          height="800"
+          class="w-full rounded-xl border border-slate-200 shadow-sm"
+        />
+      </div>
+      <div class="space-y-4 lg:col-span-5">
+        <span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-800">
+          What You Actually Download
+        </span>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+          104 Ready-to-Use Files for $19 Once
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-600">
+          Most packaging mockup platforms charge <strong>$29+/month</strong> just to unlock SVG or
+          DXF export. PackCrop Commercial Pro gives you a permanent ZIP download with 96 exact 1:1
+          millimeter CAD/print files, 5 CSV/ZPL starter kits, a print-prep cheatsheet, and a
+          perpetual commercial license.
+        </p>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a
+            href={MONETIZATION.proPack.checkoutUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-orange-700"
+          >
+            Download Pro Pack ($19) →
+          </a>
+          <a
+            href="/box-dieline/mailer-box"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"
+          >
+            Try 1 Free Live Box First →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 32-Box Manifest -->
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">
+            Complete 32-Box Dieline Manifest (Inside the ZIP)
+          </h2>
+          <p class="mt-1 text-xs text-slate-600">
+            Every box size ships in 3 exact 1:1 mm formats: <code>.svg</code> (Illustrator / Inkscape),{' '}
+            <code>.pdf</code> (print shops), and <code>.dxf</code> (AutoCAD R12, CUT / CREASE / BLEED layers).
+          </p>
+        </div>
+        <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
+          + 5 CSV / ZPL Kits + License
+        </span>
+      </div>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        {manifestGroups.map((group) => (
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 class="text-xs font-bold text-slate-900">{group.folder}</h3>
+            <p class="mt-0.5 text-[11px] font-medium text-orange-700">{group.spec}</p>
+            <ul class="mt-3 space-y-1 text-xs text-slate-700">
+              {group.items.map((item) => (
+                <li>• {item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
 
     <!-- FAQ -->
     <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
