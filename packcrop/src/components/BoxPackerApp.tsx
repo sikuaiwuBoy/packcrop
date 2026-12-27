@@ -16,13 +16,27 @@ const LAYER_COLORS = [
   ['#06b6d4', '#0891b2', '#0e7490'], // cyan
 ];
 
-export default function BoxPackerApp() {
-  const [unitSystem, setUnitSystem] = useState<UnitSystem>('imperial');
-  const [boxL, setBoxL] = useState(16);
-  const [boxW, setBoxW] = useState(12);
-  const [boxH, setBoxH] = useState(10);
-  const [boxWeight, setBoxWeight] = useState(6.5);
-  const [containerId, setContainerId] = useState('us-pallet');
+interface Props {
+  initialUnitSystem?: UnitSystem;
+  initialContainerId?: string;
+  initialBox?: { l: number; w: number; h: number; weight: number };
+  highlightedCarrierId?: string;
+}
+
+export default function BoxPackerApp({
+  initialUnitSystem = 'imperial',
+  initialContainerId = 'us-pallet',
+  initialBox,
+  highlightedCarrierId,
+}: Props) {
+  const [unitSystem, setUnitSystem] = useState<UnitSystem>(initialUnitSystem);
+  const [boxL, setBoxL] = useState(initialBox?.l ?? (initialUnitSystem === 'metric' ? 40 : 16));
+  const [boxW, setBoxW] = useState(initialBox?.w ?? (initialUnitSystem === 'metric' ? 30 : 12));
+  const [boxH, setBoxH] = useState(initialBox?.h ?? (initialUnitSystem === 'metric' ? 25 : 10));
+  const [boxWeight, setBoxWeight] = useState(
+    initialBox?.weight ?? (initialUnitSystem === 'metric' ? 6 : 6.5)
+  );
+  const [containerId, setContainerId] = useState(initialContainerId);
   const [allowAllRotations, setAllowAllRotations] = useState(false);
   const [yawDeg, setYawDeg] = useState(38);
   const [pitchDeg, setPitchDeg] = useState(26);
@@ -518,10 +532,22 @@ export default function BoxPackerApp() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {dimRows.map((row) => (
-                <tr key={row.id} className="hover:bg-slate-50">
-                  <td className="py-3 pr-4">
-                    <div className="font-semibold text-slate-900">{row.carrier}</div>
+              {dimRows.map((row) => {
+                const isHighlighted = highlightedCarrierId === row.id;
+                return (
+                <tr
+                  key={row.id}
+                  className={isHighlighted ? 'bg-orange-50/70 ring-1 ring-inset ring-orange-200' : 'hover:bg-slate-50'}
+                >
+                  <td className={`py-3 pr-4 ${isHighlighted ? 'border-l-4 border-orange-500 pl-3' : ''}`}>
+                    <div className="flex items-center gap-2 font-semibold text-slate-900">
+                      <span>{row.carrier}</span>
+                      {isHighlighted && (
+                        <span className="rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-orange-800">
+                          Selected
+                        </span>
+                      )}
+                    </div>
                     <div className="text-xs text-slate-500">{row.serviceNote}</div>
                   </td>
                   <td className="py-3 pr-4 text-xs font-medium text-slate-600">
@@ -546,7 +572,8 @@ export default function BoxPackerApp() {
                   </td>
                   <td className="py-3 text-xs text-slate-600">{row.savingsTip}</td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

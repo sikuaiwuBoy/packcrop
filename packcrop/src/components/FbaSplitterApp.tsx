@@ -15,10 +15,23 @@ import {
 import { LABEL_SIZE_LIST, type TargetLabelSize } from '../lib/pdfCrop';
 import { createSampleFba30UpPdf } from '../lib/samplePdf';
 
-export default function FbaSplitterApp() {
-  const [templateId, setTemplateId] = useState('avery-5160');
-  const [targetSize, setTargetSize] = useState<TargetLabelSize>('2.25x1.25');
-  const [maxLabels, setMaxLabels] = useState<string>('14');
+interface Props {
+  initialTemplateId?: string;
+  initialTargetSize?: TargetLabelSize;
+  initialMaxLabels?: string;
+}
+
+export default function FbaSplitterApp({
+  initialTemplateId,
+  initialTargetSize,
+  initialMaxLabels,
+}: Props) {
+  const startTpl = getSheetTemplate(initialTemplateId ?? 'avery-5160');
+  const [templateId, setTemplateId] = useState(startTpl.id);
+  const [targetSize, setTargetSize] = useState<TargetLabelSize>(
+    initialTargetSize ?? startTpl.defaultThermalTarget
+  );
+  const [maxLabels, setMaxLabels] = useState<string>(initialMaxLabels ?? '14');
   const [marginPt, setMarginPt] = useState(3);
   const [autoRotate, setAutoRotate] = useState(true);
   const [fileName, setFileName] = useState<string | null>(null);

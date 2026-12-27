@@ -15,10 +15,19 @@ import {
 } from '../lib/sheetImposer';
 import { createSampleSingleLabelPdf } from '../lib/samplePdf';
 
-export default function StickerSheetApp() {
-  const [templateId, setTemplateId] = useState('avery-5160');
-  const [skipped, setSkipped] = useState<Set<number>>(() => new Set([0, 1, 2, 3, 4]));
-  const [copiesPerPage, setCopiesPerPage] = useState(12);
+interface Props {
+  initialTemplateId?: string;
+}
+
+export default function StickerSheetApp({ initialTemplateId }: Props) {
+  const startId = initialTemplateId ?? 'avery-5160';
+  const startTpl = getSheetTemplate(startId);
+  const startTotal = startTpl.cols * startTpl.rows;
+  const [templateId, setTemplateId] = useState(startId);
+  const [skipped, setSkipped] = useState<Set<number>>(
+    () => new Set(startTotal >= 20 ? [0, 1, 2, 3, 4] : [0])
+  );
+  const [copiesPerPage, setCopiesPerPage] = useState(startTotal >= 20 ? 12 : Math.min(3, startTotal));
   const [drawCutGuides, setDrawCutGuides] = useState(true);
   const [fileName, setFileName] = useState<string | null>(null);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);

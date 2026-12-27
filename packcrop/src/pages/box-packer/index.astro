@@ -1,8 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import BoxPackerApp from '../components/BoxPackerApp';
-import AdSlot from '../components/AdSlot.astro';
-import GearRecommendations from '../components/GearRecommendations.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BoxPackerApp from '../../components/BoxPackerApp';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+import { PACKER_PAGES } from '../../data/packerPages';
+
+const carrierPages = PACKER_PAGES.filter((p) => p.category === 'carrier');
+const containerPages = PACKER_PAGES.filter((p) => p.category === 'container');
 
 const faqs = [
   {
@@ -64,6 +68,32 @@ const jsonLd = [
     <AdSlot slotKey="belowTool" />
 
     <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Dedicated Carrier Dim-Weight Calculators</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {carrierPages.map((p) => (
+          <a
+            href={`/box-packer/${p.slug}`}
+            class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-orange-400 hover:bg-orange-50/40"
+          >
+            {p.shortName} →
+          </a>
+        ))}
+      </div>
+
+      <h2 class="mt-8 text-xl font-bold text-slate-900">Pallets, FBA Cartons &amp; Ocean Containers</h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {containerPages.map((p) => (
+          <a
+            href={`/box-packer/${p.slug}`}
+            class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-orange-400 hover:bg-orange-50/40"
+          >
+            {p.shortName} →
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
       <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
       <div class="mt-4 divide-y divide-slate-100">
         {faqs.map((item) => (

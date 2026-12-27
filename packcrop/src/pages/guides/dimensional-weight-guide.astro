@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+---
+
+<BaseLayout
+  title="2026 Dimensional Weight Guide: UPS, FedEx, USPS, DHL & FBA Formulas | PackCrop"
+  description="Complete 2026 carrier dimensional weight guide: 139 vs 166 divisors, 5,000 cm³/kg metric rule, USPS 1,728 in³ threshold, and practical ways to stop paying for empty air."
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Logistics Guide</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      2026 Carrier Dimensional Weight Guide (Formulas &amp; Fee Traps)
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Dimensional weight ("dim weight" or "volumetric weight") charges you based on box volume
+      instead of scale weight whenever a parcel is light but bulky. Use these exact 2026 divisors to
+      spot billing traps before you buy postage.
+    </p>
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">1. Quick-Reference Divisor Table (2026)</h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[560px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <th class="py-2 pr-4">Carrier</th>
+              <th class="py-2 pr-4">Imperial (in³/lb)</th>
+              <th class="py-2 pr-4">Metric (cm³/kg)</th>
+              <th class="py-2">Threshold Rule</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 tabular-nums">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">
+                <a href="/box-packer/ups-dimensional-weight-calculator" class="text-orange-700 hover:underline">UPS</a>
+              </td>
+              <td class="py-2.5 pr-4">139</td>
+              <td class="py-2.5 pr-4">5,000</td>
+              <td class="py-2.5">Applies to all boxes</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">
+                <a href="/box-packer/fedex-dimensional-weight-calculator" class="text-orange-700 hover:underline">FedEx</a>
+              </td>
+              <td class="py-2.5 pr-4">139</td>
+              <td class="py-2.5 pr-4">5,000</td>
+              <td class="py-2.5">Applies to all boxes</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">
+                <a href="/box-packer/usps-dimensional-weight-calculator" class="text-orange-700 hover:underline">USPS</a>
+              </td>
+              <td class="py-2.5 pr-4">166</td>
+              <td class="py-2.5 pr-4">~6,000 equiv.</td>
+              <td class="py-2.5">Only when volume &gt; 1,728 in³ (1 ft³)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">
+                <a href="/box-packer/dhl-express-volumetric-weight-calculator" class="text-orange-700 hover:underline">DHL Express</a>
+              </td>
+              <td class="py-2.5 pr-4">139</td>
+              <td class="py-2.5 pr-4">5,000</td>
+              <td class="py-2.5">Rounded to 0.5 kg increments</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">
+                <a href="/box-packer/amazon-fba-box-size-weight-calculator" class="text-orange-700 hover:underline">Amazon FBA</a>
+              </td>
+              <td class="py-2.5 pr-4">139</td>
+              <td class="py-2.5 pr-4">5,000</td>
+              <td class="py-2.5">Max 25″ side / 50 lb standard carton</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+      <h2 class="text-xl font-bold text-slate-900">2. Three Fast Ways to Slash Dim-Weight Charges</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li><strong>Stay under 1,728 in³ for USPS:</strong> Dropping a 13×12×12″ box down to 12×12×12″ removes USPS dimensional pricing completely.</li>
+        <li><strong>Eliminate box bulge:</strong> Optical carrier dimensioners laser the widest outer face and round fractions up to the next inch.</li>
+        <li><strong>Use poly mailers for soft goods:</strong> Apparel and pillows ship dramatically cheaper in snug poly bags than rigid oversized corrugated boxes.</li>
+      </ul>
+    </section>
+
+    <AdSlot slotKey="inGuide" />
+
+    <section class="mt-8 rounded-2xl border border-orange-200 bg-orange-50/60 p-6">
+      <h2 class="text-lg font-bold text-slate-900">Run Your Exact Box Numbers Now</h2>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a href="/box-packer" class="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700">
+          3D Box &amp; Dim-Weight Calculator
+        </a>
+        <a href="/box-packer/us-pallet-load-calculator" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          US Pallet (48×40")
+        </a>
+        <a href="/box-packer/eur-pallet-load-calculator" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          EUR Pallet (120×80)
+        </a>
+        <a href="/box-packer/40ft-high-cube-container-calculator" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          40ft High Cube (40HQ)
+        </a>
+      </div>
+    </section>
+
+    <GearRecommendations />
+  </article>
+</BaseLayout>

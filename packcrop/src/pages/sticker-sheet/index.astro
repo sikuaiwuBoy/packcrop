@@ -1,8 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import StickerSheetApp from '../components/StickerSheetApp';
-import AdSlot from '../components/AdSlot.astro';
-import GearRecommendations from '../components/GearRecommendations.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StickerSheetApp from '../../components/StickerSheetApp';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+import { SHEET_LANDING_PAGES } from '../../data/sheetLandingPages';
 
 const faqs = [
   {
@@ -64,6 +65,25 @@ const jsonLd = [
     <AdSlot slotKey="belowTool" />
 
     <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Dedicated Sticker Sheet Templates</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        Jump directly to pre-calibrated dimensions and alignment checklists for your exact sheet stock.
+      </p>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {SHEET_LANDING_PAGES.map((p) => (
+          <a
+            href={`/sticker-sheet/${p.slug}`}
+            class="rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-orange-400 hover:bg-orange-50/40"
+          >
+            <div class="text-sm font-bold text-slate-900">{p.shortName}</div>
+            <div class="mt-1 text-xs text-slate-500">{p.layoutLabel}</div>
+            <div class="mt-1 text-[11px] font-medium text-orange-700">{p.labelSizeMetric}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
       <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
       <div class="mt-4 divide-y divide-slate-100">
         {faqs.map((item) => (

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+---
+
+<BaseLayout
+  title="Amazon FBA Label Requirements & Sizes Guide (FNSKU, 30-Up, 4×6 Box) | PackCrop"
+  description="Practical checklist for Amazon FBA FNSKU barcode labels, 30-up Avery 5160 sheets, EU 24-up A4 sheets, 4×6 shipping box labels, and the 25-inch / 50 lb carton limit."
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Amazon FBA Guide</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Amazon FBA Label Sizes &amp; Inbound Carton Requirements
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Inbound label defects delay check-ins and trigger Amazon prep fees. Keep this quick size and
+      placement cheat sheet handy before sealing your next FBA shipment.
+    </p>
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">1. FNSKU Product Barcode Labels</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li><strong>US sheet format:</strong> Avery 5160 30-up (2.625 × 1 in on US Letter) or compact 40-up.</li>
+        <li><strong>EU / UK sheet format:</strong> A4 24-up (70 × 36 mm) or Avery L7160 21-up.</li>
+        <li><strong>Thermal roll format:</strong> 2.25 × 1.25 in (57 × 32 mm) or 2 × 1 in (51 × 25 mm).</li>
+        <li><strong>Cover existing barcodes:</strong> Always place the FNSKU sticker flat over any original UPC/EAN barcode so fulfillment scanners never grab the wrong code.</li>
+      </ul>
+      <div class="flex flex-wrap gap-2.5 pt-2">
+        <a href="/fba-splitter/avery-5160-to-thermal" class="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+          Split 30-Up → Thermal
+        </a>
+        <a href="/fba-splitter/eu-24up-a4-to-thermal" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">
+          Split EU 24-Up → Thermal
+        </a>
+        <a href="/sticker-sheet/avery-5160" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">
+          Reuse Partial Avery 5160 Sheet
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">2. Outer Shipping Box Labels &amp; Carton Limits</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li><strong>Outer box label size:</strong> Standard 4 × 6 in (102 × 152 mm) direct thermal — place flat on the top/side surface, never over a taped seam.</li>
+        <li><strong>Max carton dimensions:</strong> 25 × 25 × 25 in for standard-size items.</li>
+        <li><strong>Max carton weight:</strong> 50 lb (22.68 kg) per box unless holding a single oversized item.</li>
+      </ul>
+      <div class="flex flex-wrap gap-2.5 pt-2">
+        <a href="/crop/amazon-fba-4x6" class="rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-700">
+          Crop FBA Box Label (4×6)
+        </a>
+        <a href="/box-packer/amazon-fba-box-size-weight-calculator" class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">
+          Check 25″ / 50 lb Carton Limit
+        </a>
+      </div>
+    </section>
+
+    <AdSlot slotKey="inGuide" />
+    <GearRecommendations />
+  </article>
+</BaseLayout>
