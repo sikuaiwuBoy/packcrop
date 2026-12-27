@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+
+const faqs = [
+  {
+    q: 'Is PackCrop Commercial Pro a subscription or a one-time payment?',
+    a: 'It is a single $19 USD one-time payment with no recurring subscription fees and no surprise renewals.',
+  },
+  {
+    q: 'How are the digital files delivered after purchase?',
+    a: 'Files are delivered digitally immediately after checkout confirmation as downloadable SVG, 1:1 print-ready PDF, AutoCAD R12 DXF, and CSV template bundles.',
+  },
+  {
+    q: 'What does the commercial license cover?',
+    a: 'You may use the included packaging dielines and barcode CSV starter templates for your own e-commerce brand, prep center, warehouse, or client print production runs without attribution.',
+  },
+  {
+    q: 'What is your refund policy?',
+    a: 'We offer a straightforward 14-day full refund guarantee. If the Commercial Pro pack does not fit your workflow, email support@packcrop.com within 14 days of purchase with your order ID for a prompt refund.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'PackCrop Commercial Pro Pack',
+    description:
+      'One-time digital download and commercial license featuring 30+ ready-to-manufacture packaging dielines (SVG, PDF & AutoCAD DXF) plus bulk CSV barcode starter templates.',
+    url: `${siteOrigin}/pricing`,
+    offers: {
+      '@type': 'Offer',
+      price: '19.00',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: `${siteOrigin}/pricing`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Pricing — Free Local Tools & $19 Commercial Pro Pack | PackCrop"
+  description="Use all 7 browser-local PackCrop tools free forever, or unlock the $19 one-time Commercial Pro Pack with 30+ SVG/PDF/DXF packaging dielines and bulk CSV barcode kits."
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-bold uppercase tracking-wider text-orange-600">
+        Simple, Transparent Pricing
+      </p>
+      <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Free Core Tools. Optional Pro Pack.
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600">
+        All 7 browser-local shipping label, ZPL, barcode, and dieline generators stay{' '}
+        <strong>$0 forever</strong>. Upgrade once only if you want ready-to-manufacture commercial
+        template bundles.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <!-- Free Tier -->
+      <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-slate-900">Free Local Tools</h2>
+          <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+            Always Free
+          </span>
+        </div>
+        <div class="mt-4 flex items-baseline gap-1">
+          <span class="text-4xl font-extrabold tracking-tight text-slate-900">$0</span>
+          <span class="text-sm font-medium text-slate-500">forever • no account</span>
+        </div>
+        <p class="mt-2 text-sm text-slate-600">
+          Everything solo sellers and warehouses need for daily zero-upload fulfillment.
+        </p>
+
+        <ul class="mt-6 flex-1 space-y-2.5 text-sm text-slate-700">
+          <li>✓ 4×6 Thermal Label Cropper (37 marketplace &amp; carrier presets)</li>
+          <li>✓ Partial Sticker Sheet Saver (Avery 5160, 4-up, 2-up, A4)</li>
+          <li>✓ Amazon FBA 30-Up → Thermal Label Splitter</li>
+          <li>✓ Local ZPL II Viewer &amp; 4×6 Vector PDF Converter</li>
+          <li>✓ Bulk Barcode &amp; FNSKU CSV Generator (Code 128/39, UPC, EAN)</li>
+          <li>✓ 3D Pallet/Container Packer &amp; 2026 Dim-Weight Calculator</li>
+          <li>✓ 3D Box Dieline Studio (SVG, PDF &amp; AutoCAD DXF export)</li>
+        </ul>
+
+        <a
+          href="/crop"
+          class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50"
+        >
+          Use Free Tools →
+        </a>
+      </div>
+
+      <!-- Commercial Pro Pack -->
+      <div class="flex flex-col rounded-2xl border-2 border-orange-500 bg-white p-7 shadow-md">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-slate-900">PackCrop Commercial Pro</h2>
+          <span class="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-bold text-orange-800">
+            One-Time License
+          </span>
+        </div>
+        <div class="mt-4 flex items-baseline gap-1">
+          <span class="text-4xl font-extrabold tracking-tight text-slate-900">$19</span>
+          <span class="text-sm font-medium text-slate-500">USD • one-time payment</span>
+        </div>
+        <p class="mt-2 text-sm text-slate-600">
+          Production-ready digital download &amp; commercial license for brands, prep centers, and
+          print studios.
+        </p>
+
+        <ul class="mt-6 flex-1 space-y-2.5 text-sm text-slate-700">
+          <li>✓ <strong>30+ commercial box dieline templates</strong> (tuck-end, FEFCO 0427 mailers, FEFCO 0201 cartons &amp; rigid lid boxes)</li>
+          <li>✓ Clean 1:1 mm <strong>SVG, PDF &amp; AutoCAD R12 DXF</strong> files with CUT / CREASE / BLEED layers</li>
+          <li>✓ Bulk CSV barcode &amp; warehouse bin starter pack (FNSKU, UPC-A/EAN-13, rack tags)</li>
+          <li>✓ Commercial usage license for brand packaging &amp; client print runs</li>
+          <li>✓ Instant digital delivery • zero recurring subscription</li>
+          <li>✓ <strong>14-day full refund guarantee</strong> via support@packcrop.com</li>
+        </ul>
+
+        <a
+          href="mailto:support@packcrop.com?subject=PackCrop%20Commercial%20Pro%20(%2419)"
+          class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+        >
+          Request Early Access / Buy ($19)
+        </a>
+        <p class="mt-2.5 text-center text-[11px] text-slate-500">
+          Secure checkout powered by our Merchant of Record. Direct self-serve checkout link activates upon verification.
+        </p>
+      </div>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-700">
+      Questions about file formats, licensing, or refunds? Email{' '}
+      <a href="mailto:support@packcrop.com" class="font-semibold text-orange-700 hover:underline">
+        support@packcrop.com
+      </a>{' '}
+      — see our{' '}
+      <a href="/terms" class="font-semibold text-slate-900 hover:underline">
+        Terms &amp; 14-Day Refund Policy
+      </a>{' '}
+      and{' '}
+      <a href="/privacy" class="font-semibold text-slate-900 hover:underline">
+        Privacy Policy
+      </a>.
+    </div>
+
+    <!-- FAQ -->
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Pricing &amp; Refund FAQ</h2>
+      <div class="mt-4 divide-y divide-slate-100">
+        {faqs.map((item) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <h3 class="text-sm font-semibold text-slate-900">{item.q}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
