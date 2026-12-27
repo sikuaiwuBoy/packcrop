@@ -18,7 +18,7 @@ interface Props {
 
 const { preset } = Astro.props;
 const related = getRelatedPresets(preset);
-const siteOrigin = (Astro.site?.toString() || 'https://packcrop.pages.dev').replace(/\/+$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 
 const jsonLd = [
   {

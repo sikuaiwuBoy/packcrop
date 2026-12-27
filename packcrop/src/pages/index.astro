@@ -6,7 +6,7 @@ import { LABEL_PRESETS } from '../data/presets';
 const marketplaces = LABEL_PRESETS.filter((p) => p.category === 'marketplace');
 const carriers = LABEL_PRESETS.filter((p) => p.category === 'carrier');
 
-const siteOrigin = (Astro.site?.toString() || 'https://packcrop.pages.dev').replace(/\/+$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 
 const homeSchema = {
   '@context': 'https://schema.org',

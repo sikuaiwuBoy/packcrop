@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description, canonicalPath, jsonLd } = Astro.props;
-const siteOrigin = (Astro.site?.toString() || 'https://packcrop.pages.dev').replace(/\/+$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 const path = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
