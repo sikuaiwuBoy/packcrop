@@ -1,4 +1,6 @@
+import json
 import os
+import shutil
 import struct
 import zipfile
 import zlib
@@ -16,22 +18,17 @@ def make_png(size: int) -> bytes:
         ny = y / max(1, size - 1)
         for x in range(size):
             nx = x / max(1, size - 1)
-            # Base dark slate background #0F172A
             r, g, b, a = 15, 23, 42, 255
 
-            # White label card center
             if 0.22 <= nx <= 0.78 and 0.18 <= ny <= 0.82:
                 r, g, b = 248, 250, 252
-                # Header bar inside label
                 if 0.30 <= nx <= 0.70 and 0.28 <= ny <= 0.36:
                     r, g, b = 15, 23, 42
-                # Barcode stripes
                 if 0.30 <= nx <= 0.70 and 0.50 <= ny <= 0.72:
                     stripe = int((nx - 0.30) * 32)
                     if stripe % 2 == 0 and stripe % 5 != 0:
                         r, g, b = 15, 23, 42
 
-            # Orange crop brackets #EA580C (top-left & bottom-right)
             thick = 0.08
             if (0.10 <= nx <= 0.34 and 0.10 <= ny <= 0.10 + thick) or (
                 0.10 <= nx <= 0.10 + thick and 0.10 <= ny <= 0.34
@@ -45,7 +42,12 @@ def make_png(size: int) -> bytes:
             raw.extend((r, g, b, a))
 
     def chunk(tag: bytes, data: bytes) -> bytes:
-        return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+        return (
+            struct.pack("!I", len(data))
+            + tag
+            + data
+            + struct.pack("!I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+        )
 
     ihdr = struct.pack("!IIBBBBB", size, size, 8, 6, 0, 0, 0)
     idat = zlib.compress(bytes(raw), 9)
@@ -56,9 +58,16 @@ for s in (16, 48, 128):
     with open(os.path.join(ICONS_DIR, f"icon{s}.png"), "wb") as f:
         f.write(make_png(s))
 
-zip_path = os.path.join(ROOT, "packcrop-extension-v1.0.0.zip")
-include_files = [
-    "manifest.json",
+with open(os.path.join(ICONS_DIR, "logo300.png"), "wb") as f:
+    f.write(make_png(300))
+
+with open(os.path.join(ROOT, "manifest.json"), "r", encoding="utf-8") as f:
+    base_manifest = json.load(f)
+
+edge_manifest = dict(base_manifest)
+edge_manifest.pop("browser_specific_settings", None)
+
+static_files = [
     "popup.html",
     "popup.css",
     "popup.js",
@@ -66,8 +75,23 @@ include_files = [
     "icons/icon48.png",
     "icons/icon128.png",
 ]
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-    for rel in include_files:
-        zf.write(os.path.join(ROOT, rel), rel)
 
-print(f"Built {zip_path} ({os.path.getsize(zip_path)} bytes)")
+
+def build_zip(out_name: str, manifest_obj: dict) -> str:
+    out_path = os.path.join(ROOT, out_name)
+    with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("manifest.json", json.dumps(manifest_obj, indent=2, ensure_ascii=False) + "\n")
+        for rel in static_files:
+            zf.write(os.path.join(ROOT, rel), rel)
+    return out_path
+
+
+ff_zip = build_zip("packcrop-firefox-v1.0.0.zip", base_manifest)
+edge_zip = build_zip("packcrop-edge-v1.0.0.zip", edge_manifest)
+legacy_zip = os.path.join(ROOT, "packcrop-extension-v1.0.0.zip")
+shutil.copyfile(edge_zip, legacy_zip)
+
+print(f"Built {ff_zip} ({os.path.getsize(ff_zip)} bytes)")
+print(f"Built {edge_zip} ({os.path.getsize(edge_zip)} bytes)")
+print(f"Synced {legacy_zip} ({os.path.getsize(legacy_zip)} bytes)")
+print(f"Built logo300.png ({os.path.getsize(os.path.join(ICONS_DIR, 'logo300.png'))} bytes)")
