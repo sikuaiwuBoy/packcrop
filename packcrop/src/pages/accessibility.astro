@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Accessibility Statement — PackCrop"
+  description="PackCrop commitment to WCAG 2.1 AA and European Accessibility Act (EAA) web accessibility across all browser-local shipping label and packaging tools."
+  canonicalPath="/accessibility"
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <span class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+      WCAG 2.1 AA &amp; EU EAA Commitment
+    </span>
+    <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
+      Accessibility Statement
+    </h1>
+    <p class="mt-2 text-sm text-slate-500">Last updated: December 28, 2026</p>
+
+    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 shadow-xs sm:p-8">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">1. Our Commitment</h2>
+        <p class="mt-2">
+          PackCrop (<a href="https://packcrop.com" class="font-semibold text-orange-600 hover:underline">packcrop.com</a>) is committed to ensuring digital accessibility for people with disabilities across our free browser-local shipping label, barcode, and packaging utilities. We continually improve usability and aim to conform with the <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong> and the <strong>European Accessibility Act (EN 301 549)</strong>.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">2. Accessibility Measures Implemented</h2>
+        <ul class="mt-2 list-disc space-y-1.5 pl-5">
+          <li><strong>Keyboard navigation:</strong> A keyboard-accessible <em>Skip to main content</em> link is provided at the top of every page, along with visible focus indicators and no positive <code>tabindex</code> overrides.</li>
+          <li><strong>Semantic structure:</strong> Pages use descriptive <code>&lt;html lang="en"&gt;</code>, single primary <code>&lt;h1&gt;</code> headings, sequential heading hierarchies, and semantic <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;footer&gt;</code> landmarks.</li>
+          <li><strong>Zoom &amp; mobile responsiveness:</strong> Pinch-to-zoom is never blocked in viewport settings; layouts adapt cleanly across desktop, tablet, and mobile viewports.</li>
+          <li><strong>Forms &amp; imagery:</strong> Meaningful images include descriptive <code>alt</code> attributes, and interactive controls carry visible text or explicit ARIA labels.</li>
+          <li><strong>Zero-upload privacy:</strong> All file processing runs locally inside your browser without forcing account creation, CAPTCHAs, or third-party modal overlays for core free tools.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">3. Known Limitations</h2>
+        <p class="mt-2">
+          Some interactive visual previews — including rendered PDF shipping label canvases, ZPL thermal bitmaps, 3D box-packing viewports, and vector CAD dieline previews — are inherently graphical. Wherever practical, we provide structured text outputs, downloadable CSV picking lists, SVG/DXF/PDF files, and tabular dimension summaries alongside canvas previews.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">4. Feedback &amp; Support</h2>
+        <p class="mt-2">
+          If you encounter any accessibility barrier while using PackCrop or need an alternative format for any guide or template, please contact us at{' '}
+          <a href="mailto:support@packcrop.com" class="font-semibold text-orange-600 hover:underline">
+            support@packcrop.com
+          </a>
+          . Please include the page URL and assistive technology used (browser, OS, or screen reader). We aim to respond within <strong>2 business days</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

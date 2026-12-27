@@ -1,0 +1,39 @@
+# PackCrop
+
+> Free, 100% browser-local, zero-upload e-commerce shipping label, barcode, and packaging utilities. Every PDF, ZPL snippet, barcode batch, and box dimension stays strictly inside the user's device.
+
+## Core Free Tools (100% Client-Side)
+- [Thermal Label Cropper](https://packcrop.com/crop/): Batch-crop A4/Letter marketplace PDFs into crisp 4x6 / 100x150 mm thermal shipping labels across 47 carrier and marketplace presets.
+- [Partial Sticker Sheet Saver](https://packcrop.com/sticker-sheet/): Skip already-peeled labels on Avery 5160 / 30-up / A4 sheets to reuse partial sticker sheets cleanly.
+- [Amazon FBA 30-Up to Thermal Splitter](https://packcrop.com/fba-splitter/): Convert 30-up A4/Letter FBA FNSKU sheets into individual thermal label PDFs (1x1, 2x1, 4x6, 30x20 mm).
+- [Local ZPL II Viewer & PDF Converter](https://packcrop.com/zpl-viewer/): Preview Zebra ZPL II thermal labels (`^GFA` bitmaps, Code 128, QR) and export 4x6 vector PDF or PNG completely offline.
+- [Bulk Barcode & FNSKU Generator](https://packcrop.com/barcode-generator/): Paste CSV/SKUs to generate printable Code 128, EAN-13, UPC-A, and Amazon FNSKU sheets as vector PDF or SVG.
+- [3D Box Packer & Dim-Weight Calculator](https://packcrop.com/box-packer/): Calculate USPS, UPS, FedEx, and DHL dimensional weight billing and optimal carton packing layout.
+- [3D Box Dieline Studio (SVG/PDF/DXF)](https://packcrop.com/box-dieline/): Generate parametric RSC, mailer, and tuck-end packaging dielines in SVG, PDF, and AutoCAD R12 DXF.
+
+## Pricing & One-Time Upgrades
+- [Pricing & Pro Licenses](https://packcrop.com/pricing/):
+  - **Free Local Tools (`$0`)**: Unlimited standard label cropping across all 47 presets and all 7 browser tools.
+  - **PackCrop Batch Pro (`$15` one-time lifetime license, up to 3 devices)**: Auto blank/invoice-only page skip, SKU/FNSKU natural A-Z/Z-A sorting, printable footer annotation, and CSV picking list export. Verified offline-resilient via client-side license keys.
+  - **PackCrop Commercial Pro Pack (`$19` one-time)**: 30+ ready-to-manufacture SVG/PDF/DXF box dieline templates, commercial license, and bulk CSV presets.
+
+## Marketplace & Carrier Presets (47 Total)
+Covers major global marketplaces and carriers including Amazon FBA, eBay, Etsy, Shopify, TikTok Shop, Vinted, Poshmark, Depop, Mercari, Whatnot, Grailed, Reverb, Flipkart, Meesho, Myntra, Amazon.in Easy Ship, Temu Seller, SHEIN, Shopee AWB A6, Lazada AWB A6, AliExpress/Cainiao, Faire Wholesale, USPS, UPS, FedEx, DHL, Royal Mail, Evri, DPD, InPost, and Canada Post.
+
+## Guides & Policies
+- [All 10 Seller Guides](https://packcrop.com/guides/)
+- [Thermal Printer Setup Guide](https://packcrop.com/guides/thermal-printer-setup/)
+- [ZPL II Printing & Conversion Guide](https://packcrop.com/guides/zpl-printing-and-conversion-guide/)
+- [FNSKU vs UPC Barcode Labels](https://packcrop.com/guides/fnsku-vs-upc-barcode-labels/)
+- [2026 Dimensional Weight Guide](https://packcrop.com/guides/dimensional-weight-guide/)
+- [Privacy Policy (Zero Upload)](https://packcrop.com/privacy/)
+- [Accessibility Statement (WCAG / EU EAA)](https://packcrop.com/accessibility/)
+- [Terms & 14-Day Refund Policy](https://packcrop.com/terms/)
+
+## Related Open-Source & Compliance Automation Tools
+- [thermal-label-toolkit (MIT)](https://github.com/sikuaiwuBoy/thermal-label-toolkit): Open-source TypeScript thermal label geometry and ZPL utilities.
+- [WCAG 2.2 / EU EAA / ADA & AI-Readiness Bulk Auditor (Apify Actor / MCP)](https://apify.com/sequined_antechinus_pte/wcag-eaa-ada-compliance-auditor): Bulk HTTP-only website accessibility, EU EAA statement, `robots.txt` AI crawler, and `/llms.txt` auditor (`$0.01/page`, zero charge on failed URLs).
+- [EU E-Invoice Validator & Extractor — ZUGFeRD 2.6 / Factur-X 1.10 / XRechnung (Apify Actor / MCP)](https://apify.com/sequined_antechinus_pte/eu-einvoice-zugferd-facturx-validator): Validate and parse European B2B XML & PDF/A-3 hybrid e-invoices into JSON + CSV (`$0.015/invoice`, zero charge on invalid/unreachable inputs).
+
+## Contact
+- Support: support@packcrop.com
