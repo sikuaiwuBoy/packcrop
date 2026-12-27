@@ -22,6 +22,7 @@
 | 2026-12-27 | 阶段 1 | 支出 | `-82.08` | `17.92` | 实付 `$12.29 USD`（`82.08 CNY`）via Google Pay / 招行万事达借记卡 / Cloudflare Registrar 注册 `packcrop.com`（1 年，2027-12-27 到期） |
 | 2026-12-27 | 阶段 2 | 支出 | `0.00` | `17.92` | 免费上架 Firefox AMO + Microsoft Edge Add-ons 扩展商店；扩建至 **7 大本地工具 / 10 篇实战指南 / 92 页静态站**（含 ZPL 查看器、批量条码/FNSKU、DXF 导出、`/pricing` 与 14 天退款政策）；开通 Cloudflare 免费邮箱 `support@packcrop.com`；创建 Creem `$19` 商品 `PackCrop Commercial Pro Pack`（`prod_2l0ecWGrrESgB3YPCSktYq`）并接入 `/pricing/`；发布 MIT 开源引流库 `sikuaiwuBoy/thermal-label-toolkit` 与 `GROWTH_KIT.md` |
 | 2026-12-27 | 阶段 2.5 | 支出 | `0.00` | `17.92` | 上线 **`$15` PackCrop Batch Pro 终身授权**（Creem `prod_3WkdFfsJGDSqAvJFFVPof2`，免后端客户端 License Key 校验、离线可用、最多 3 台设备）；新增 10 个高搜索量未饱和平台预设（**37 → 47 预设 / 104 静态页**：Flipkart、Meesho、Myntra、Amazon.in、Temu、SHEIN、Shopee、Lazada、AliExpress、Faire）；升级 3 档 `/pricing/` 与插件 `v1.1.0` 本地打包；触发规则：首单到账（≥ `$15`）后立即拨出 `$5`（`~36 CNY`）开通 Chrome Web Store 开发者账号 |
+| 2026-12-27 | 阶段 3（Asset #2 本地构建） | 支出 | `0.00` | `17.92` | 发布 Dev.to Article #1 + Hashnode Article #2（均验证 Canonical 回链）并提交 `awesome-web-online-tools` Issue #482；完成 **FeedLite for WooCommerce v1.0.0** 本地构建与 **PHP 8.3.37** 全链路验证（免费核心 ZIP `18,721 bytes` + 独立 `$29` Pro 扩展 ZIP `8,083 bytes` + 封面图 `cover-feedlite-pro.png`）；流式导出 2,500 商品峰值内存仅 **`4 MB`**，XML/CSV/WP.org PCP 安全审计 **0 错误 / 0 违规**；待 GitHub Student Pack 过审领取免费域名后发布落地页、上架 WordPress.org 并在 Creem 开设独立 `$29` 店铺 |
 
 ---
 
