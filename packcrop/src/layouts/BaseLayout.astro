@@ -17,9 +17,10 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const navLinks = [
   { href: '/crop', label: 'Label Cropper' },
   { href: '/sticker-sheet', label: 'Sticker Saver' },
-  { href: '/fba-splitter', label: 'FBA 30-Up Splitter' },
-  { href: '/box-packer', label: '3D Box & Dim Weight' },
-  { href: '/guides/thermal-printer-setup', label: 'Setup Guide' },
+  { href: '/fba-splitter', label: 'FBA Splitter' },
+  { href: '/box-packer', label: 'Box Packer' },
+  { href: '/box-dieline', label: 'Box Dieline' },
+  { href: '/guides/thermal-printer-setup', label: 'Guides' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
@@ -147,6 +148,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               <li><a href="/sticker-sheet" class="hover:text-orange-600">Partial Sticker Sheet Saver</a></li>
               <li><a href="/fba-splitter" class="hover:text-orange-600">FBA 30-Up → Thermal Splitter</a></li>
               <li><a href="/box-packer" class="hover:text-orange-600">3D Box & Dim-Weight Calculator</a></li>
+              <li><a href="/box-dieline" class="hover:text-orange-600">3D Box Dieline Generator</a></li>
             </ul>
           </div>
           <div>
@@ -164,6 +166,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
               <li><a href="/guides/thermal-printer-setup" class="hover:text-orange-600">Thermal Printer Setup Guide</a></li>
               <li><a href="/guides/dimensional-weight-guide" class="hover:text-orange-600">2026 Dim-Weight Guide</a></li>
               <li><a href="/guides/amazon-fba-label-requirements" class="hover:text-orange-600">Amazon FBA Label Guide</a></li>
+              <li><a href="/guides/packaging-dieline-guide" class="hover:text-orange-600">Packaging Dieline Guide</a></li>
               <li><a href="/privacy" class="hover:text-orange-600">Privacy Policy (Zero Upload)</a></li>
               <li><a href="/about" class="hover:text-orange-600">About PackCrop</a></li>
               <li><a href="/terms" class="hover:text-orange-600">Terms of Use</a></li>

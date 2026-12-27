@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+---
+
+<BaseLayout
+  title="Packaging Dieline Guide: Cut vs Crease, Bleed, Board Thickness & FEFCO | PackCrop"
+  description="Practical packaging dieline guide covering cut vs crease lines, 3 mm bleed margins, cardboard flute thickness (GSM / pt / E-flute / B-flute), and common FEFCO codes."
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Packaging Guide</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Packaging Dieline Prep Guide (Cut, Crease, Bleed &amp; Flutes)
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Before sending artwork to a custom box printer or die-cutter, double-check these three
+      manufacturing basics so your finished cartons fold cleanly with zero white edges.
+    </p>
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+      <h2 class="text-xl font-bold text-slate-900">1. Cut vs Crease vs Bleed Lines</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li><strong class="text-red-700">Solid Red (Cut line):</strong> Where the steel die slices completely through the cardboard.</li>
+        <li><strong class="text-blue-700">Dashed Blue (Crease / Fold line):</strong> Scored channels so panels fold crisply without cracking printed ink.</li>
+        <li><strong class="text-emerald-700">Dotted Green (Bleed line):</strong> Extend background colors and photos 3–5 mm past the cut line so slight trim drift never leaves thin white slivers.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">2. Common Board Thickness Reference</h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <th class="py-2 pr-4">Material</th>
+              <th class="py-2 pr-4">Typical Thickness</th>
+              <th class="py-2">Best Box Style</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 tabular-nums">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">300–350 GSM Cardstock (SBS)</td>
+              <td class="py-2.5 pr-4">0.4 – 0.55 mm</td>
+              <td class="py-2.5">
+                <a href="/box-dieline/tuck-end-box" class="text-orange-700 hover:underline">Tuck End Carton</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">E-Flute Corrugated</td>
+              <td class="py-2.5 pr-4">1.5 mm</td>
+              <td class="py-2.5">
+                <a href="/box-dieline/mailer-box" class="text-orange-700 hover:underline">Mailer Box (FEFCO 0427)</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Rigid Greyboard / Chipboard</td>
+              <td class="py-2.5 pr-4">1.8 – 2.5 mm</td>
+              <td class="py-2.5">
+                <a href="/box-dieline/rigid-lid-box" class="text-orange-700 hover:underline">Two-Piece Lid &amp; Base</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">B-Flute / C-Flute Corrugated</td>
+              <td class="py-2.5 pr-4">3.0 – 4.0 mm</td>
+              <td class="py-2.5">
+                <a href="/box-dieline/rsc-shipping-box" class="text-orange-700 hover:underline">RSC Shipping Box (FEFCO 0201)</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <AdSlot slotKey="inGuide" />
+
+    <section class="mt-8 rounded-2xl border border-orange-200 bg-orange-50/60 p-6">
+      <h2 class="text-lg font-bold text-slate-900">Generate a Free 1:1 Dieline Now</h2>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a href="/box-dieline/mailer-box" class="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700">
+          Mailer Box (0427)
+        </a>
+        <a href="/box-dieline/tuck-end-box" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          Tuck End Box
+        </a>
+        <a href="/box-dieline/rsc-shipping-box" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          RSC Shipping Box (0201)
+        </a>
+        <a href="/box-dieline/rigid-lid-box" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          Lid &amp; Base Box
+        </a>
+      </div>
+    </section>
+
+    <GearRecommendations />
+  </article>
+</BaseLayout>

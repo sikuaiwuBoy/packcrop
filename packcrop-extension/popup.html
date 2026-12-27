@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PackCrop Quick Tools</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="PackCrop" width="26" height="26" />
+        <div>
+          <div class="title">PackCrop</div>
+          <div class="badge">100% Local • Zero Upload</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="detected-box" class="detected hidden">
+      <div class="detected-label">Detected current site</div>
+      <a id="detected-link" href="https://packcrop.com/crop/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Open 4×6 Cropper →
+      </a>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Quick Launch Tools</div>
+      <div class="grid">
+        <a class="card" href="https://packcrop.com/crop/" target="_blank" rel="noopener noreferrer">
+          <strong>4×6 Label Cropper</strong>
+          <span>37 platform presets</span>
+        </a>
+        <a class="card" href="https://packcrop.com/sticker-sheet/" target="_blank" rel="noopener noreferrer">
+          <strong>Sticker Sheet Saver</strong>
+          <span>Skip used Avery 5160</span>
+        </a>
+        <a class="card" href="https://packcrop.com/fba-splitter/" target="_blank" rel="noopener noreferrer">
+          <strong>FBA 30-Up Splitter</strong>
+          <span>FNSKU → Thermal roll</span>
+        </a>
+        <a class="card" href="https://packcrop.com/box-dieline/" target="_blank" rel="noopener noreferrer">
+          <strong>3D Box Dieline</strong>
+          <span>Free SVG &amp; PDF 1:1</span>
+        </a>
+      </div>
+      <a class="wide-link" href="https://packcrop.com/box-packer/" target="_blank" rel="noopener noreferrer">
+        3D Pallet / Container Packer &amp; Dim-Weight Table →
+      </a>
+    </section>
+
+    <section class="section dim-box">
+      <div class="section-title">Offline Quick Dim Weight (in / lb)</div>
+      <div class="inputs">
+        <label>L<input id="dim-l" type="number" min="1" value="16" /></label>
+        <label>W<input id="dim-w" type="number" min="1" value="12" /></label>
+        <label>H<input id="dim-h" type="number" min="1" value="10" /></label>
+        <label>lb<input id="dim-wt" type="number" min="0.1" step="0.1" value="5" /></label>
+      </div>
+      <div class="results">
+        <div><span>USPS (166):</span> <strong id="res-usps">12 lb</strong></div>
+        <div><span>UPS/FedEx/DHL (139):</span> <strong id="res-139">14 lb</strong></div>
+      </div>
+    </section>
+
+    <footer class="ftr">
+      Zero data uploaded • <a href="https://packcrop.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

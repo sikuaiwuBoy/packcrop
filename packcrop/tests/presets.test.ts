@@ -3,6 +3,7 @@ import { LABEL_PRESETS } from '../src/data/presets';
 import { SHEET_LANDING_PAGES } from '../src/data/sheetLandingPages';
 import { SPLITTER_PAGES } from '../src/data/splitterPages';
 import { PACKER_PAGES } from '../src/data/packerPages';
+import { DIELINE_PAGES } from '../src/data/dielinePages';
 import { SHEET_TEMPLATES } from '../src/lib/sheetImposer';
 import { CONTAINER_PRESETS } from '../src/lib/dimWeight';
 
@@ -71,6 +72,21 @@ describe('SEO presets and landing page registries', () => {
       expect(p.faqs.length).toBeGreaterThanOrEqual(3);
     }
     for (const p of PACKER_PAGES) {
+      for (const rel of p.relatedSlugs) {
+        expect(slugs.has(rel)).toBe(true);
+      }
+    }
+  });
+
+  it('validates all 4 packaging dieline pages', () => {
+    expect(DIELINE_PAGES.length).toBe(4);
+    const slugs = new Set<string>();
+    for (const p of DIELINE_PAGES) {
+      expect(slugs.has(p.slug)).toBe(false);
+      slugs.add(p.slug);
+      expect(p.faqs.length).toBeGreaterThanOrEqual(3);
+    }
+    for (const p of DIELINE_PAGES) {
       for (const rel of p.relatedSlugs) {
         expect(slugs.has(rel)).toBe(true);
       }
