@@ -1,0 +1,28 @@
+---
+import { MONETIZATION, hasActiveAdSense } from '../data/monetization';
+
+interface Props {
+  slotKey: 'belowTool' | 'sidebar' | 'inGuide';
+  className?: string;
+}
+
+const { slotKey, className = '' } = Astro.props;
+const active = hasActiveAdSense() && Boolean(MONETIZATION.adSlots[slotKey]?.trim());
+---
+
+{active && (
+  <div class={`my-8 rounded-xl border border-slate-200 bg-white p-3 text-center ${className}`}>
+    <p class="mb-2 text-[10px] font-medium uppercase tracking-widest text-slate-400">Advertisement</p>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={MONETIZATION.adsensePublisherId}
+      data-ad-slot={MONETIZATION.adSlots[slotKey]}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+)}

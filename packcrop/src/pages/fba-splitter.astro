@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FbaSplitterApp from '../components/FbaSplitterApp';
+import AdSlot from '../components/AdSlot.astro';
+import GearRecommendations from '../components/GearRecommendations.astro';
+
+const faqs = [
+  {
+    q: 'How do I avoid printing blank stickers at the end of an FBA 30-up PDF?',
+    a: 'Enter the exact number of labels on your sheet in the "Max Labels" box (for example, 14). PackCrop stops slicing after label #14 so you never waste blank thermal stickers.',
+  },
+  {
+    q: 'What thermal label size should I pick for Amazon FNSKU barcodes?',
+    a: 'Most US Amazon sellers use 2.25 × 1.25 in (57 × 32 mm) or 2 × 1 in (51 × 25 mm) direct thermal rolls. Both are built into PackCrop.',
+  },
+  {
+    q: 'Can this split Royal Mail 4-up A4 sheets too?',
+    a: 'Yes! Switch Input Sheet Layout to "A4 4-Up (Quadrant)" and Output Size to "A6" or "4×6" to convert all 4 orders on one A4 PDF into individual thermal labels.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'PackCrop Amazon FBA 30-Up Thermal Splitter',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web Browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Amazon FBA 30-Up to Thermal Label Splitter (2.25×1.25 / 2×1 / 4×6) | PackCrop"
+  description="Convert Amazon FBA Avery 5160 30-up, EU 24-up, 40-up, and Royal Mail 4-up PDF sheets into individual vector thermal printer labels. Zero upload, free."
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div class="mb-8 max-w-3xl">
+      <p class="text-xs font-bold uppercase tracking-wider text-orange-600">
+        Amazon FBA &amp; Multi-Up Slicer
+      </p>
+      <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        FBA 30-Up → Thermal Label Splitter
+      </h1>
+      <p class="mt-3 text-base leading-relaxed text-slate-600">
+        Turn multi-up A4/Letter FNSKU sheets into single-label vector pages ready for Rollo,
+        Munbyn, Zebra, Dymo, or Nelko thermal barcode printers — no blurry screenshots.
+      </p>
+    </div>
+
+    <FbaSplitterApp client:load />
+
+    <AdSlot slotKey="belowTool" />
+
+    <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div class="mt-4 divide-y divide-slate-100">
+        {faqs.map((item) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <h3 class="text-sm font-semibold text-slate-900">{item.q}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <GearRecommendations />
+  </div>
+</BaseLayout>

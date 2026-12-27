@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GearRecommendations from '../components/GearRecommendations.astro';
+import { LABEL_PRESETS } from '../data/presets';
+
+const marketplaces = LABEL_PRESETS.filter((p) => p.category === 'marketplace');
+const carriers = LABEL_PRESETS.filter((p) => p.category === 'carrier');
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.pages.dev').replace(/\/+$/, '');
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'PackCrop',
+  url: siteOrigin,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any (Browser-based, 100% Local)',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  description:
+    'Free, zero-upload browser tools to crop shipping labels to 4x6 thermal format, reuse partial Avery 5160 sticker sheets, split Amazon FBA 30-up PDFs, and optimize 3D pallet/container loading.',
+};
+---
+
+<BaseLayout
+  title="PackCrop — Free Local Thermal Label Cropper, FBA Sticker Saver & 3D Box Packer"
+  description="Crop Amazon, eBay, Etsy, Vinted, TikTok Shop, USPS, UPS & FedEx PDFs to 4×6 thermal format 100% inside your browser. Zero upload, zero signup, works offline."
+  jsonLd={homeSchema}
+>
+  <!-- Hero -->
+  <section class="surface-grid border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-800">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          100% Browser-Local • Zero Customer Data Uploaded • Works Offline
+        </span>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+          Fast, private tools for <span class="text-orange-600">shipping labels</span> &amp; packing math
+        </h1>
+        <p class="mt-4 text-lg leading-relaxed text-slate-600">
+          Crop marketplace PDFs to razor-sharp{' '}<strong>4×6 thermal labels</strong>, reuse half-empty{' '}<strong>Avery 5160</strong> sticker sheets, split{' '}<strong>Amazon FBA 30-up</strong> sheets, and calculate{' '}<strong>3D pallet loading &amp; dim weight</strong> — all without uploading a single buyer address to any server.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/crop"
+            class="rounded-xl bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+          >
+            Open 4×6 Label Cropper →
+          </a>
+          <a
+            href="/fba-splitter"
+            class="rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
+          >
+            Split FBA 30-Up Sheet
+          </a>
+          <a
+            href="/box-packer"
+            class="rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
+          >
+            3D Pallet &amp; Dim Weight
+          </a>
+        </div>
+        <p class="mt-5 text-xs font-medium text-slate-500">
+          Proof of privacy: Load any tool, turn off your Wi-Fi, and crop 100 shipping labels anyway.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Flagship Tools -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900">Four Essential Seller Tools</h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Zero accounts, zero daily caps, zero watermarks — built for daily fulfillment workflows.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <a
+        href="/crop"
+        class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400 hover:shadow-md"
+      >
+        <div class="flex items-center justify-between">
+          <span class="rounded-lg bg-orange-100 px-2.5 py-1 text-xs font-bold text-orange-800">
+            Most Popular
+          </span>
+          <span class="text-xs font-medium text-slate-400">PDF → 4×6" / A6</span>
+        </div>
+        <h3 class="mt-4 text-xl font-bold text-slate-900 group-hover:text-orange-700">
+          Thermal Shipping Label Cropper &amp; Merger
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Drag an interactive crop frame over any US Letter or A4 shipping PDF. Strips packing slips,
+          auto-rotates sideways UPS/FedEx labels, filters odd/even pages, and writes a true vector
+          4×6 MediaBox for Rollo, Munbyn, and Zebra drivers.
+        </p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-orange-600">Launch Cropper →</span>
+      </a>
+
+      <a
+        href="/sticker-sheet"
+        class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400 hover:shadow-md"
+      >
+        <div class="flex items-center justify-between">
+          <span class="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">
+            Saves Supplies
+          </span>
+          <span class="text-xs font-medium text-slate-400">Avery 5160 / 4-Up / 2-Up</span>
+        </div>
+        <h3 class="mt-4 text-xl font-bold text-slate-900 group-hover:text-orange-700">
+          Partial Sticker Sheet Saver (Multi-Up Imposer)
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Stop throwing away half-used sticker paper! Click the slots you already peeled off on
+          Sheet 1 to skip them automatically, while overflow labels flow neatly onto fresh sheets.
+        </p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-orange-600">Launch Sticker Saver →</span>
+      </a>
+
+      <a
+        href="/fba-splitter"
+        class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400 hover:shadow-md"
+      >
+        <div class="flex items-center justify-between">
+          <span class="rounded-lg bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">
+            Amazon FBA
+          </span>
+          <span class="text-xs font-medium text-slate-400">30-Up / 24-Up / 4-Up</span>
+        </div>
+        <h3 class="mt-4 text-xl font-bold text-slate-900 group-hover:text-orange-700">
+          FBA 30-Up → Thermal Label Splitter
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Slice Amazon FNSKU 30-up, EU 24-up, 40-up, or Royal Mail 4-up PDF sheets cell-by-cell into
+          individual vector thermal stickers (2.25×1.25", 2×1", 4×6", or A6). Skip blank trailing slots automatically.
+        </p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-orange-600">Launch Splitter →</span>
+      </a>
+
+      <a
+        href="/box-packer"
+        class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400 hover:shadow-md"
+      >
+        <div class="flex items-center justify-between">
+          <span class="rounded-lg bg-slate-200 px-2.5 py-1 text-xs font-bold text-slate-800">
+            Logistics &amp; Freight
+          </span>
+          <span class="text-xs font-medium text-slate-400">3D Canvas + 5 Carriers</span>
+        </div>
+        <h3 class="mt-4 text-xl font-bold text-slate-900 group-hover:text-orange-700">
+          3D Pallet/Container Packer &amp; Dim-Weight Calculator
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Compare 2026 billable weight across USPS, UPS, FedEx, DHL, and Amazon FBA side-by-side.
+          Rotate an interactive 3D stacking diagram for US/EUR pallets, FBA max cartons, and 20ft/40ft containers.
+        </p>
+        <span class="mt-4 inline-flex text-sm font-semibold text-orange-600">Launch Calculator →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Marketplace Presets Directory -->
+  <section class="border-t border-slate-200 bg-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900">Marketplace Label Presets</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        One-click crop frames pre-configured for the most common e-commerce platforms.
+      </p>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {marketplaces.map((p) => (
+          <a
+            href={`/crop/${p.slug}`}
+            class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-orange-400 hover:bg-orange-50/50 hover:text-orange-800"
+          >
+            <span>{p.shortName}</span>
+            <span class="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-500 ring-1 ring-slate-200">
+              {p.region}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="mt-12 text-2xl font-bold tracking-tight text-slate-900">Carrier Label Presets</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        Auto-rotate and clean up carrier PDFs from major US, UK, EU, Canadian, and Australian couriers.
+      </p>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {carriers.map((p) => (
+          <a
+            href={`/crop/${p.slug}`}
+            class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-orange-400 hover:bg-orange-50/50 hover:text-orange-800"
+          >
+            <span>{p.shortName}</span>
+            <span class="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold uppercase text-slate-500 ring-1 ring-slate-200">
+              {p.region}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <GearRecommendations />
+    </div>
+  </section>
+</BaseLayout>

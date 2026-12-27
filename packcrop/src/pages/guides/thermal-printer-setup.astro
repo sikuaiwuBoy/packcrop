@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import GearRecommendations from '../../components/GearRecommendations.astro';
+---
+
+<BaseLayout
+  title="Thermal Shipping Label Printer Setup Guide (4×6, DPI, Barcodes) | PackCrop"
+  description="Practical setup guide for Rollo, Munbyn, Zebra, and Nelko thermal shipping label printers: exact PDF label dimensions, 203 vs 300 DPI, scaling rules, and barcode troubleshooting."
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Reference Guide</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      Thermal Shipping Label Printer Setup &amp; Troubleshooting Guide
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Most blurry barcodes and "tiny corner label" misprints come down to two settings: the PDF's
+      embedded <code class="rounded bg-slate-200 px-1.5 py-0.5 text-xs">MediaBox</code> size and your
+      browser print scaling. Use this quick reference to get sharp, first-scan labels every time.
+    </p>
+
+    <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">1. Standard Shipping &amp; Barcode Label Sizes</h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[520px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+              <th class="py-2 pr-4">Label Type</th>
+              <th class="py-2 pr-4">Inches</th>
+              <th class="py-2 pr-4">Millimeters</th>
+              <th class="py-2">PDF Points (72 DPI)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 tabular-nums">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Standard US Thermal</td>
+              <td class="py-2.5 pr-4">4 × 6 in</td>
+              <td class="py-2.5 pr-4">102 × 152 mm</td>
+              <td class="py-2.5">288 × 432 pt</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">UK / EU Thermal (A6)</td>
+              <td class="py-2.5 pr-4">4.13 × 5.83 in</td>
+              <td class="py-2.5 pr-4">105 × 148 mm</td>
+              <td class="py-2.5">297.6 × 419.5 pt</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Amazon FBA FNSKU</td>
+              <td class="py-2.5 pr-4">2.25 × 1.25 in</td>
+              <td class="py-2.5 pr-4">57 × 32 mm</td>
+              <td class="py-2.5">162 × 90 pt</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Compact SKU / Barcode</td>
+              <td class="py-2.5 pr-4">2 × 1 in</td>
+              <td class="py-2.5 pr-4">51 × 25 mm</td>
+              <td class="py-2.5">144 × 72 pt</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Avery 5160 / 30-Up</td>
+              <td class="py-2.5 pr-4">2.625 × 1 in (×30)</td>
+              <td class="py-2.5 pr-4">66.7 × 25.4 mm</td>
+              <td class="py-2.5">189 × 72 pt on Letter</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">2. Why CropBox Fails on Many Printers (and How PackCrop Fixes It)</h2>
+      <p class="text-sm leading-relaxed text-slate-600">
+        When you crop a PDF in basic viewers, they often leave the original US Letter{' '}<code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">MediaBox</code> intact and only
+        adjust a soft <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">CropBox</code> flag.
+        Rollo, Zebra, and Windows/macOS thermal print dialogs frequently ignore CropBox and shrink
+        the entire Letter page onto a tiny corner of your 4×6 sticker.
+      </p>
+      <p class="text-sm leading-relaxed text-slate-600">
+        PackCrop uses vector page embedding (<code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">embedPage</code>)
+        to write a brand-new PDF page whose physical MediaBox is literally 288×432 pt (4×6 inches).
+        Every barcode remains sharp vector artwork with zero screenshot blurring.
+      </p>
+    </section>
+
+    <AdSlot slotKey="inGuide" />
+
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">3. 203 DPI vs 300 DPI Thermal Printing</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+        <li><strong>203 DPI (most budget 4×6 printers):</strong> Totally sufficient for USPS, UPS, FedEx, DHL, and standard 4×6 shipping labels. Set print darkness to medium-high (around 10–12 / 15) and disable halftoning/dithering.</li>
+        <li><strong>300 DPI (Zebra / Munbyn Pro):</strong> Worth choosing if you print small 2×1" or 2.25×1.25" FNSKU barcodes with dense text or QR codes.</li>
+        <li><strong>Always disable "Fit to Page" / "Shrink to Fit":</strong> Print at <strong>100% / Actual Size</strong> with paper size matched to 4×6" (102×152 mm).</li>
+        <li><strong>Avoid clear packing tape directly over thermal labels:</strong> Standard acrylic tape adhesive reacts chemically with thermal coating and can fade tracking barcodes within days.</li>
+      </ul>
+    </section>
+
+    <section class="mt-8 rounded-2xl border border-orange-200 bg-orange-50/60 p-6">
+      <h2 class="text-lg font-bold text-slate-900">Ready to fix your next batch?</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/crop" class="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700">
+          Open 4×6 Label Cropper
+        </a>
+        <a href="/fba-splitter" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          Split FBA 30-Up Sheet
+        </a>
+        <a href="/sticker-sheet" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+          Reuse Partial Sticker Sheet
+        </a>
+      </div>
+    </section>
+
+    <GearRecommendations />
+  </article>
+</BaseLayout>

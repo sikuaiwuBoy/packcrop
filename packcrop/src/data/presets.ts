@@ -1,0 +1,923 @@
+import type { NormalizedRect, TargetLabelSize } from '../lib/pdfCrop';
+
+export interface PresetFaq {
+  question: string;
+  answer: string;
+}
+
+export interface LabelPreset {
+  slug: string;
+  name: string;
+  shortName: string;
+  category: 'marketplace' | 'carrier';
+  region: 'US' | 'UK/EU' | 'CA' | 'AU' | 'Global';
+  paperSource: string;
+  defaultCrop: NormalizedRect;
+  targetSize: TargetLabelSize;
+  autoRotate: boolean;
+  marginPt: number;
+  pageMode: 'all' | 'odd' | 'even';
+  h1: string;
+  title: string;
+  metaDescription: string;
+  intro: string;
+  printerTips: string[];
+  faqs: PresetFaq[];
+  relatedSlugs: string[];
+}
+
+export const LABEL_PRESETS: LabelPreset[] = [
+  {
+    slug: 'amazon-fba-4x6',
+    name: 'Amazon FBA Box Label to 4×6',
+    shortName: 'Amazon FBA',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'US Letter (2 labels per page or top half)',
+    defaultCrop: { x: 0.04, y: 0.03, width: 0.92, height: 0.47 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Amazon FBA Shipping Label Cropper (4×6 Thermal)',
+    title: 'Free Amazon FBA Label Cropper — Convert Letter PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Amazon Seller Central FBA box and FBM shipping labels from US Letter/A4 PDF to crisp 4×6 thermal labels. 100% browser-local, zero upload.',
+    intro:
+      'Convert Amazon Seller Central shipment PDFs into razor-sharp 4×6 inch vector thermal labels without uploading customer addresses or shipment IDs to any cloud server.',
+    printerTips: [
+      'Select your Seller Central PDF — adjust the orange crop box around the carrier + FBA box label.',
+      'Enable Auto-Rotate so horizontal half-sheet labels fill your 4×6 thermal roll cleanly.',
+      'Print at 100% / Actual Size (disable "Fit to Page") at 203 or 300 DPI for scannable barcodes.',
+      'Need to split 30-up FNSKU sticker sheets instead? Open our FBA 30-Up Splitter tool.',
+    ],
+    faqs: [
+      {
+        question: 'Does PackCrop upload my Amazon buyer addresses?',
+        answer:
+          'No. Every PDF is parsed and cropped completely inside your browser memory using pdf-lib. You can disconnect your Wi-Fi after the page loads and it still works.',
+      },
+      {
+        question: 'Will FBA barcodes stay sharp enough for fulfillment center scanners?',
+        answer:
+          'Yes. PackCrop embeds your original vector PDF page into a brand-new 4×6 MediaBox instead of rasterizing to a blurry screenshot.',
+      },
+      {
+        question: 'Can I convert 30-up FNSKU sheets to thermal labels?',
+        answer:
+          'Yes. Use the dedicated FBA 30-Up Splitter tool to slice Avery 5160, 24-up EU, or 40-up sheets directly into individual 2.25×1.25 or 2×1 thermal pages.',
+      },
+    ],
+    relatedSlugs: ['shopify-4x6', 'tiktok-shop-4x6', 'ups-label-crop', 'fedex-label-crop'],
+  },
+  {
+    slug: 'ebay-usps-4x6',
+    name: 'eBay USPS Label to 4×6',
+    shortName: 'eBay USPS',
+    category: 'marketplace',
+    region: 'US',
+    paperSource: 'US Letter (label + receipt)',
+    defaultCrop: { x: 0.12, y: 0.03, width: 0.76, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'eBay Shipping Label Cropper (Letter to 4×6)',
+    title: 'eBay Label Cropper — Strip Receipt & Resize PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Remove the eBay packing slip and convert standard 8.5×11 PDF shipping labels to 4×6 thermal format locally in your browser.',
+    intro:
+      'Strip the bottom instruction receipt from eBay USPS, UPS, and FedEx PDFs and output print-ready 4×6 thermal labels for Rollo, Munbyn, Zebra, or Nelko printers.',
+    printerTips: [
+      'Merge multiple eBay order PDFs in one drop to print your whole batch sequentially.',
+      'Check the preview crop frame — eBay usually places the label in the top half of US Letter.',
+      'Keep margin at 4 pt so outer tracking borders are never clipped on thermal stock.',
+    ],
+    faqs: [
+      {
+        question: 'Why does my Rollo printer print tiny eBay labels?',
+        answer:
+          'Your original PDF has an 8.5×11 MediaBox with blank space underneath. PackCrop replaces the MediaBox with true 4×6 inches (288×432 pt) so the label fills the sticker edge-to-edge.',
+      },
+      {
+        question: 'Can I batch-crop multiple eBay labels at once?',
+        answer:
+          'Yes. Drag and drop multiple PDFs together and PackCrop outputs a single merged multi-page 4×6 PDF.',
+      },
+      {
+        question: 'Is there any daily label limit or watermark?',
+        answer:
+          'No limits, no sign-up, and zero watermarks because processing uses your own browser CPU.',
+      },
+    ],
+    relatedSlugs: ['usps-click-n-ship-4x6', 'pirate-ship-4x6', 'poshmark-4x6', 'mercari-4x6'],
+  },
+  {
+    slug: 'etsy-shipping-label',
+    name: 'Etsy Shipping Label to 4×6',
+    shortName: 'Etsy',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'US Letter or A4 (label + receipt)',
+    defaultCrop: { x: 0.06, y: 0.03, width: 0.88, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Etsy Shipping Label Cropper for 4×6 Thermal Printers',
+    title: 'Free Etsy Label Cropper — Resize Etsy PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Etsy shipping label PDFs, remove seller receipts, and resize cleanly for 4×6 thermal printers. Fast, private, zero server upload.',
+    intro:
+      'Downloaded a batch of Etsy labels formatted for half-sheet inkjet paper? Crop out the receipt and export clean 4×6 vector labels in seconds.',
+    printerTips: [
+      'For UK/EU Etsy sellers printing Royal Mail or Evri PDFs, switch the target size to A6.',
+      'Use Page Filter → Odd Pages if your Etsy export alternates label page and packing slip page.',
+      'Save a favorite 4×6 fanfold stack to avoid curling labels after printing.',
+    ],
+    faqs: [
+      {
+        question: 'What if Etsy puts the packing slip on page 2 instead of the bottom half?',
+        answer:
+          'Switch Page Filter to "Odd pages only" to strip every second receipt page automatically before cropping.',
+      },
+      {
+        question: 'Does this work for Etsy international customs forms?',
+        answer:
+          'Yes. Adjust the crop box manually over the customs label area and choose Exact Crop or 4×6 output.',
+      },
+      {
+        question: 'Is my Etsy customer data safe?',
+        answer:
+          'Completely private. Zero bytes of your PDF leave your device.',
+      },
+    ],
+    relatedSlugs: ['ebay-usps-4x6', 'depop-4x6', 'vinted-4x6', 'shopify-4x6'],
+  },
+  {
+    slug: 'poshmark-4x6',
+    name: 'Poshmark USPS Priority Label to 4×6',
+    shortName: 'Poshmark',
+    category: 'marketplace',
+    region: 'US',
+    paperSource: 'US Letter (4×6 label with top instructions)',
+    defaultCrop: { x: 0.14, y: 0.04, width: 0.72, height: 0.49 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Poshmark Label Cropper (USPS PDF to 4×6 Thermal)',
+    title: 'Free Poshmark Label Cropper — Convert Email PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Convert Poshmark emailed USPS Priority Mail shipping labels from 8.5×11 PDF to exact 4×6 thermal sticker format with zero upload.',
+    intro:
+      'Poshmark emails full US Letter PDFs filled with folding instructions. Strip the noise and print crisp 4×6 Priority Mail labels directly on your thermal printer.',
+    printerTips: [
+      'Confirm the crop box excludes the Poshmark folding text above/below the black border.',
+      'Print directly at 100% scale so the USPS tracking barcode stays crisp and unstretched.',
+      'Batch multiple emailed PDFs into one merged print job during busy closet clear-outs.',
+    ],
+    faqs: [
+      {
+        question: 'Can I set Poshmark directly to 4×6 in settings too?',
+        answer:
+          'Poshmark supports a 4×6 setting for new orders, but previously emailed labels and downloads stay 8.5×11. PackCrop fixes those instantly.',
+      },
+      {
+        question: 'Does it preserve the QR code and tracking barcode?',
+        answer:
+          'Yes. Because PackCrop uses vector PDF embedding, barcodes remain razor sharp.',
+      },
+      {
+        question: 'Do I need to install software on Windows or Mac?',
+        answer:
+          'No. PackCrop works right inside Chrome, Edge, Safari, or Firefox.',
+      },
+    ],
+    relatedSlugs: ['mercari-4x6', 'depop-4x6', 'grailed-4x6', 'ebay-usps-4x6'],
+  },
+  {
+    slug: 'vinted-4x6',
+    name: 'Vinted Label (A4 to 4×6 / A6)',
+    shortName: 'Vinted',
+    category: 'marketplace',
+    region: 'UK/EU',
+    paperSource: 'A4 PDF (Evri / InPost / Yodel / DPD / Mondial Relay)',
+    defaultCrop: { x: 0.04, y: 0.03, width: 0.48, height: 0.48 },
+    targetSize: 'a6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Vinted Shipping Label Cropper (A4 to 4×6 / A6)',
+    title: 'Free Vinted Label Cropper — Resize Evri, InPost & Yodel to 4×6/A6 | PackCrop',
+    metaDescription:
+      'Crop Vinted A4 shipping label PDFs (Evri, Yodel, InPost, Royal Mail, Mondial Relay) to 4×6 or A6 thermal printer size. 100% private.',
+    intro:
+      'Vinted often places labels in the top-left corner of an A4 page. Crop the exact label quadrant and export clean A6 or 4×6 thermal stickers in one click.',
+    printerTips: [
+      'If your Vinted courier puts the label horizontally across the top half, drag the right handle wider — Auto-Rotate handles the rest.',
+      'Switch Output Size between A6 (UK/EU thermal rolls) and 4×6" depending on your label stock.',
+      'Check carrier barcodes after printing; avoid "Draft" thermal darkness settings.',
+    ],
+    faqs: [
+      {
+        question: 'Why does my Vinted PDF print tiny in the corner of my thermal printer?',
+        answer:
+          'Many Vinted couriers generate an A4 canvas with one quarter occupied by the label. Cropping and resetting the MediaBox to 4×6 or A6 fixes scaling completely.',
+      },
+      {
+        question: 'Which Vinted couriers does this support?',
+        answer:
+          'Evri (Hermes), InPost, Yodel, Royal Mail, DPD, Mondial Relay, UPS, and USPS — simply drag the crop frame over any carrier layout.',
+      },
+      {
+        question: 'Can I save paper with 4-up A4 sticker sheets instead of a thermal printer?',
+        answer:
+          'Yes. After cropping your labels, drop them into our Sticker Sheet Imposer to arrange 4 labels per A4 sheet and skip already-used slots.',
+      },
+    ],
+    relatedSlugs: ['evri-hermes-4x6', 'royal-mail-4x6', 'dpd-4x6', 'depop-4x6'],
+  },
+  {
+    slug: 'mercari-4x6',
+    name: 'Mercari Shipping Label to 4×6',
+    shortName: 'Mercari',
+    category: 'marketplace',
+    region: 'US',
+    paperSource: 'US Letter (label + return instructions)',
+    defaultCrop: { x: 0.14, y: 0.05, width: 0.72, height: 0.45 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Mercari Label Cropper (US Letter to 4×6 Thermal)',
+    title: 'Free Mercari Label Cropper — Convert PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Mercari USPS, UPS, and FedEx PDF shipping labels to true 4×6 thermal printer format instantly in your browser.',
+    intro:
+      'Convert Mercari PDF labels into full-bleed 4×6 thermal stickers while removing the unused white space and folding instructions.',
+    printerTips: [
+      'Works for both USPS Ground Advantage and UPS SurePost Mercari PDFs.',
+      'Enable Auto-Rotate so landscape UPS labels rotate cleanly to vertical 4×6 rolls.',
+      'Keep your thermal printhead clean with isopropyl alcohol wipes every 500 labels.',
+    ],
+    faqs: [
+      {
+        question: 'Can I crop multiple Mercari sales into one PDF?',
+        answer:
+          'Yes. Drop all PDFs together and download a single merged 4×6 PDF for fast one-click printing.',
+      },
+      {
+        question: 'Is Mercari label data sent to any server?',
+        answer:
+          'Never. Processing is strictly local inside your web browser.',
+      },
+      {
+        question: 'What target size should I use for Rollo or Munbyn?',
+        answer:
+          'Choose 4×6" Portrait (288×432 pt) — the default preset here.',
+      },
+    ],
+    relatedSlugs: ['poshmark-4x6', 'depop-4x6', 'ebay-usps-4x6', 'whatnot-4x6'],
+  },
+  {
+    slug: 'depop-4x6',
+    name: 'Depop Shipping Label to 4×6',
+    shortName: 'Depop',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'US Letter or A4 PDF',
+    defaultCrop: { x: 0.12, y: 0.04, width: 0.76, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Depop Shipping Label Cropper (4×6 Thermal)',
+    title: 'Free Depop Label Cropper — Convert USPS & Evri PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Strip blank margins from Depop USPS or Evri shipping PDFs and resize to crisp 4×6 or A6 thermal stickers locally.',
+    intro:
+      'Stop screenshotting Depop labels and getting blurry barcodes. Crop your original vector PDF directly into a razor-sharp 4×6 thermal label.',
+    printerTips: [
+      'Avoid screenshots — uploading the PDF preserves crisp vector barcode edges.',
+      'UK sellers using Evri can pick A6 output for 105×148 mm rolls.',
+      'Check the preview before downloading to make sure the bottom barcode is completely inside the frame.',
+    ],
+    faqs: [
+      {
+        question: 'Why are screenshot labels sometimes rejected at the post office?',
+        answer:
+          'Low-DPI screenshots blur thin barcode lines so handheld scanners struggle. Cropping the original PDF keeps infinite vector sharpness.',
+      },
+      {
+        question: 'Does this work on iPhone, iPad, or Chromebook?',
+        answer:
+          'Yes. Any modern browser can run PackCrop offline without installing apps.',
+      },
+      {
+        question: 'Can I batch multiple Depop orders?',
+        answer:
+          'Yes. Upload multiple PDFs to merge them into one thermal print job.',
+      },
+    ],
+    relatedSlugs: ['vinted-4x6', 'poshmark-4x6', 'grailed-4x6', 'mercari-4x6'],
+  },
+  {
+    slug: 'tiktok-shop-4x6',
+    name: 'TikTok Shop Label to 4×6',
+    shortName: 'TikTok Shop',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'US Letter / A4 bulk shipping PDF',
+    defaultCrop: { x: 0.04, y: 0.02, width: 0.92, height: 0.49 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 3,
+    pageMode: 'all',
+    h1: 'TikTok Shop Bulk Shipping Label Cropper (4×6)',
+    title: 'Free TikTok Shop Label Cropper — Strip Pick List & Print 4×6 | PackCrop',
+    metaDescription:
+      'Batch crop TikTok Shop shipping label PDFs, strip attached packing lists, and export crisp 4×6 thermal labels 100% locally.',
+    intro:
+      'Speed up high-volume TikTok Shop fulfillment. Strip pick lists and resize dozens of seller-center shipping labels into a single continuous 4×6 thermal PDF.',
+    printerTips: [
+      'If your export puts the packing list on every even page, switch Page Filter to "Odd pages only".',
+      'Combine with our Carrier Dim-Weight Calculator to avoid USPS/UPS surprise adjustments on viral orders.',
+      'Print at 100% scale with 203 DPI dark density setting.',
+    ],
+    faqs: [
+      {
+        question: 'Can PackCrop handle 100+ TikTok Shop labels in one PDF?',
+        answer:
+          'Yes. Processing happens in local browser memory using efficient vector page embedding, so batches of 100+ pages finish in just a couple seconds.',
+      },
+      {
+        question: 'Does it work with TikTok Shop UK and US exports?',
+        answer:
+          'Yes. Choose 4×6" for US sellers or A6 for UK/EU thermal stock.',
+      },
+      {
+        question: 'Are customer phone numbers or addresses ever uploaded?',
+        answer:
+          'Never. PackCrop has zero backend upload endpoints.',
+      },
+    ],
+    relatedSlugs: ['shopify-4x6', 'amazon-fba-4x6', 'ebay-usps-4x6', 'pirate-ship-4x6'],
+  },
+  {
+    slug: 'shopify-4x6',
+    name: 'Shopify Shipping Label to 4×6',
+    shortName: 'Shopify',
+    category: 'marketplace',
+    region: 'Global',
+    paperSource: 'US Letter / A4 (single or bulk)',
+    defaultCrop: { x: 0.05, y: 0.02, width: 0.9, height: 0.49 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Shopify Shipping Label Cropper (4×6 Thermal)',
+    title: 'Free Shopify Label Cropper — Resize PDFs to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Convert Shopify Shipping PDF labels (USPS, UPS, DHL, Canada Post) from Letter/A4 to exact 4×6 thermal labels with zero data upload.',
+    intro:
+      'Turn full-page Shopify Shipping PDFs into crisp 4×6 thermal labels ready for Rollo, Zebra, Munbyn, Brother QL, and Bluetooth shipping printers.',
+    printerTips: [
+      'Works for both single labels and bulk multi-order Shopify exports.',
+      'For DHL or UPS horizontal labels, keep Auto-Rotate turned on.',
+      'Shipping international boxes? Double-check billable weight with our 3D Box & Dim-Weight tool.',
+    ],
+    faqs: [
+      {
+        question: 'Should I use 4×6 Portrait or 6×4 Landscape?',
+        answer:
+          'Almost all thermal label printers feed labels vertically, so 4×6 Portrait with Auto-Rotate enabled is the best default.',
+      },
+      {
+        question: 'Is this safe for GDPR / CCPA customer privacy?',
+        answer:
+          'Yes. Because no customer PII ever leaves your local computer, there is zero third-party data processing exposure.',
+      },
+      {
+        question: 'Does it preserve order notes if I want to skip them?',
+        answer:
+          'Simply keep the crop frame around the label box and any order notes outside the box are removed cleanly.',
+      },
+    ],
+    relatedSlugs: ['pirate-ship-4x6', 'tiktok-shop-4x6', 'amazon-fba-4x6', 'dhl-express-4x6'],
+  },
+  {
+    slug: 'pirate-ship-4x6',
+    name: 'Pirate Ship Label to 4×6',
+    shortName: 'Pirate Ship',
+    category: 'marketplace',
+    region: 'US',
+    paperSource: 'US Letter (label + receipt)',
+    defaultCrop: { x: 0.1, y: 0.03, width: 0.8, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Pirate Ship Label Cropper (Letter PDF to 4×6)',
+    title: 'Free Pirate Ship Label Cropper — Convert Letter PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Already downloaded Pirate Ship labels in 8.5×11 Letter format? Crop them into crisp 4×6 thermal stickers locally in seconds.',
+    intro:
+      'Convert accidental 8.5×11 Pirate Ship downloads into clean 4×6 thermal printer labels without voiding or regenerating postage.',
+    printerTips: [
+      'Great for USPS Priority Mail, Ground Advantage, and UPS Simple Export Rate PDFs.',
+      'Check Auto-Rotate for UPS labels exported horizontally.',
+      'Save even more by checking USPS 1,728 in³ dimensional thresholds in our Dim-Weight tool.',
+    ],
+    faqs: [
+      {
+        question: 'Do I have to void and rebuy a label downloaded as Letter instead of 4×6?',
+        answer:
+          'No! Simply crop your existing PDF to 4×6 here and print immediately.',
+      },
+      {
+        question: 'Will Pirate Ship barcodes scan identically?',
+        answer:
+          'Yes — vector embedding keeps every bar width mathematically identical to the original PDF.',
+      },
+      {
+        question: 'Can I merge multiple orders from different stores?',
+        answer:
+          'Yes. Drop any mix of Pirate Ship, eBay, or Etsy PDFs together.',
+      },
+    ],
+    relatedSlugs: ['ebay-usps-4x6', 'usps-click-n-ship-4x6', 'shopify-4x6', 'ups-label-crop'],
+  },
+  {
+    slug: 'whatnot-4x6',
+    name: 'Whatnot Shipping Label to 4×6',
+    shortName: 'Whatnot',
+    category: 'marketplace',
+    region: 'US',
+    paperSource: 'US Letter bulk livestream export',
+    defaultCrop: { x: 0.08, y: 0.03, width: 0.84, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Whatnot Bulk Shipping Label Cropper (4×6 Thermal)',
+    title: 'Free Whatnot Label Cropper — Post-Stream PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Batch crop Whatnot livestream shipping labels from US Letter PDF to 4×6 thermal format right inside your browser with zero upload.',
+    intro:
+      'Finished a huge Whatnot livestream with 50+ orders? Crop your entire batch into crisp 4×6 thermal labels in seconds without uploading buyer info.',
+    printerTips: [
+      'Use Page Filter → Odd Pages if your export includes alternating packing slips.',
+      'Print test label #1 first to verify alignment on your roll before printing all 50+.',
+      'Store thermal labels away from heat and direct sunlight to prevent fading.',
+    ],
+    faqs: [
+      {
+        question: 'Does PackCrop work for trading card & comic bundle shipments?',
+        answer:
+          'Yes — and if you also ship smaller bubble mailers, check our Sticker Sheet Imposer for 4-up A4/Letter sheets.',
+      },
+      {
+        question: 'Is there a page limit for big live shows?',
+        answer:
+          'No artificial limits. Modern desktop browsers handle 100+ page batches smoothly.',
+      },
+      {
+        question: 'Are the barcodes vector-sharp for USPS scans?',
+        answer:
+          'Yes. Zero rasterization or image compression is applied.',
+      },
+    ],
+    relatedSlugs: ['ebay-usps-4x6', 'mercari-4x6', 'tiktok-shop-4x6', 'usps-click-n-ship-4x6'],
+  },
+  {
+    slug: 'grailed-4x6',
+    name: 'Grailed Shipping Label to 4×6',
+    shortName: 'Grailed',
+    category: 'marketplace',
+    region: 'US',
+    paperSource: 'US Letter PDF',
+    defaultCrop: { x: 0.12, y: 0.04, width: 0.76, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Grailed Label Cropper (PDF to 4×6 Thermal)',
+    title: 'Free Grailed Label Cropper — Convert Letter PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Crop Grailed UPS and USPS shipping labels from US Letter PDF to 4×6 thermal sticker format instantly and privately.',
+    intro:
+      'Convert Grailed shipping label PDFs into full-size 4×6 thermal stickers with zero blank space and zero server uploads.',
+    printerTips: [
+      'Keep Auto-Rotate enabled for horizontal UPS Grailed labels.',
+      'Export with 4 pt margin so thin outer borders remain intact.',
+      'Verify tracking numbers visually before sticking onto apparel poly mailers.',
+    ],
+    faqs: [
+      {
+        question: 'Can I rotate sideways UPS Grailed labels automatically?',
+        answer:
+          'Yes. Auto-Rotate detects landscape crops and centers them cleanly on vertical 4×6 thermal pages.',
+      },
+      {
+        question: 'Does this cost anything or require signup?',
+        answer:
+          'Completely free with no account required.',
+      },
+      {
+        question: 'Are high-value buyer addresses kept private?',
+        answer:
+          '100%. All PDF manipulation stays strictly inside your own browser.',
+      },
+    ],
+    relatedSlugs: ['depop-4x6', 'poshmark-4x6', 'ups-label-crop', 'ebay-usps-4x6'],
+  },
+  {
+    slug: 'usps-click-n-ship-4x6',
+    name: 'USPS Click-N-Ship to 4×6',
+    shortName: 'USPS Click-N-Ship',
+    category: 'carrier',
+    region: 'US',
+    paperSource: 'US Letter (label + receipt)',
+    defaultCrop: { x: 0.12, y: 0.04, width: 0.76, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'USPS Click-N-Ship Label Cropper (8.5×11 to 4×6)',
+    title: 'USPS Click-N-Ship Label Cropper — Resize PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop USPS Click-N-Ship PDF labels, remove the bottom receipt, and convert to true 4×6 thermal format locally with zero upload.',
+    intro:
+      'Clean up official USPS.com Click-N-Ship PDFs by stripping the bottom receipt half and exporting an exact 288×432 pt (4×6 in) vector shipping label.',
+    printerTips: [
+      'Works for Priority Mail, Priority Mail Express, and Ground Advantage labels.',
+      'Check if your box exceeds 1,728 in³ (1 cubic foot) using our Dim-Weight calculator to avoid USPS surcharges.',
+      'Print at 100% scale on standard 4×6 direct thermal labels.',
+    ],
+    faqs: [
+      {
+        question: 'Does USPS accept cropped 4×6 thermal labels?',
+        answer:
+          'Yes — 4×6 inches is the standard USPS commercial thermal label format. Just ensure barcodes and postage indicia remain completely inside the crop box.',
+      },
+      {
+        question: 'Will it print correctly on Zebra, Rollo, and Munbyn printers?',
+        answer:
+          'Yes. Because PackCrop outputs a true 4×6 MediaBox instead of a soft CropBox, every thermal driver sizes it accurately.',
+      },
+      {
+        question: 'Can I also print two USPS labels on one Letter sheet?',
+        answer:
+          'Yes. After cropping, drop the PDF into our Sticker Sheet Imposer and choose US Letter 2-Up.',
+      },
+    ],
+    relatedSlugs: ['pirate-ship-4x6', 'ebay-usps-4x6', 'ups-label-crop', 'fedex-label-crop'],
+  },
+  {
+    slug: 'ups-label-crop',
+    name: 'UPS Label Cropper (4×6 Thermal)',
+    shortName: 'UPS',
+    category: 'carrier',
+    region: 'Global',
+    paperSource: 'US Letter / A4 (often sideways top half)',
+    defaultCrop: { x: 0.04, y: 0.03, width: 0.92, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'UPS Shipping Label Cropper (Rotate & Resize to 4×6)',
+    title: 'Free UPS Label Cropper — Rotate Landscape PDF to 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop and auto-rotate sideways UPS PDF shipping labels into clean 4×6 thermal stickers. Strip bottom folding instructions with zero upload.',
+    intro:
+      'UPS web labels notoriously print sideways across the top half of a Letter/A4 page. PackCrop crops off the folding guide and rotates the label cleanly onto a 4×6 thermal page.',
+    printerTips: [
+      'Keep Auto-Rotate turned on — sideways landscape UPS labels are rotated 90° and centered automatically.',
+      'Check the MaxiCode 2D dot matrix stays fully inside the orange crop frame.',
+      'Verify UPS 139 in³/lb (5,000 cm³/kg) billable weight before dropping off heavy-volume cartons.',
+    ],
+    faqs: [
+      {
+        question: 'Why does UPS print sideways on standard paper?',
+        answer:
+          'UPS places a 6×4 landscape label horizontally across the upper half of a portrait 8.5×11 page with folding text below. PackCrop rotates it back to vertical 4×6 for thermal rolls.',
+      },
+      {
+        question: 'Will MaxiCode barcodes stay scannable?',
+        answer:
+          'Yes. Vector embedding preserves every dot cleanly without JPEG blurring.',
+      },
+      {
+        question: 'Does this work for UPS WorldShip and CampusShip PDFs?',
+        answer:
+          'Yes — simply tweak the crop frame once and apply it to every page in the batch.',
+      },
+    ],
+    relatedSlugs: ['fedex-label-crop', 'dhl-express-4x6', 'usps-click-n-ship-4x6', 'amazon-fba-4x6'],
+  },
+  {
+    slug: 'fedex-label-crop',
+    name: 'FedEx Label Cropper (4×6 Thermal)',
+    shortName: 'FedEx',
+    category: 'carrier',
+    region: 'Global',
+    paperSource: 'US Letter / A4 (horizontal top half)',
+    defaultCrop: { x: 0.04, y: 0.02, width: 0.92, height: 0.49 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'FedEx Shipping Label Cropper (Rotate to 4×6 Thermal)',
+    title: 'Free FedEx Label Cropper — Strip Instructions & Print 4×6 | PackCrop',
+    metaDescription:
+      'Crop FedEx PDF labels, remove the bottom tear-off receipt, auto-rotate sideways barcodes, and export exact 4×6 thermal PDFs locally.',
+    intro:
+      'Quickly convert FedEx Ship Manager Letter/A4 PDFs into vertical 4×6 thermal labels without installing bloated printer plugins or uploading addresses.',
+    printerTips: [
+      'Ensure the bottom tracking barcode and routing block both sit inside the crop box.',
+      'Auto-Rotate turns wide FedEx top-half labels vertically for seamless 4×6 roll feeding.',
+      'Print with "Scale: 100%" and avoid placing clear packing tape directly over thermal ink if possible.',
+    ],
+    faqs: [
+      {
+        question: 'Does this work for FedEx Ground, Home Delivery, and Express?',
+        answer:
+          'Yes — all FedEx PDF layouts can be cropped and rotated to 4×6 or 6×4.',
+      },
+      {
+        question: 'Is my FedEx account number uploaded anywhere?',
+        answer:
+          'No. PackCrop processes your PDF strictly on your device.',
+      },
+      {
+        question: 'Can I batch multiple FedEx labels in one file?',
+        answer:
+          'Yes. Drop multiple files or multi-page PDFs to export one ready-to-print thermal batch.',
+      },
+    ],
+    relatedSlugs: ['ups-label-crop', 'dhl-express-4x6', 'usps-click-n-ship-4x6', 'amazon-fba-4x6'],
+  },
+  {
+    slug: 'royal-mail-4x6',
+    name: 'Royal Mail Label (A4 to 4×6 / A6)',
+    shortName: 'Royal Mail',
+    category: 'carrier',
+    region: 'UK/EU',
+    paperSource: 'A4 PDF (Click & Drop single or 4-up)',
+    defaultCrop: { x: 0.03, y: 0.03, width: 0.47, height: 0.47 },
+    targetSize: 'a6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Royal Mail Click & Drop Label Cropper (A4 to 4×6 / A6)',
+    title: 'Free Royal Mail Label Cropper — Convert A4 PDF to 4×6 / A6 | PackCrop',
+    metaDescription:
+      'Crop Royal Mail Click & Drop A4 PDF labels to exact A6 or 4×6 thermal printer format. 100% browser-local and GDPR-friendly.',
+    intro:
+      'Bought postage in A4 format by mistake? Crop single Royal Mail labels out of the top-left A4 corner into crisp A6 or 4×6 thermal stickers.',
+    printerTips: [
+      'For A4 4-up Click & Drop sheets containing 4 different orders, use our FBA/Grid Splitter with "A4 4-Up" preset!',
+      'Choose A6 (105×148 mm) for UK thermal rolls, or 4×6" (102×152 mm) if using US-sized rolls.',
+      'Ensure the Royal Mail 2D QR postage matrix is crisp and never clipped.',
+    ],
+    faqs: [
+      {
+        question: 'What if my Royal Mail PDF has 4 labels on one A4 sheet?',
+        answer:
+          'Open the Sticker Splitter tool, pick "A4 4-Up (Quadrant)", and slice all 4 labels into separate thermal pages in one click.',
+      },
+      {
+        question: 'Are UK customer addresses kept GDPR compliant?',
+        answer:
+          'Yes — zero bytes leave your computer, making it completely local and private.',
+      },
+      {
+        question: 'Does A6 fit on 4×6 thermal labels?',
+        answer:
+          'Yes, they are nearly identical. Select 4×6" Portrait and PackCrop scales smoothly with crisp vector sharpness.',
+      },
+    ],
+    relatedSlugs: ['evri-hermes-4x6', 'dpd-4x6', 'vinted-4x6', 'etsy-shipping-label'],
+  },
+  {
+    slug: 'evri-hermes-4x6',
+    name: 'Evri (Hermes) Label to 4×6 / A6',
+    shortName: 'Evri / Hermes',
+    category: 'carrier',
+    region: 'UK/EU',
+    paperSource: 'A4 PDF (ParcelShop / courier)',
+    defaultCrop: { x: 0.04, y: 0.03, width: 0.52, height: 0.5 },
+    targetSize: 'a6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Evri (Hermes) Shipping Label Cropper (A4 to A6 / 4×6)',
+    title: 'Free Evri Label Cropper — Convert A4 PDF to 4×6 / A6 Thermal | PackCrop',
+    metaDescription:
+      'Crop Evri (formerly Hermes) A4 shipping PDFs into print-ready A6 or 4×6 thermal labels right in your browser with zero upload.',
+    intro:
+      'Stop cutting A4 paper with scissors and tape. Crop Evri and ParcelShop label PDFs into clean A6 or 4×6 thermal labels instantly.',
+    printerTips: [
+      'Adjust the crop box around the full black-bordered Evri label and QR/barcode strip.',
+      'Select A6 or 4×6" depending on your thermal roll.',
+      'Works seamlessly alongside Vinted, eBay UK, and Depop orders.',
+    ],
+    faqs: [
+      {
+        question: 'Can I reuse half-empty A4 sticker paper for Evri labels instead?',
+        answer:
+          'Yes! Crop your Evri label first, then drop it into our Sticker Sheet Imposer and click which slots are already used.',
+      },
+      {
+        question: 'Do Evri ParcelShop barcodes remain fully scannable?',
+        answer:
+          'Yes — vector embedding keeps bars crisp with zero blur.',
+      },
+      {
+        question: 'Does this work for multiple Evri parcels?',
+        answer:
+          'Yes. Drop all PDFs together for one merged thermal batch.',
+      },
+    ],
+    relatedSlugs: ['royal-mail-4x6', 'vinted-4x6', 'dpd-4x6', 'depop-4x6'],
+  },
+  {
+    slug: 'dpd-4x6',
+    name: 'DPD Label Cropper (A4 to A6 / 4×6)',
+    shortName: 'DPD',
+    category: 'carrier',
+    region: 'UK/EU',
+    paperSource: 'A4 PDF (DPD Local / Classic)',
+    defaultCrop: { x: 0.03, y: 0.02, width: 0.5, height: 0.5 },
+    targetSize: 'a6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'DPD Shipping Label Cropper (A4 to A6 / 4×6 Thermal)',
+    title: 'Free DPD Label Cropper — Resize A4 PDF to A6 / 4×6 Thermal | PackCrop',
+    metaDescription:
+      'Crop DPD UK and EU A4 shipping label PDFs to crisp A6 or 4×6 thermal format directly in your browser. Zero server upload.',
+    intro:
+      'Clean up DPD A4 shipping labels by cropping the single label quadrant and outputting exact A6 or 4×6 thermal pages.',
+    printerTips: [
+      'Double-check the vertical routing code and bottom barcode fit inside the crop frame.',
+      'Use 203 DPI dark density or 300 DPI standard density for dense DPD barcodes.',
+      'Have a 4-label A4 DPD sheet? Use the Grid Splitter tool to split all 4 labels automatically.',
+    ],
+    faqs: [
+      {
+        question: 'Does this support both DPD UK and DPD EU layouts?',
+        answer:
+          'Yes — just adjust the draggable crop box once and apply it across your entire batch.',
+      },
+      {
+        question: 'Is my recipient data uploaded anywhere?',
+        answer:
+          'No. Everything runs 100% locally in your browser.',
+      },
+      {
+        question: 'Which size is best for DPD?',
+        answer:
+          'A6 (105×148 mm) matches standard DPD thermal rolls; 4×6" works great too.',
+      },
+    ],
+    relatedSlugs: ['royal-mail-4x6', 'evri-hermes-4x6', 'dhl-express-4x6', 'vinted-4x6'],
+  },
+  {
+    slug: 'dhl-express-4x6',
+    name: 'DHL Express Waybill to 4×6',
+    shortName: 'DHL Express',
+    category: 'carrier',
+    region: 'Global',
+    paperSource: 'A4 / Letter (Waybill + Archive doc)',
+    defaultCrop: { x: 0.03, y: 0.02, width: 0.5, height: 0.94 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'odd',
+    h1: 'DHL Express Waybill Label Cropper (A4 to 4×6 Thermal)',
+    title: 'Free DHL Express Label Cropper — Strip Archive Doc to 4×6 | PackCrop',
+    metaDescription:
+      'Crop DHL Express A4/Letter waybill PDFs, strip the Waybill Doc archive copy, and export clean 4×6 thermal shipping labels locally.',
+    intro:
+      'DHL Express exports often pair the shipping label on page 1 with a "Waybill Doc" archive sheet on page 2 (or side-by-side). Isolate just the carrier label and resize to 4×6.',
+    printerTips: [
+      'Adjust Page Filter to "Odd pages only" when page 2 is the Waybill Doc copy.',
+      'For DHL eCommerce / Paket A4 PDFs, adjust the crop frame to cover only the label box.',
+      'Use our Dim-Weight calculator (5,000 cm³/kg divisor) before booking international DHL Express air freight.',
+    ],
+    faqs: [
+      {
+        question: 'How do I remove the extra Waybill Doc page from DHL PDFs?',
+        answer:
+          'Set Page Filter to "Odd pages only" (or type exact page numbers like 1,3,5) and PackCrop automatically skips archive copies.',
+      },
+      {
+        question: 'Are DHL 2D and stacked barcodes kept crisp?',
+        answer:
+          'Yes — vector embedding guarantees zero pixelation.',
+      },
+      {
+        question: 'Does PackCrop work for cross-border customs labels?',
+        answer:
+          'Yes, simply adjust the crop frame to cover the required label section.',
+      },
+    ],
+    relatedSlugs: ['ups-label-crop', 'fedex-label-crop', 'dpd-4x6', 'shopify-4x6'],
+  },
+  {
+    slug: 'canada-post-4x6',
+    name: 'Canada Post Label to 4×6',
+    shortName: 'Canada Post',
+    category: 'carrier',
+    region: 'CA',
+    paperSource: 'US Letter PDF (EST / Snap Ship)',
+    defaultCrop: { x: 0.1, y: 0.03, width: 0.8, height: 0.48 },
+    targetSize: '4x6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Canada Post Label Cropper (Letter PDF to 4×6 Thermal)',
+    title: 'Free Canada Post Label Cropper — Convert Snap Ship PDF to 4×6 | PackCrop',
+    metaDescription:
+      'Crop Canada Post Snap Ship and EST shipping label PDFs from 8.5×11 Letter to crisp 4×6 thermal printer format. 100% private.',
+    intro:
+      'Convert Canada Post Snap Ship and eBay/Shopify Canada labels from full Letter sheets into exact 4×6 thermal stickers with zero wasted ink.',
+    printerTips: [
+      'Ensure bilingual French/English service lines and postal routing barcodes stay inside the orange frame.',
+      'Auto-Rotate centers horizontal Canada Post top-half labels cleanly on 4×6 rolls.',
+      'Print at 100% scale with no browser margin adjustments.',
+    ],
+    faqs: [
+      {
+        question: 'Does this support Canada Post 2-up Letter exports?',
+        answer:
+          'Yes — use the Grid Splitter tool with "US Letter 2-Up" when a single sheet carries two different orders.',
+      },
+      {
+        question: 'Is my PDF uploaded outside Canada?',
+        answer:
+          'No. Zero data leaves your browser at all.',
+      },
+      {
+        question: 'Does it work with Rollo, Munbyn, and Zebra printers?',
+        answer:
+          'Yes — outputs standard 288×432 pt (4×6 in) thermal pages.',
+      },
+    ],
+    relatedSlugs: ['usps-click-n-ship-4x6', 'shopify-4x6', 'ebay-usps-4x6', 'ups-label-crop'],
+  },
+  {
+    slug: 'australia-post-4x6',
+    name: 'Australia Post (AusPost) to 4×6',
+    shortName: 'Australia Post',
+    category: 'carrier',
+    region: 'AU',
+    paperSource: 'A4 PDF (MyPost Business / Sendle)',
+    defaultCrop: { x: 0.04, y: 0.03, width: 0.48, height: 0.48 },
+    targetSize: 'a6',
+    autoRotate: true,
+    marginPt: 4,
+    pageMode: 'all',
+    h1: 'Australia Post Label Cropper (A4 to A6 / 4×6 Thermal)',
+    title: 'Free Australia Post Label Cropper — MyPost A4 to 4×6 / A6 | PackCrop',
+    metaDescription:
+      'Crop Australia Post MyPost Business and Sendle A4 shipping PDFs into crisp A6 or 4×6 thermal printer labels with zero upload.',
+    intro:
+      'Convert Australia Post MyPost Business and Sendle A4 PDF labels directly into A6 or 4×6 thermal stickers — zero trimming, zero server uploads.',
+    printerTips: [
+      'Choose A6 (105×148 mm) for standard AusPost thermal stock or 4×6" for US-sized thermal rolls.',
+      'For A4 sheets containing 4 MyPost labels, use the Grid Splitter tool with "A4 4-Up" preset.',
+      'Check the GS1 parcel barcode scans cleanly before bulk dispatch.',
+    ],
+    faqs: [
+      {
+        question: 'Does this work with Sendle and AusPost eParcel too?',
+        answer:
+          'Yes — drag the crop box to fit any single label layout or use the Grid Splitter for 4-up sheets.',
+      },
+      {
+        question: 'Why does A4 AusPost print tiny on my thermal printer?',
+        answer:
+          'Because the original PDF has an A4 MediaBox. PackCrop rewrites a true A6 or 4×6 MediaBox so the label fills your sticker completely.',
+      },
+      {
+        question: 'Are Australian customer details stored anywhere?',
+        answer:
+          'Never. Processing is 100% browser-local.',
+      },
+    ],
+    relatedSlugs: ['royal-mail-4x6', 'shopify-4x6', 'ebay-usps-4x6', 'dhl-express-4x6'],
+  },
+];
+
+export function getPresetBySlug(slug: string): LabelPreset | undefined {
+  return LABEL_PRESETS.find((p) => p.slug === slug);
+}
+
+export function getRelatedPresets(preset: LabelPreset): LabelPreset[] {
+  return preset.relatedSlugs
+    .map((slug) => getPresetBySlug(slug))
+    .filter((item): item is LabelPreset => Boolean(item));
+}

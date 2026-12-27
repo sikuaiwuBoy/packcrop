@@ -1,0 +1,178 @@
+---
+import '../styles/global.css';
+import { MONETIZATION, hasActiveAdSense } from '../data/monetization';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const { title, description, canonicalPath, jsonLd } = Astro.props;
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.pages.dev').replace(/\/+$/, '');
+const path = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
+const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const navLinks = [
+  { href: '/crop', label: 'Label Cropper' },
+  { href: '/sticker-sheet', label: 'Sticker Saver' },
+  { href: '/fba-splitter', label: 'FBA 30-Up Splitter' },
+  { href: '/box-packer', label: '3D Box & Dim Weight' },
+  { href: '/guides/thermal-printer-setup', label: 'Setup Guide' },
+];
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PackCrop" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#0f172a" />
+
+    {hasActiveAdSense() && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${MONETIZATION.adsensePublisherId}`}
+        crossorigin="anonymous"
+      />
+    )}
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a href="/" class="flex items-center gap-2.5 shrink-0">
+          <img src="/favicon.svg" alt="PackCrop Logo" width="32" height="32" class="h-8 w-8 rounded-lg" />
+          <div class="leading-tight">
+            <span class="block text-base font-bold tracking-tight text-slate-900">PackCrop</span>
+            <span class="block text-[10px] font-medium uppercase tracking-wider text-emerald-700">
+              100% Local • Zero Upload
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          {navLinks.map((link) => {
+            const isActive =
+              currentPath === link.href ||
+              (link.href === '/crop' && currentPath.startsWith('/crop/'));
+            return (
+              <a
+                href={link.href}
+                class={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                  isActive
+                    ? 'bg-slate-900 text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <span class="hidden shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 sm:inline-flex">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+            Works Offline
+          </span>
+          <a
+            href="/crop"
+            class="whitespace-nowrap rounded-lg bg-orange-600 px-3.5 py-1.5 text-sm font-semibold text-white shadow-xs transition hover:bg-orange-700"
+          >
+            Crop Label
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Scrollable Sub-Nav -->
+      <div class="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 lg:hidden">
+        {navLinks.map((link) => {
+          const isActive =
+            currentPath === link.href ||
+            (link.href === '/crop' && currentPath.startsWith('/crop/'));
+          return (
+            <a
+              href={link.href}
+              class={`shrink-0 rounded-md px-2.5 py-1 text-xs font-medium ${
+                isActive ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-16 border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <img src="/favicon.svg" alt="" width="24" height="24" class="h-6 w-6 rounded" />
+              <span class="font-bold text-slate-900">PackCrop</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Free, privacy-first browser utilities for e-commerce sellers and warehouses.
+              Every PDF, barcode, and shipment dimension stays 100% inside your device.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tools</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li><a href="/crop" class="hover:text-orange-600">Thermal Label Cropper</a></li>
+              <li><a href="/sticker-sheet" class="hover:text-orange-600">Partial Sticker Sheet Saver</a></li>
+              <li><a href="/fba-splitter" class="hover:text-orange-600">FBA 30-Up → Thermal Splitter</a></li>
+              <li><a href="/box-packer" class="hover:text-orange-600">3D Box & Dim-Weight Calculator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Popular Presets</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li><a href="/crop/amazon-fba-4x6" class="hover:text-orange-600">Amazon FBA 4×6</a></li>
+              <li><a href="/crop/ebay-usps-4x6" class="hover:text-orange-600">eBay USPS 4×6</a></li>
+              <li><a href="/crop/vinted-4x6" class="hover:text-orange-600">Vinted A4 → A6/4×6</a></li>
+              <li><a href="/crop/tiktok-shop-4x6" class="hover:text-orange-600">TikTok Shop Bulk 4×6</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Trust & Resources</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600">
+              <li><a href="/guides/thermal-printer-setup" class="hover:text-orange-600">Thermal Printer Setup Guide</a></li>
+              <li><a href="/privacy" class="hover:text-orange-600">Privacy Policy (Zero Upload)</a></li>
+              <li><a href="/about" class="hover:text-orange-600">About PackCrop</a></li>
+              <li><a href="/terms" class="hover:text-orange-600">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6 text-xs text-slate-500">
+          <p>© {new Date().getFullYear()} PackCrop. Free local shipping utilities — no account, no watermark.</p>
+          <p>All carrier names (USPS, UPS, FedEx, DHL, Royal Mail, Amazon) are trademarks of their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

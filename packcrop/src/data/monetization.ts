@@ -1,0 +1,68 @@
+export interface GearItem {
+  id: string;
+  name: string;
+  category: string;
+  summary: string;
+  url: string;
+  cta: string;
+}
+
+/**
+ * Centralized Stage 1 monetization config.
+ * Phase 0 discipline: keep adsensePublisherId empty and gearEnabled false
+ * so zero empty ad boxes or placeholder links render before live accounts are connected.
+ */
+export const MONETIZATION = {
+  adsensePublisherId: '',
+  adSlots: {
+    belowTool: '',
+    sidebar: '',
+    inGuide: '',
+  },
+  gearEnabled: false,
+  affiliateDisclosure:
+    'Some links on this page are affiliate links. If you purchase through them, PackCrop may earn a small commission at no extra cost to you — helping keep these tools free.',
+  gearItems: [
+    {
+      id: 'thermal-printer',
+      name: '4×6 Direct Thermal Label Printer (USB / Bluetooth)',
+      category: 'Hardware',
+      summary: 'Ink-free 203/300 DPI shipping label printing compatible with 4×6 fanfold and roll stock.',
+      url: '',
+      cta: 'Check Price',
+    },
+    {
+      id: 'fanfold-4x6',
+      name: '4×6 Fanfold Thermal Labels (1,000 Stack)',
+      category: 'Supplies',
+      summary: 'Perforated, BPA-free commercial grade direct thermal labels that lay flat without curling.',
+      url: '',
+      cta: 'View Supply',
+    },
+    {
+      id: 'avery-5160',
+      name: 'Avery 5160 Compatible 30-Up Sticker Sheets',
+      category: 'FBA / Address',
+      summary: 'Exact 2.625 × 1 in layout matched to our Sticker Sheet Imposer and FBA 30-Up Splitter.',
+      url: '',
+      cta: 'View Sheets',
+    },
+    {
+      id: 'shipping-scale',
+      name: 'Digital Parcel Shipping Scale (Up to 86 lb)',
+      category: 'Logistics',
+      summary: 'Measure exact parcel weight alongside our carrier Dim-Weight calculator to prevent adjustments.',
+      url: '',
+      cta: 'Check Price',
+    },
+  ] as GearItem[],
+};
+
+export function hasActiveAdSense(): boolean {
+  return Boolean(MONETIZATION.adsensePublisherId.trim());
+}
+
+export function getActiveGearItems(): GearItem[] {
+  if (!MONETIZATION.gearEnabled) return [];
+  return MONETIZATION.gearItems.filter((item) => Boolean(item.url.trim()));
+}
