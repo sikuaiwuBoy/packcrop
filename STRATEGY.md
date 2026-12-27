@@ -61,5 +61,5 @@
    - Output directory: `dist`
    - Environment variable: `SITE_URL=https://<你的域名>.com`
 3. 绑定自定义域名到 Cloudflare Pages，完成 SSL 自动签发。
-4. 登录 **Google Search Console** 和 **Bing Webmaster Tools**，提交 `https://<你的域名>.com/sitemap-index.xml`，并将生成的 IndexNow Key 配置给 `scripts/submit-indexnow.mjs`。
+4. 登录 **Google Search Console** 和 **Bing Webmaster Tools**，提交 `https://<你的域名>.com/sitemap-index.xml`，并将生成的 IndexNow Key 配置给 `scripts/submit-indexnow.mjs`（当前公开 IndexNow 验证文件：`packcrop/public/e25db4410cbb3b72438054bcc2678828.txt`）。
 5. （可选）注册打印机/耗材联盟获取推广链接，填入 `src/data/monetization.ts`；流量稳定后申请 Google AdSense（电汇填招商银行 `CMBCCNBS`）。
