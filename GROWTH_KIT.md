@@ -79,6 +79,22 @@
 
 ---
 
+## 五、2026-12-27 推进状态记录（Stage A 外链分发 & Asset #2）
+- **英文工程文章（均已发布上线并核验 `<link rel="canonical">` 回链 `packcrop.com`）**：
+  - Article #1（Dev.to）：**已上线（HTTP 200）** → `https://dev.to/sikuaiwuboy/why-setcropbox-breaks-4x6-thermal-shipping-labels-and-how-we-built-a-zero-upload-sku-batch-sorter-4ne6`（Canonical → `packcrop.com/guides/thermal-printer-setup`）
+  - Article #2（Hashnode）：**已上线**（`packcrop.hashnode.dev` 免费专栏）→ `https://packcrop.hashnode.dev/decoding-zpl-ii-gfa-bitmaps-and-exporting-autocad-r12-dxf-packaging-dielines-100-in-the-browser`（Canonical → `packcrop.com/guides/zpl-printing-and-conversion-guide`）
+- **高权重目录 & 开源清单**：
+  - SaaSHub：已提交（绿色 Verified 标志，待审核）
+  - AlternativeTo：已提交（免费普通队列，待审核）
+  - GitHub `uretgec/awesome-web-online-tools`：**已提交免费收录 Issue #482**（`https://github.com/uretgec/awesome-web-online-tools/issues/482` — `PackCrop ZPL II Viewer`，纯本地免上传）
+  - SourceForge（DR 92）：已跳过（注册邮箱报 `System error 5121228`）
+  - Uneed（DR 77）：已跳过（实测免费队需排 337 天至 `2027-11-29`）
+- **GitHub Student Pack（`.edu.cn` 免费域名与算力）**：
+  - `wangjintao1@dykj.edu.cn` 已 `Verified`、2FA 已开启，**学生包申请已通过手机端成功提交，审核中**（通过后领取 2 个免费独立域名 + Azure `$100` 算力）。
+- **Asset #2 实证调研**：已完成 `ASSET2_RESEARCH.md`（#1 首选 **WooCommerce 零臃肿 Google Merchant / Meta XML 商品 Feed 插件**，#2 协同 **PackCrop Thermal Slips for WooCommerce**，淘汰银行流水 PDF 和商品图转 JPG 扩展；待确认后才写代码）。
+
+---
+
 ## 四、联盟与 AdSense 申请时机提醒（避免被拒）
 - **Google AdSense：** 建议等 GSC 收录 ≥ 40 页且有首批自然点击后提交（电汇绑招商银行 `CMBCCNBS`，起付额调至 `$150–$200` 摊薄约 `$5` 中间行费）。
 - **ShipStation（`$35–$400`/CPA）/ Shopify（最高 `$150`/单）：** 本次已补齐 **10 篇原创深度指南**，达标内容门槛；等有首批稳定访客（例如日均 20–50 UV）即可一并申请。
