@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PackCrop — 4×6 Shipping Label Cropper",
   "version": "1.0.0",
-  "description": "1-click access to PackCrop's 100% browser-local 4×6 thermal label cropper, FBA 30-up splitter, 3D box dieline generator & dim-weight tool.",
+  "description": "1-click local 4×6 thermal label cropper, FBA 30-up splitter, 3D box dieline studio & offline dim-weight tool.",
   "permissions": ["activeTab"],
   "action": {
     "default_popup": "popup.html",
