@@ -28,6 +28,13 @@ export const MONETIZATION = {
     productId: 'prod_2l0ecWGrrESgB3YPCSktYq',
     checkoutUrl: 'https://www.creem.io/product/prod_2l0ecWGrrESgB3YPCSktYq',
   },
+  feedlitePro: {
+    enabled: true,
+    name: 'FeedLite Pro for WooCommerce — Lifetime Add-on',
+    priceLabel: '$29',
+    productId: 'prod_3zLKozaDtSRwpPpaFEK6D1',
+    checkoutUrl: 'https://www.creem.io/product/prod_3zLKozaDtSRwpPpaFEK6D1',
+  },
   adsensePublisherId: '',
   adSlots: {
     belowTool: '',

@@ -18,6 +18,7 @@
     "@astrojs/sitemap": "latest",
     "@tailwindcss/vite": "latest",
     "astro": "latest",
+    "fast-xml-parser": "^5.12.2",
     "lucide-react": "latest",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "latest",

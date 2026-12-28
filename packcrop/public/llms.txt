@@ -10,18 +10,22 @@
 - [Bulk Barcode & FNSKU Generator](https://packcrop.com/barcode-generator/): Paste CSV/SKUs to generate printable Code 128, EAN-13, UPC-A, and Amazon FNSKU sheets as vector PDF or SVG.
 - [3D Box Packer & Dim-Weight Calculator](https://packcrop.com/box-packer/): Calculate USPS, UPS, FedEx, and DHL dimensional weight billing and optimal carton packing layout.
 - [3D Box Dieline Studio (SVG/PDF/DXF)](https://packcrop.com/box-dieline/): Generate parametric RSC, mailer, and tuck-end packaging dielines in SVG, PDF, and AutoCAD R12 DXF.
+- [EU E-Invoice Validator & PDF/A-3 Extractor](https://packcrop.com/einvoice/): Validate ZUGFeRD 2.6, Factur-X 1.10, XRechnung 3.0 & Peppol BIS 3.0 XML or hybrid PDF/A-3 invoices 100% locally in the browser (GDPR-safe, zero upload).
+- [FeedLite for WooCommerce](https://packcrop.com/feedlite/): Lightweight, streaming Google Merchant Center RSS 2.0 XML & Meta Catalog CSV product feed plugin for WooCommerce.
 
 ## Pricing & One-Time Upgrades
 - [Pricing & Pro Licenses](https://packcrop.com/pricing/):
-  - **Free Local Tools (`$0`)**: Unlimited standard label cropping across all 47 presets and all 7 browser tools.
-  - **PackCrop Batch Pro (`$15` one-time lifetime license, up to 3 devices)**: Auto blank/invoice-only page skip, SKU/FNSKU natural A-Z/Z-A sorting, printable footer annotation, and CSV picking list export. Verified offline-resilient via client-side license keys.
-  - **PackCrop Commercial Pro Pack (`$19` one-time)**: 30+ ready-to-manufacture SVG/PDF/DXF box dieline templates, commercial license, and bulk CSV presets.
+  - **Free Local Tools (`$0`)**: Unlimited standard label cropping across all 47 presets, single & up-to-3-file EU e-invoice checks, and all 8 browser tools.
+  - **PackCrop Batch Pro (`$15` one-time lifetime license, up to 3 devices)**: Unlocks BOTH Thermal Label SKU Batch Pro (`/crop`) and unlimited EU E-Invoice batch audits & combined accounting CSV/JSON exports (`/einvoice`). Verified offline-resilient via client-side license keys.
+  - **PackCrop Commercial Pro Pack (`$19` one-time)**: 32 ready-to-manufacture SVG/PDF/DXF box dieline templates (96 files), commercial license, and bulk CSV presets.
+  - **FeedLite Pro for WooCommerce (`$29` one-time)**: Optional companion add-on for FeedLite adding conditional exclusion rules, dynamic title & PMax label templates, meta mapping, JSON-LD price-sync fixer, multi-channel presets & error alerts.
 
 ## Marketplace & Carrier Presets (47 Total)
 Covers major global marketplaces and carriers including Amazon FBA, eBay, Etsy, Shopify, TikTok Shop, Vinted, Poshmark, Depop, Mercari, Whatnot, Grailed, Reverb, Flipkart, Meesho, Myntra, Amazon.in Easy Ship, Temu Seller, SHEIN, Shopee AWB A6, Lazada AWB A6, AliExpress/Cainiao, Faire Wholesale, USPS, UPS, FedEx, DHL, Royal Mail, Evri, DPD, InPost, and Canada Post.
 
 ## Guides & Policies
-- [All 10 Seller Guides](https://packcrop.com/guides/)
+- [All 11 Seller & Compliance Guides](https://packcrop.com/guides/)
+- [ZUGFeRD 2.6, Factur-X 1.10 & XRechnung Validation Guide](https://packcrop.com/guides/zugferd-facturx-xrechnung-validation-guide/)
 - [Thermal Printer Setup Guide](https://packcrop.com/guides/thermal-printer-setup/)
 - [ZPL II Printing & Conversion Guide](https://packcrop.com/guides/zpl-printing-and-conversion-guide/)
 - [FNSKU vs UPC Barcode Labels](https://packcrop.com/guides/fnsku-vs-upc-barcode-labels/)

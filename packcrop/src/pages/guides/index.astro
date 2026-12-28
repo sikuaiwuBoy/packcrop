@@ -73,6 +73,16 @@ const categories = [
       },
     ],
   },
+  {
+    name: 'EU E-Invoicing & Compliance',
+    guides: [
+      {
+        href: '/guides/zugferd-facturx-xrechnung-validation-guide',
+        title: 'ZUGFeRD 2.6, Factur-X 1.10 & XRechnung Validation Guide',
+        summary: 'Handle 2027 Germany & France B2B mandates, multi-attachment PDF/A-3 streams, and EN 16931 tax math checks.',
+      },
+    ],
+  },
 ];
 
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
@@ -82,12 +92,12 @@ const jsonLd = {
   name: 'PackCrop Seller Shipping, Barcode & Packaging Guides',
   url: `${siteOrigin}/guides`,
   description:
-    'Ten practical reference guides covering 4x6 thermal printing, ZPL II conversion, Amazon FBA FNSKU barcodes, carrier dim-weight math, and CAD packaging dielines.',
+    'Eleven practical reference guides covering 4x6 thermal printing, ZPL II conversion, Amazon FBA FNSKU barcodes, carrier dim-weight math, CAD packaging dielines, and EU e-invoicing.',
 };
 ---
 
 <BaseLayout
-  title="Shipping Label, ZPL, FBA Barcode & Packaging Guides (10 Free) | PackCrop"
+  title="Shipping Label, ZPL, FBA Barcode, Packaging & EU E-Invoice Guides (11 Free) | PackCrop"
   description="Practical e-commerce fulfillment guides covering 4×6 thermal printers, ZPL to PDF conversion, FNSKU vs UPC barcodes, 2026 dim-weight surcharges, and SVG/DXF dielines."
   jsonLd={jsonLd}
 >
@@ -97,8 +107,8 @@ const jsonLd = {
       E-Commerce Fulfillment &amp; Packaging Guides
     </h1>
     <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
-      Ten field-tested operational manuals written for solo sellers, prep centers, and small brands
-      running daily 4×6 thermal printing, FBA prep, ZPL workflows, and custom box production.
+      Eleven field-tested operational manuals written for solo sellers, prep centers, finance teams, and small brands
+      running daily 4×6 thermal printing, FBA prep, ZPL workflows, custom box production, and EU e-invoicing checks.
     </p>
 
     <div class="mt-10 space-y-10">

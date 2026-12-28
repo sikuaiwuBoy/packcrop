@@ -26,6 +26,7 @@ const navLinks = [
   { href: '/barcode-generator', label: 'Barcodes' },
   { href: '/box-packer', label: 'Packer' },
   { href: '/box-dieline', label: 'Dieline' },
+  { href: '/einvoice', label: 'E-Invoice' },
   { href: '/guides', label: 'Guides' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -92,7 +93,7 @@ const isNavActive = (href: string) =>
             return (
               <a
                 href={link.href}
-                class={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition xl:px-3 ${
+                class={`whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium transition xl:px-2.5 ${
                   isActive
                     ? 'bg-slate-900 text-white'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -169,6 +170,8 @@ const isNavActive = (href: string) =>
               <li><a href="/barcode-generator" class="hover:text-orange-600">Bulk Barcode &amp; FNSKU</a></li>
               <li><a href="/box-packer" class="hover:text-orange-600">3D Box &amp; Dim-Weight Calculator</a></li>
               <li><a href="/box-dieline" class="hover:text-orange-600">3D Box Dieline (SVG/PDF/DXF)</a></li>
+              <li><a href="/einvoice" class="hover:text-orange-600">EU E-Invoice Validator (PDF/A-3)</a></li>
+              <li><a href="/feedlite" class="hover:text-orange-600">FeedLite for WooCommerce</a></li>
             </ul>
           </div>
           <div>
@@ -183,7 +186,7 @@ const isNavActive = (href: string) =>
           <div>
             <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Trust &amp; Resources</h3>
             <ul class="mt-3 space-y-2 text-sm text-slate-600">
-              <li><a href="/guides" class="hover:text-orange-600 font-semibold text-slate-800">All 10 Seller Guides</a></li>
+              <li><a href="/guides" class="hover:text-orange-600 font-semibold text-slate-800">All 11 Seller Guides</a></li>
               <li><a href="/guides/thermal-printer-setup" class="hover:text-orange-600">Thermal Printer Setup Guide</a></li>
               <li><a href="/guides/zpl-printing-and-conversion-guide" class="hover:text-orange-600">ZPL II Conversion Guide</a></li>
               <li><a href="/guides/fnsku-vs-upc-barcode-labels" class="hover:text-orange-600">FNSKU vs UPC Guide</a></li>

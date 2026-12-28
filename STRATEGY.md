@@ -1,5 +1,22 @@
 # PackCrop 战略备忘录（STRATEGY）
 
+## 〇、永久前置铁律：基础盈利证件与收款门槛（Hard Gate #0）
+
+> 任何新方向立项前必须先核验「**仅凭中国大陆居民身份证（无护照、无海外公司、无海外银行账户）能否 100% 合法完成 KYC 并提现落袋**」。不满足者直接绕开，绝不先写代码后踩雷。
+
+- **已实测通过并可用的合规收款底座**：
+  1. **Creem（`PackCrop` 商店）**：Sumsub 中国大陆居民身份证实名已通过，大陆支付宝结算通道已激活（Live 模式，全球信用卡 / Apple Pay / Google Pay 收 USD，满 `` `$50` `` 提现）。
+  2. **Google AdSense**：官方明确支持中国大陆居民身份证正反面实拍 + 邮寄 PIN + 大陆银行美元电汇（满 `` `$100` `` 提现，等自然流量起量后接入）。
+- **已止损 / 冻结渠道**：
+  - **Apify Store**：提现 KYC 仅接受护照或驾照，不支持中国大陆居民身份证（用户无护照）。**停止追加任何开发与投入**；已上架的两个 Actor 零成本保留作为公开技术外链/曝光入口。
+  - **RapidAPI Hub**：仅走 PayPal 结算且触发风控可能要求国际证件，暂不作为主力投入。
+- **当前三大大陆身份证可落袋变现支柱（`0.00 CNY` 新增现金支出）**：
+  1. **PackCrop 8 大纯浏览器本地工具**（含新增欧盟电子发票校验器 `/einvoice`）+ **`$15` Batch Pro 终身许可证**（`prod_3WkdFfsJGDSqAvJFFVPof2`，一码解锁面单 SKU 批处理 + 电子发票批量校验/会计 CSV 导出）。
+  2. **`$19` Commercial Box Dieline Pack**（`prod_2l0ecWGrrESgB3YPCSktYq`，32 套 1:1 mm 商业包装刀版 ZIP）。
+  3. **FeedLite for WooCommerce**（WordPress.org 免费核心插件，官方主页 `https://packcrop.com/feedlite/`，0 KYC / `$0` 上架）+ **`$29` FeedLite Pro 伴生付费扩展**（直接走已过审的 Creem `PackCrop` 商店支付宝收款）。
+
+---
+
 ## 一、核心决策：为什么选 PackCrop？
 
 经过多轮对 Apify Store、Chrome Web Store、Shopify App Store、技术类 Web 工具以及中国大陆个人收款规则的交叉侦察，**PackCrop（100% 浏览器本地运行的电商热敏面单、FBA 不干胶排版与 3D 装箱抛重工作台）** 是当前约束条件（`100 元本金` + `高自动化` + `中国大陆个人合规收款` + `抗 AI 替代`）下的最优解：

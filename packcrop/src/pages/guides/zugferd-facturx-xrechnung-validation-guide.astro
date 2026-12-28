@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'ZUGFeRD 2.6, Factur-X 1.10 & XRechnung 3.0 Validation Guide (2027 EU Mandates)',
+  description:
+    'Practical guide to hybrid PDF/A-3 embedded XML extraction, EN 16931 business rules (BR-CO-14, BR-CO-15, BR-S-09), and separating extraction from conformance.',
+  url: `${siteOrigin}/guides/zugferd-facturx-xrechnung-validation-guide/`,
+  author: { '@type': 'Organization', name: 'PackCrop' },
+};
+---
+
+<BaseLayout
+  title="ZUGFeRD 2.6, Factur-X 1.10 & XRechnung 3.0 Validation Guide (2027) | PackCrop"
+  description="Understand Germany E-Rechnungspflicht and France Factur-X 1.10 mandates, hybrid PDF/A-3 multi-attachment pitfalls, and EN 16931 arithmetic/tax validation rules."
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-wider text-orange-600">EU E-Invoicing Guide</p>
+    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+      ZUGFeRD 2.6, Factur-X 1.10 &amp; XRechnung Validation Guide
+    </h1>
+    <p class="mt-3 text-base leading-relaxed text-slate-600">
+      As Germany's B2B <em>E-Rechnungspflicht</em> and France's Factur-X e-invoicing mandates ramp up for 2027,
+      accounting teams, ERP integrators, and cross-border sellers must validate both <strong>pure XML invoices</strong>{' '}
+      and <strong>hybrid PDF/A-3 files</strong> reliably — without leaking sensitive supplier/customer data to third-party web uploaders.
+    </p>
+
+    <div class="mt-6 rounded-2xl border border-orange-200 bg-orange-50 p-5">
+      <p class="text-sm font-bold text-slate-900">Want to test an invoice privately right now?</p>
+      <p class="mt-1 text-xs leading-relaxed text-slate-700">
+        Open the zero-upload browser tool — PDF/A-3 decompression and EN 16931 rule checks run entirely inside your device memory.
+      </p>
+      <a
+        href="/einvoice"
+        class="mt-3 inline-flex rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"
+      >
+        Open Free EU E-Invoice Validator →
+      </a>
+    </div>
+
+    <div class="prose-slate mt-8 space-y-6 text-sm leading-relaxed text-slate-700">
+      <section>
+        <h2 class="text-xl font-bold text-slate-900">1. CII vs. UBL Syntax at a Glance</h2>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5">
+          <li><strong>UN/CEFACT CII (<code>CrossIndustryInvoice</code>)</strong>: Used by <strong>ZUGFeRD 2.x</strong> and <strong>Factur-X 1.x</strong> (typically embedded inside a visual PDF/A-3 invoice).</li>
+          <li><strong>OASIS UBL 2.1 (<code>Invoice</code> / <code>CreditNote</code>)</strong>: Widely used by <strong>XRechnung 3.0</strong> and <strong>Peppol BIS Billing 3.0</strong> across Germany, Belgium, Netherlands, and Nordics.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900">2. Why Extraction &amp; Conformance Must Be Separate Boundaries</h2>
+        <p class="mt-2">
+          A frequent bug in naive PDF/A-3 validators is stopping on the first regex match for <code>&lt;Invoice&gt;</code>{' '}
+          or treating "XML found" as "valid invoice." Real-world enterprise PDFs routinely contain:
+        </p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5">
+          <li>Compressed page/image streams (<code>/Filter /FlateDecode</code>);</li>
+          <li>XMP metadata packets (<code>&lt;x:xmpmeta&gt;</code>);</li>
+          <li>Non-invoice XML attachments (e.g., <code>&lt;OrderArchive&gt;&lt;Invoice&gt;REF-1&lt;/Invoice&gt;&lt;/OrderArchive&gt;</code>);</li>
+          <li>Multiple invoice XML streams where only one carries the official <code>GuidelineSpecifiedDocumentContextParameter</code> / <code>CustomizationID</code>.</li>
+        </ul>
+        <p class="mt-2">
+          Checking the strict <strong>leading document root element</strong> across <em>every</em> decompressed stream
+          and reporting <code>extractionStatus</code> separately from <code>conformanceStatus</code> prevents silent false positives.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900">3. High-Impact EN 16931 Rules That Fail Most Often</h2>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5">
+          <li><strong><code>BR-CO-09</code></strong>: Missing Seller VAT ID (<code>BT-31</code>) or tax registration number (<code>BT-32</code>).</li>
+          <li><strong><code>BR-DE-15</code></strong>: Missing Buyer Reference / Leitweg-ID (<code>BT-10</code>) on German XRechnung invoices.</li>
+          <li><strong><code>BR-CO-14</code></strong>: Sum of VAT breakdown <code>taxAmount</code> values does not equal header <code>taxTotal</code>.</li>
+          <li><strong><code>BR-S-09</code></strong>: VAT category calculation mismatch (<code>basisAmount × rate ≠ taxAmount</code>).</li>
+          <li><strong><code>BR-CO-15</code> &amp; <code>BR-CO-16</code></strong>: Net + Tax ≠ Gross Total, or Gross − Prepaid ≠ Due Payable.</li>
+          <li><strong><code>BR-CO-10</code></strong>: Sum of line-item totals does not match header <code>lineTotal</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900">4. GDPR &amp; Zero-Retention Accounting Workflows</h2>
+        <p class="mt-2">
+          Supplier invoices contain bank details, VAT IDs, unit pricing, and client contact records. Running extraction and
+          arithmetic validation purely client-side inside the browser (via Web Crypto &amp; <code>DecompressionStream</code>)
+          avoids storing confidential PDFs on unknown SaaS servers.
+        </p>
+        <p class="mt-2">
+          Need to audit a folder of PDF/A-3 and XML files at once? Drop up to 3 files free in{' '}
+          <a href="/einvoice" class="font-semibold text-orange-700 hover:underline">/einvoice</a>, or activate the one-time{' '}
+          <a href="/pricing" class="font-semibold text-orange-700 hover:underline">$15 PackCrop Batch Pro key</a> for unlimited
+          batches and combined accounting CSV exports.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

@@ -93,7 +93,7 @@ const jsonLd = [
     '@type': 'Product',
     name: 'PackCrop Batch Pro — Lifetime License',
     description:
-      'One-time lifetime license key (3 devices) unlocking unlimited local SKU/FNSKU sorting, blank & invoice page skipping, pick-code footer stamping on 4x6 thermal labels, and CSV picking list export.',
+      'One-time lifetime license key (3 devices) unlocking unlimited local SKU/FNSKU sorting, blank & invoice page skipping, pick-code footer stamping on 4x6 thermal labels (/crop), AND unlimited EU E-Invoice batch audits & combined accounting CSV exports (/einvoice).',
     url: `${siteOrigin}/pricing`,
     offers: {
       '@type': 'Offer',
@@ -101,6 +101,21 @@ const jsonLd = [
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: batchExternal ? MONETIZATION.batchPro.checkoutUrl : `${siteOrigin}/pricing`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'FeedLite Pro for WooCommerce — Lifetime Add-on',
+    description:
+      'One-time WordPress companion add-on adding conditional exclusion rules, dynamic title & PMax label templates, GTIN/MPN/Brand meta mapper, variable-product JSON-LD price-sync fixer, multi-channel presets & error email alerts.',
+    url: `${siteOrigin}/feedlite`,
+    offers: {
+      '@type': 'Offer',
+      price: '29.00',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: MONETIZATION.feedlitePro.checkoutUrl,
     },
   },
   {
@@ -205,7 +220,8 @@ const jsonLd = [
         </p>
 
         <ul class="mt-5 flex-1 space-y-2 text-xs leading-relaxed text-slate-700">
-          <li>✓ <strong>Unlimited</strong> Batch Pro PDF exports (no 3-label cap)</li>
+          <li>✓ <strong>Unlimited</strong> Batch Pro PDF exports on <a href="/crop" class="underline">/crop</a> (no 3-label cap)</li>
+          <li>✓ <strong>Unlimited EU E-Invoice batch audits</strong> &amp; combined accounting CSV/JSON exports on <a href="/einvoice" class="underline">/einvoice</a></li>
           <li>✓ <strong>Auto-skip blank &amp; invoice-only pages</strong> (preserves real carrier labels)</li>
           <li>✓ <strong>Auto SKU, FNSKU, Qty &amp; Order extraction</strong> + custom regex support</li>
           <li>✓ <strong>Sort 4×6 labels A–Z / Z–A by SKU</strong> before printing</li>
@@ -267,6 +283,39 @@ const jsonLd = [
         </p>
       </div>
     </div>
+
+    <!-- FeedLite Pro for WooCommerce -->
+    <section class="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-orange-200 bg-orange-50/60 p-6 shadow-xs">
+      <div class="max-w-2xl">
+        <span class="rounded-full bg-orange-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
+          WooCommerce Plugin • {MONETIZATION.feedlitePro.priceLabel} Once
+        </span>
+        <h2 class="mt-2 text-xl font-bold text-slate-900">
+          FeedLite Pro for WooCommerce — Lifetime Add-on
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
+          Pair with our free streaming FeedLite core plugin to unlock conditional exclusion rules, dynamic PMax
+          custom labels, custom GTIN/MPN/Brand mapping, variable-product JSON-LD price-sync fixing, Bing/TikTok/Meta
+          XML presets, and automated error alerts.
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-2.5">
+        <a
+          href="/feedlite"
+          class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-900 hover:bg-slate-50"
+        >
+          Learn More →
+        </a>
+        <a
+          href={MONETIZATION.feedlitePro.checkoutUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-orange-700"
+        >
+          Buy FeedLite Pro ({MONETIZATION.feedlitePro.priceLabel}) →
+        </a>
+      </div>
+    </section>
 
     <!-- Trust strip -->
     <div class="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-center text-sm text-slate-700">
