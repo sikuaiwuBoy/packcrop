@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProPackCallout from '../../components/ProPackCallout.astro';
+import { MONETIZATION } from '../../data/monetization';
 
 const faqs = [
   {
@@ -70,7 +71,7 @@ const jsonLd = [
         <tbody class="divide-y divide-slate-100">
           <tr>
             <td class="px-5 py-3 font-semibold">1:1 SVG / PDF / DXF Export</td>
-            <td class="px-5 py-3 font-semibold text-emerald-700">$0 Free Forever</td>
+            <td class="px-5 py-3 font-semibold text-emerald-700">Free Parametric Studio ($0)</td>
             <td class="px-5 py-3 text-slate-600">Paid subscription tier (~$29+/mo)</td>
           </tr>
           <tr>
@@ -98,17 +99,24 @@ const jsonLd = [
     </div>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <a
-        href="/box-dieline"
-        class="rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-700"
+      <button
+        type="button"
+        data-checkout-url={MONETIZATION.proPack.checkoutUrl}
+        class="cursor-pointer rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-700"
       >
-        Open Free 3D Box Dieline Studio →
-      </a>
+        Get 104-File Commercial Pro Pack ($19 Once) →
+      </button>
       <a
-        href="/pricing"
+        href="/pricing#dieline-manifest"
         class="rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
       >
-        Inspect $19 Commercial Pro Pack (104 Files)
+        Inspect All 32 Box Sizes &amp; CAD Specs
+      </a>
+      <a
+        href="/box-dieline"
+        class="rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100"
+      >
+        Open Parametric Dieline Studio
       </a>
     </div>
 

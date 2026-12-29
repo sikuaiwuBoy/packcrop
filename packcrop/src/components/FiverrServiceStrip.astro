@@ -1,0 +1,87 @@
+---
+interface Props {
+  gig: 'woo' | 'einvoice' | 'zpl' | 'automation';
+}
+
+const { gig } = Astro.props;
+
+const GIGS = {
+  woo: {
+    url: 'https://www.fiverr.com/s/AGY9eoa',
+    price: 'From $15',
+    badge: 'Done-For-You Engineering • Escrow Protected',
+    title: 'WooCommerce 504 Timeout & GMC Price-Mismatch Fix',
+    desc: 'Book a 1-on-1 store audit, O(1) streaming XML feed deployment, or variable-product JSON-LD repair via Fiverr escrow — 24–48h turnaround.',
+    cta: 'Book WooCommerce Fix ($15+) on Fiverr →',
+    accentText: 'text-orange-400',
+    btnClass: 'bg-orange-600 text-white hover:bg-orange-500',
+  },
+  einvoice: {
+    url: 'https://www.fiverr.com/s/wbDXyBB',
+    price: 'From $25',
+    badge: 'Custom EU 2027 Integration • Escrow Protected',
+    title: 'Custom ZUGFeRD 2.6, Factur-X & XRechnung ERP Pipeline',
+    desc: 'Hire the PackCrop engineering team via Fiverr escrow for batch PDF/A-3 audits, local Node.js/Python XML extractors, or DATEV/Odoo/SAP automation.',
+    cta: 'Book E-Invoice Service ($25+) on Fiverr →',
+    accentText: 'text-emerald-400',
+    btnClass: 'bg-emerald-600 text-white hover:bg-emerald-500',
+  },
+  zpl: {
+    url: 'https://www.fiverr.com/s/50Aw3Y7',
+    price: 'From $15',
+    badge: 'Custom ZPL & Warehouse Automation • Escrow Protected',
+    title: 'Need Custom Zebra ZPL II, 4×6 Label, or FBA Barcode Scripts?',
+    desc: 'Book hands-on ZPL layout fixes, offline ZPL-to-PDF batch converters (no Labelary limits), or custom SKU-sorted shipping & barcode workflows via Fiverr escrow.',
+    cta: 'Book Label / ZPL Automation ($15+) on Fiverr →',
+    accentText: 'text-amber-400',
+    btnClass: 'bg-amber-500 text-slate-950 hover:bg-amber-400',
+  },
+  automation: {
+    url: 'https://www.fiverr.com/s/zAzkgAK',
+    price: 'From $15',
+    badge: 'Custom Packaging & Automation Scripts • Escrow Protected',
+    title: 'Need Custom CAD Batch Scripts, n8n AI, or Python/Node Workflows?',
+    desc: 'Automate bulk PDF parsing, dirty supplier CSV cleaning, ERP webhooks, or custom packaging/dim-weight pipelines via Fiverr escrow — 24–72h delivery.',
+    cta: 'Book Custom Automation ($15+) on Fiverr →',
+    accentText: 'text-sky-400',
+    btnClass: 'bg-sky-500 text-slate-950 hover:bg-sky-400',
+  },
+} as const;
+
+const primary = GIGS[gig];
+const others = (Object.entries(GIGS) as Array<[keyof typeof GIGS, (typeof GIGS)[keyof typeof GIGS]]>)
+  .filter(([key]) => key !== gig);
+---
+
+<section class="mt-8 rounded-2xl border border-slate-200 bg-slate-900 p-6 text-white shadow-xs">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="max-w-2xl">
+      <span class={`text-xs font-bold uppercase tracking-wider ${primary.accentText}`}>
+        {primary.badge} • {primary.price}
+      </span>
+      <h2 class="mt-1 text-lg font-bold text-white">{primary.title}</h2>
+      <p class="mt-1 text-xs leading-relaxed text-slate-300">{primary.desc}</p>
+    </div>
+    <a
+      href={primary.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={`shrink-0 rounded-xl px-5 py-3 text-xs font-bold shadow-sm transition ${primary.btnClass}`}
+    >
+      {primary.cta}
+    </a>
+  </div>
+  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+    <span class="font-semibold text-slate-300">More Fiverr Engineering Gigs:</span>
+    {others.map(([, item]) => (
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-white hover:underline"
+      >
+        {item.price} — {item.title.replace(/^Need /, '').replace(/\?$/, '')} ↗
+      </a>
+    ))}
+  </div>
+</section>

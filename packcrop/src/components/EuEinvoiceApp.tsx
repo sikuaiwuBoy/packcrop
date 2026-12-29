@@ -197,6 +197,46 @@ export default function EuEinvoiceApp() {
     handleValidatePastedXml(xml, name);
   };
 
+  const handleLoadBatchDemo = () => {
+    const demoPayloads: Array<{ source: string; xml: string }> = [
+      { source: 'demo-01-zugferd-00421.xml', xml: SAMPLE_ZUGFERD_XML },
+      { source: 'demo-02-xrechnung-09.xml', xml: SAMPLE_XRECHNUNG_XML },
+      {
+        source: 'demo-03-facturx-inv003.xml',
+        xml: SAMPLE_ZUGFERD_XML.replace('00421-2027', 'INV-2026-003').replace('PO-9876', 'PO-2026-003'),
+      },
+      {
+        source: 'demo-04-xrechnung-inv004.xml',
+        xml: SAMPLE_XRECHNUNG_XML.replace('XR-2027-09', 'INV-2026-004').replace('04011000-12345-67', '04011000-99887-11'),
+      },
+    ];
+
+    const toProcess = isPro ? demoPayloads : demoPayloads.slice(0, FREE_BATCH_LIMIT);
+    const skipped = demoPayloads.length - toProcess.length;
+
+    const batchResults = toProcess.map((item) =>
+      validateInvoiceXml(item.xml, {
+        strictXRechnung,
+        includeLineItems: true,
+        source: item.source,
+      })
+    );
+
+    setMode('files');
+    setResults(batchResults);
+    setSelectedIdx(0);
+    setCappedCount(skipped);
+
+    if (skipped > 0) {
+      setShowKeyDrawer(true);
+      setStatusMsg(
+        `Processed ${toProcess.length} of ${demoPayloads.length} demo invoices locally. ${skipped} invoice paused at free batch limit (${FREE_BATCH_LIMIT}) — unlock unlimited batches & combined CSV/JSON exports with Batch Pro (${MONETIZATION.batchPro.priceLabel}).`
+      );
+    } else {
+      setStatusMsg(`Processed all ${batchResults.length} demo invoices locally with Batch Pro unlocked.`);
+    }
+  };
+
   const handleActivateKey = async () => {
     setKeyBusy(true);
     setKeyError('');
@@ -305,6 +345,13 @@ export default function EuEinvoiceApp() {
               className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-orange-400 hover:text-orange-700"
             >
               Sample XRechnung
+            </button>
+            <button
+              type="button"
+              onClick={handleLoadBatchDemo}
+              className="rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs font-bold text-orange-800 hover:bg-orange-100"
+            >
+              Load 4-Invoice Batch Demo
             </button>
 
             <button

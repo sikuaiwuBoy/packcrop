@@ -4,6 +4,7 @@ import BarcodeGeneratorApp from '../../components/BarcodeGeneratorApp';
 import AdSlot from '../../components/AdSlot.astro';
 import GearRecommendations from '../../components/GearRecommendations.astro';
 import ProPackCallout from '../../components/ProPackCallout.astro';
+import FiverrServiceStrip from '../../components/FiverrServiceStrip.astro';
 import {
   BARCODE_PAGES,
   getBarcodePageBySlug,
@@ -146,6 +147,8 @@ const jsonLd = [
     </section>
 
     <ProPackCallout context="barcode" />
+
+    <FiverrServiceStrip gig="zpl" />
 
     <GearRecommendations />
   </div>

@@ -7,10 +7,11 @@ interface Props {
   description: string;
   canonicalPath?: string;
   ogImage?: string;
+  lang?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description, canonicalPath, ogImage = '/og-default.png', jsonLd } = Astro.props;
+const { title, description, canonicalPath, ogImage = '/og-default.png', lang = 'en', jsonLd } = Astro.props;
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 const path = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
@@ -35,7 +36,7 @@ const isNavActive = (href: string) =>
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -113,11 +114,22 @@ const isNavActive = (href: string) =>
           })}
         </nav>
 
-        <div class="flex shrink-0 items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <span class="hidden shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 xl:inline-flex">
             <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
             Works Offline
           </span>
+          <a
+            href="/zh"
+            class={`hidden shrink-0 whitespace-nowrap items-center rounded-lg border px-2 py-1.5 text-xs font-semibold transition sm:inline-flex ${
+              isNavActive('/zh')
+                ? 'border-slate-900 bg-slate-900 text-white'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+            }`}
+            title="中文跨境版 & 断网离线包"
+          >
+            中文
+          </a>
           <a
             href="/pricing"
             class="hidden shrink-0 whitespace-nowrap items-center rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs font-bold text-orange-800 transition hover:bg-orange-100 sm:inline-flex"
@@ -126,7 +138,7 @@ const isNavActive = (href: string) =>
           </a>
           <a
             href="/crop"
-            class="whitespace-nowrap rounded-lg bg-orange-600 px-3.5 py-1.5 text-sm font-semibold text-white shadow-xs transition hover:bg-orange-700"
+            class="shrink-0 whitespace-nowrap rounded-lg bg-orange-600 px-3 py-1.5 text-sm font-semibold text-white shadow-xs transition hover:bg-orange-700 sm:px-3.5"
           >
             Crop Label
           </a>
@@ -148,6 +160,14 @@ const isNavActive = (href: string) =>
             </a>
           );
         })}
+        <a
+          href="/zh"
+          class={`shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold ${
+            isNavActive('/zh') ? 'bg-slate-900 text-white' : 'bg-orange-50 text-orange-800'
+          }`}
+        >
+          中文
+        </a>
       </div>
     </header>
 

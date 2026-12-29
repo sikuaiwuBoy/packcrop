@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EuEinvoiceApp from '../../components/EuEinvoiceApp';
+import ProPackCallout from '../../components/ProPackCallout.astro';
 
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 
@@ -74,6 +75,8 @@ const jsonLd = [
     </div>
 
     <EuEinvoiceApp client:load />
+
+    <ProPackCallout context="batch" />
 
     <!-- Feature Grid -->
     <section class="mt-10 grid gap-4 md:grid-cols-3">

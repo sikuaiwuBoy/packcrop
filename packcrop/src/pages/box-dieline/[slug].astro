@@ -4,6 +4,7 @@ import BoxDielineApp from '../../components/BoxDielineApp';
 import AdSlot from '../../components/AdSlot.astro';
 import GearRecommendations from '../../components/GearRecommendations.astro';
 import ProPackCallout from '../../components/ProPackCallout.astro';
+import FiverrServiceStrip from '../../components/FiverrServiceStrip.astro';
 import {
   DIELINE_PAGES,
   getDielinePageBySlug,
@@ -136,6 +137,8 @@ const jsonLd = [
     </section>
 
     <ProPackCallout context="dieline" />
+
+    <FiverrServiceStrip gig="automation" />
 
     <GearRecommendations />
   </div>
