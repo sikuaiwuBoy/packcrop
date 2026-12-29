@@ -39,7 +39,7 @@ export const MONETIZATION = {
     enabled: true,
     name: 'PackCrop 跨境仓管离线专业版 v1.0',
     priceLabel: '¥29',
-    checkoutUrl: '',
+    checkoutUrl: 'https://mbd.pub/o/bread/YZaZm5xvbQ==',
   },
   cloudflareAnalyticsToken: '',
   adsensePublisherId: '',
