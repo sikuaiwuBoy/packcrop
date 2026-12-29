@@ -2,48 +2,63 @@
 import { MONETIZATION } from '../data/monetization';
 
 interface Props {
-  context?: 'dieline' | 'barcode' | 'batch' | 'general';
+  context?: 'dieline' | 'barcode' | 'batch' | 'zpl' | 'packer' | 'general';
 }
 
 const { context = 'general' } = Astro.props;
-const isBatch = context === 'batch';
+const isBatch = context === 'batch' || context === 'zpl';
 const enabled = isBatch ? MONETIZATION.batchPro.enabled : MONETIZATION.proPack.enabled;
 const priceLabel = isBatch ? MONETIZATION.batchPro.priceLabel : MONETIZATION.proPack.priceLabel;
 const checkoutUrl = isBatch ? MONETIZATION.batchPro.checkoutUrl : MONETIZATION.proPack.checkoutUrl;
-const isExternal = checkoutUrl.startsWith('http');
 
 const copy =
   context === 'batch'
     ? {
         badge: 'Lifetime License • Up to 3 Devices',
         title: 'Packing 20–500 orders a day? Sort labels A–Z by SKU automatically.',
-        body: 'Basic cropping stays free forever. Upgrade once to unlock unlimited Batch Pro: auto-skip blank & invoice-only pages, SKU/FNSKU extraction, crisp vector pick-code footer stamping on 4×6 labels, and CSV picking list export — 100% offline after activation.',
+        body: 'Basic cropping stays free forever. Upgrade once to unlock unlimited Batch Pro: auto-skip blank & invoice-only pages, SKU/FNSKU extraction, crisp vector pick-code footer stamping on 4×6 labels, CSV picking list export, and unlimited EU e-invoice batch audits.',
         primaryCta: `Unlock Batch Pro (${priceLabel}) →`,
         secondaryCta: 'Compare All Plans',
       }
-    : context === 'dieline'
+    : context === 'zpl'
       ? {
-          badge: 'Commercial CAD Bundle • One-Time Download',
-          title: 'Want 32 ready-to-manufacture box sizes right now?',
-          body: 'Skip sizing every SKU manually. Grab 96 exact 1:1 mm files (SVG, Print PDF & AutoCAD R12 DXF) across tuck-end cartons, FEFCO 0427 mailers, FEFCO 0201 cartons & rigid lid boxes — plus commercial license.',
-          primaryCta: `Buy Pro Pack (${priceLabel}) →`,
-          secondaryCta: 'See All 104 Files',
+          badge: 'Thermal Warehouse Upgrade • One-Time Key',
+          title: 'Printing daily thermal batches? Automate SKU sorting & blank-page removal.',
+          body: 'Local ZPL preview stays free forever. Pair it with our one-time $15 PackCrop Batch Pro key to auto-sort marketplace PDFs by SKU, stamp pick codes on 4×6 labels, export CSV pick lists, and run unlimited EU e-invoice audits — 100% offline.',
+          primaryCta: `Unlock Batch Pro (${priceLabel}) →`,
+          secondaryCta: 'See All Pro Tools',
         }
-      : context === 'barcode'
+      : context === 'packer'
         ? {
-            badge: 'Seller Starter Kit • One-Time Download',
-            title: 'Need bulk barcode CSV kits + 32 commercial box dielines?',
-            body: 'Get ready-to-import Amazon FNSKU, warehouse bin, UPC-A & EAN-13 CSV templates, sample ZPL files, print-prep cheatsheet, and 96 1:1 SVG/PDF/DXF packaging dielines with perpetual commercial license.',
-            primaryCta: `Buy Pro Pack (${priceLabel}) →`,
-            secondaryCta: 'See All 104 Files',
+            badge: 'Beat Dim-Weight Surcharges • 32 CAD Sizes',
+            title: 'Resizing cartons to dodge carrier dim-weight fees? Grab 32 ready-to-cut box dielines.',
+            body: 'Skip designing cartons from scratch. Download 96 exact 1:1 mm files (SVG, Print PDF & AutoCAD R12 DXF) including USPS sub-1ft³ compact cartons, Amazon FBA master boxes, FEFCO 0427 mailers & tuck-end boxes — one-time $19 commercial license.',
+            primaryCta: `Get 32-Box CAD Pack (${priceLabel}) →`,
+            secondaryCta: 'Inspect All 104 Files',
           }
-        : {
-            badge: 'Commercial License • Zero Subscription',
-            title: 'Upgrade once with PackCrop Commercial Pro Pack',
-            body: '32 ready-to-manufacture box dielines (96 1:1 mm SVG, PDF & AutoCAD DXF files), 5 bulk CSV/ZPL starter kits, and a commercial license for brands, prep centers, and studios.',
-            primaryCta: `Buy Pro Pack (${priceLabel}) →`,
-            secondaryCta: 'See All 104 Files',
-          };
+        : context === 'dieline'
+          ? {
+              badge: 'Commercial CAD Bundle • One-Time Download',
+              title: 'Want 32 ready-to-manufacture box sizes right now?',
+              body: 'Skip sizing every SKU manually. Grab 96 exact 1:1 mm files (SVG, Print PDF & AutoCAD R12 DXF) across tuck-end cartons, FEFCO 0427 mailers, FEFCO 0201 cartons & rigid lid boxes — plus commercial license.',
+              primaryCta: `Buy Pro Pack (${priceLabel}) →`,
+              secondaryCta: 'See All 104 Files',
+            }
+          : context === 'barcode'
+            ? {
+                badge: 'Seller Starter Kit • One-Time Download',
+                title: 'Need bulk barcode CSV kits + 32 commercial box dielines?',
+                body: 'Get ready-to-import Amazon FNSKU, warehouse bin, UPC-A & EAN-13 CSV templates, sample ZPL files, print-prep cheatsheet, and 96 1:1 SVG/PDF/DXF packaging dielines with perpetual commercial license.',
+                primaryCta: `Buy Pro Pack (${priceLabel}) →`,
+                secondaryCta: 'See All 104 Files',
+              }
+            : {
+                badge: 'Commercial License • Zero Subscription',
+                title: 'Upgrade once with PackCrop Commercial Pro Pack',
+                body: '32 ready-to-manufacture box dielines (96 1:1 mm SVG, PDF & AutoCAD DXF files), 5 bulk CSV/ZPL starter kits, and a commercial license for brands, prep centers, and studios.',
+                primaryCta: `Buy Pro Pack (${priceLabel}) →`,
+                secondaryCta: 'See All 104 Files',
+              };
 ---
 
 {enabled && (
@@ -62,14 +77,13 @@ const copy =
         </p>
       </div>
       <div class="flex shrink-0 flex-wrap items-center gap-2.5">
-        <a
-          href={checkoutUrl}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noopener noreferrer' : undefined}
-          class="inline-flex items-center justify-center rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-500"
+        <button
+          type="button"
+          data-checkout-url={checkoutUrl}
+          class="inline-flex cursor-pointer items-center justify-center rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-500"
         >
           {copy.primaryCta}
-        </a>
+        </button>
         <a
           href="/pricing"
           class="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-slate-800/80 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-400 hover:text-white"

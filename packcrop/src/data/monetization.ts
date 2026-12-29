@@ -35,6 +35,7 @@ export const MONETIZATION = {
     productId: 'prod_3zLKozaDtSRwpPpaFEK6D1',
     checkoutUrl: 'https://www.creem.io/product/prod_3zLKozaDtSRwpPpaFEK6D1',
   },
+  cloudflareAnalyticsToken: '',
   adsensePublisherId: '',
   adSlots: {
     belowTool: '',
@@ -82,6 +83,19 @@ export const MONETIZATION = {
 
 export function hasActiveAdSense(): boolean {
   return Boolean(MONETIZATION.adsensePublisherId.trim());
+}
+
+export function hasCloudflareAnalytics(): boolean {
+  return Boolean(MONETIZATION.cloudflareAnalyticsToken.trim());
+}
+
+export function openCreemCheckout(url: string): void {
+  if (typeof window === 'undefined' || !url) return;
+  if (/^https:\/\//.test(url)) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  } else {
+    window.location.href = url;
+  }
 }
 
 export function getActiveGearItems(): GearItem[] {

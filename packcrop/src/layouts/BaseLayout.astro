@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { MONETIZATION, hasActiveAdSense } from '../data/monetization';
+import { MONETIZATION, hasActiveAdSense, hasCloudflareAnalytics } from '../data/monetization';
 
 interface Props {
   title: string;
@@ -60,6 +60,14 @@ const isNavActive = (href: string) =>
         async
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${MONETIZATION.adsensePublisherId}`}
         crossorigin="anonymous"
+      />
+    )}
+
+    {hasCloudflareAnalytics() && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: MONETIZATION.cloudflareAnalyticsToken })}
       />
     )}
 
@@ -210,5 +218,16 @@ const isNavActive = (href: string) =>
         </div>
       </div>
     </footer>
+    <script is:inline>
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        const btn = target && target.closest ? target.closest('[data-checkout-url]') : null;
+        if (!btn) return;
+        const url = btn.getAttribute('data-checkout-url');
+        if (url && /^https:\/\//.test(url)) {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }
+      });
+    </script>
   </body>
 </html>

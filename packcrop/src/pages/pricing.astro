@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { MONETIZATION } from '../data/monetization';
 
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
-const batchExternal = MONETIZATION.batchPro.checkoutUrl.startsWith('http');
 
 const faqs = [
   {
@@ -100,7 +99,7 @@ const jsonLd = [
       price: '15.00',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: batchExternal ? MONETIZATION.batchPro.checkoutUrl : `${siteOrigin}/pricing`,
+      url: `${siteOrigin}/pricing`,
     },
   },
   {
@@ -115,7 +114,7 @@ const jsonLd = [
       price: '29.00',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: MONETIZATION.feedlitePro.checkoutUrl,
+      url: `${siteOrigin}/feedlite`,
     },
   },
   {
@@ -130,7 +129,7 @@ const jsonLd = [
       price: '19.00',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: MONETIZATION.proPack.checkoutUrl,
+      url: `${siteOrigin}/pricing`,
     },
   },
   {
@@ -231,14 +230,13 @@ const jsonLd = [
           <li>✓ <strong>14-day full refund guarantee</strong> via support@packcrop.com</li>
         </ul>
 
-        <a
-          href={MONETIZATION.batchPro.checkoutUrl}
-          target={batchExternal ? '_blank' : undefined}
-          rel={batchExternal ? 'noopener noreferrer' : undefined}
-          class="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+        <button
+          type="button"
+          data-checkout-url={MONETIZATION.batchPro.checkoutUrl}
+          class="mt-7 inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
         >
           Buy Batch Pro ({MONETIZATION.batchPro.priceLabel}) →
-        </a>
+        </button>
         <p class="mt-2 text-center text-[10px] text-slate-500">
           Instant license key via Creem (Card, Apple Pay, Google Pay) • Up to 3 devices.
         </p>
@@ -270,14 +268,13 @@ const jsonLd = [
           <li>✓ <strong>14-day full refund guarantee</strong> via support@packcrop.com</li>
         </ul>
 
-        <a
-          href={MONETIZATION.proPack.checkoutUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-slate-800"
+        <button
+          type="button"
+          data-checkout-url={MONETIZATION.proPack.checkoutUrl}
+          class="mt-7 inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-slate-800"
         >
           Buy Dieline Pack ({MONETIZATION.proPack.priceLabel}) →
-        </a>
+        </button>
         <p class="mt-2 text-center text-[10px] text-slate-500">
           Secure checkout via Creem • Instant digital ZIP download.
         </p>
@@ -306,14 +303,13 @@ const jsonLd = [
         >
           Learn More →
         </a>
-        <a
-          href={MONETIZATION.feedlitePro.checkoutUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-orange-700"
+        <button
+          type="button"
+          data-checkout-url={MONETIZATION.feedlitePro.checkoutUrl}
+          class="cursor-pointer rounded-xl bg-orange-600 px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-orange-700"
         >
           Buy FeedLite Pro ({MONETIZATION.feedlitePro.priceLabel}) →
-        </a>
+        </button>
       </div>
     </section>
 
@@ -362,14 +358,13 @@ const jsonLd = [
           perpetual commercial license.
         </p>
         <div class="flex flex-wrap gap-2.5 pt-1">
-          <a
-            href={MONETIZATION.proPack.checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
+          <button
+            type="button"
+            data-checkout-url={MONETIZATION.proPack.checkoutUrl}
+            class="cursor-pointer rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
           >
             Download Pro Pack ($19) →
-          </a>
+          </button>
           <a
             href="/box-dieline/mailer-box"
             class="rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100"

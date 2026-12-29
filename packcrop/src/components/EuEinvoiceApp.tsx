@@ -29,7 +29,7 @@ import {
   validateStoredLicense,
   type StoredLicense,
 } from '../lib/creemLicense';
-import { MONETIZATION } from '../data/monetization';
+import { MONETIZATION, openCreemCheckout } from '../data/monetization';
 
 const FREE_BATCH_LIMIT = MONETIZATION.batchPro.freePreviewLimit; // 3
 
@@ -338,14 +338,13 @@ export default function EuEinvoiceApp() {
                 </p>
               </div>
               {!isPro && (
-                <a
-                  href={MONETIZATION.batchPro.checkoutUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-orange-700"
+                <button
+                  type="button"
+                  onClick={() => openCreemCheckout(MONETIZATION.batchPro.checkoutUrl)}
+                  className="shrink-0 cursor-pointer rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-orange-700"
                 >
                   Buy Key ({MONETIZATION.batchPro.priceLabel} once) →
-                </a>
+                </button>
               )}
             </div>
 

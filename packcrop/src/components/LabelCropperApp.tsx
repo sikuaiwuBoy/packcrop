@@ -39,7 +39,7 @@ import {
   validateStoredLicense,
   type StoredLicense,
 } from '../lib/creemLicense';
-import { MONETIZATION } from '../data/monetization';
+import { MONETIZATION, openCreemCheckout } from '../data/monetization';
 import { LABEL_PRESETS, getPresetBySlug } from '../data/presets';
 import { createSampleShippingLabelPdf } from '../lib/samplePdf';
 
@@ -1002,14 +1002,13 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-slate-500">
                       <span>3 devices • Lifetime • 14-day refund</span>
-                      <a
-                        href={MONETIZATION.batchPro.checkoutUrl}
-                        target={MONETIZATION.batchPro.checkoutUrl.startsWith('http') ? '_blank' : undefined}
-                        rel={MONETIZATION.batchPro.checkoutUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="font-bold text-orange-700 hover:underline"
+                      <button
+                        type="button"
+                        onClick={() => openCreemCheckout(MONETIZATION.batchPro.checkoutUrl)}
+                        className="cursor-pointer font-bold text-orange-700 hover:underline"
                       >
                         Buy {MONETIZATION.batchPro.priceLabel} →
-                      </a>
+                      </button>
                     </div>
                   </div>
                 )}
@@ -1155,22 +1154,13 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
                         <strong>{MONETIZATION.batchPro.freePreviewLimit}</strong> sorted &amp;
                         stamped labels ({batchSummary.matchedLabelsCount} matched). Basic cropping
                         stays unlimited &amp; free forever.{' '}
-                        <a
-                          href={MONETIZATION.batchPro.checkoutUrl}
-                          target={
-                            MONETIZATION.batchPro.checkoutUrl.startsWith('http')
-                              ? '_blank'
-                              : undefined
-                          }
-                          rel={
-                            MONETIZATION.batchPro.checkoutUrl.startsWith('http')
-                              ? 'noopener noreferrer'
-                              : undefined
-                          }
-                          className="font-bold underline hover:text-orange-700"
+                        <button
+                          type="button"
+                          onClick={() => openCreemCheckout(MONETIZATION.batchPro.checkoutUrl)}
+                          className="cursor-pointer font-bold underline hover:text-orange-700"
                         >
                           Unlock unlimited ({MONETIZATION.batchPro.priceLabel} lifetime) →
-                        </a>
+                        </button>
                       </div>
                     )}
                   </div>

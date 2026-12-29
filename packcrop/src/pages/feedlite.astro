@@ -60,7 +60,7 @@ const jsonLd = [
       price: '29.00',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: feedliteCheckout,
+      url: `${siteOrigin}/feedlite/`,
     },
   },
   {
@@ -95,14 +95,13 @@ const jsonLd = [
         no bloated dashboards, no 504 timeouts, no artificial SKU caps.
       </p>
       <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a
-          href={feedliteCheckout}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-xl bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+        <button
+          type="button"
+          data-checkout-url={feedliteCheckout}
+          class="cursor-pointer rounded-xl bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
         >
           Get FeedLite Pro ({MONETIZATION.feedlitePro.priceLabel} Once) →
-        </a>
+        </button>
         <a
           href="#free-vs-pro"
           class="rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
@@ -179,14 +178,13 @@ const jsonLd = [
           <li>✓ <strong>Extra Multi-Channel Presets</strong>: Bing Merchant XML, Meta XML &amp; TikTok Shop CSV</li>
           <li>✓ <strong>Automated Error Email Alerts</strong> when scheduled rebuilds hit feed errors</li>
         </ul>
-        <a
-          href={feedliteCheckout}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-700"
+        <button
+          type="button"
+          data-checkout-url={feedliteCheckout}
+          class="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-orange-700"
         >
           Buy FeedLite Pro ({MONETIZATION.feedlitePro.priceLabel} Lifetime) →
-        </a>
+        </button>
       </div>
     </section>
 
