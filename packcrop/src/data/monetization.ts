@@ -41,7 +41,7 @@ export const MONETIZATION = {
     priceLabel: '¥29',
     checkoutUrl: 'https://mbd.pub/o/bread/YZaZm5xvbQ==',
   },
-  cloudflareAnalyticsToken: '',
+  cloudflareAnalyticsToken: '37fd3ce8176a43cb83b755cd6a594748',
   adsensePublisherId: '',
   adSlots: {
     belowTool: '',

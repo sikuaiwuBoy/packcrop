@@ -1,7 +1,7 @@
 # 自主变现 CEO 审计账本（LEDGER）
 
 > **治理模式**：自主变现 CEO（唯现金流论 • 反空转机制 • 仅限工单交互 • 每次行动前必读、行动后必覆写）
-> **最后审计时间**：`2026-12-29 16:35 +08:00`
+> **最后审计时间**：`2026-12-29 17:02 +08:00`
 
 ---
 
@@ -37,8 +37,8 @@
 - **个人金融与即时直收**：大陆个人支付宝、微信钱包（**允许 1 对 1 定制/工具直卖直接收款码收现，零抽成零审核**）、招商银行万事达借记卡（Google Pay）、大陆手机号、中国区个人 PayPal。
 - **海外合规美元收款扩展授权**：
   - **已激活**：Creem `PackCrop`（USD → 大陆支付宝，满 `$50`）；Google AdSense 资格（流量达标后接招行电汇）。
-  - **已授权开通**：**Payoneer 派安盈个人无卡虚拟账户**（仅需大陆身份证+国内同名银行卡，`$0` 注册费、`$0` 年费、`1.2%` 提现不占 5 万美元外汇额度）。
-- **专属业务通信**：已拥有 `packcrop.com` 域下 Cloudflare 免费邮件路由（`support@packcrop.com` 及按需新增别名），授权用于独立对外沟通与接单；人类仅做关键节点转发/收款确认。
+  - **已提交审核（免护照）**：**Payoneer 派安盈个人无卡虚拟账户**（2026-12-29 16:47 已完成大陆居民身份证正反面 + 招行同名银行卡 + `Fiverr` / `packcrop.com` 业务信息提交，审核通过后即获免费美元收款通道，`$0` 年费、`1.2%` 提现不占 5 万美元外汇额度）。
+- **已接入 MCP 自动化基建**：Cloudflare MCP（`Oujindo@gmail.com` 已连通，已为 `packcrop.com` 签发免费无 Cookie Web Analytics 埋点 `site_tag: ec2c79155e4c43648082031eace08708`，全站 109 页上线实测真实来源/UV）；Gmail 插件已授权 `oujindo@gmail.com`（若需插件直连 `gmail.googleapis.com:443`，需宿主机开启代理 TUN 模式）。
 - **已有阵地账号**：GitHub (`sikuaiwuBoy`)、Cloudflare Pages、WordPress.org (`ysff2036`)、Product Hunt (`oujindo`)、Dev.to、Hashnode、知乎 (`小看山mzyziO`)、小红书 (`小红薯6B347601`)、电鸭 (`ysff`)、面包多 (`玉石峰峰`，审核中)、爱发电 (`afdian.com/a/packcrop`，审核中)、高校教育邮箱 (`wangjintao1@dykj.edu.cn`)。
 - **合规底线**：严守法律红线（绝不违法、绝不绕过验证码/访问控制）；规则内高效率/信息差变现均允许。
 
@@ -60,6 +60,7 @@
 | **国内闲鱼 / WPS 稻壳儿** | `2026-12-27` | **红海内卷 + 投资人明确否决闲鱼**：草稿已清零止损。 | `0.00 CNY` |
 | **Reddit 新号发推广帖 (`r/SideProject`)** | `2026-12-28` | **反垃圾风控秒删**：1 天账龄 / 1 Karma 新号发外链被 AutoMod 秒删。 | `0.00 CNY` |
 | **Algora / Opire / Gumroad / RapidAPI / MicroLaunch** | `2026-12-28` | **收款或付费墙硬阻断**：Stripe Connect 拒大陆个人；Gumroad 封大陆 PayPal/虚拟卡；RapidAPI 国际 KYC 隐患；MicroLaunch 付费墙。 | `0.00 CNY` |
+| **V2EX 抖音表单抓取（`/t/1261374`）** | `2026-12-29` | **法律红线一票否决**：目标需求涉及抓取他人抖音姓名与手机号等公民个人隐私信息，违反法律底线，直接剔除。 | `0.00 CNY` |
 | **裸 `<a href="creem.io">` 与 JSON-LD** | `2026-12-29` | **爬虫刷假弃单**：已全站改 JS 延迟触发并验证清零（`RAW_CREEM_HREFS=0`）。 | `0.00 CNY` |
 
 ---
@@ -72,12 +73,12 @@
 | 2026-12-27 | 阶段 1 | 支出 | `-82.08` | `17.92` | 实付 `$12.29 USD` 注册 `packcrop.com`（1 年，至 `2027-12-27`） |
 | 2026-12-27 | 阶段 2–4 | 支出 | `0.00` | `17.92` | 建站、Creem 核验、插件提审、FeedLite 构建、Apify 止损 |
 | 2026-12-28 | 阶段 5 | 支出 | `0.00` | `17.92` | 上线 `/einvoice/` 与 `/feedlite/`、Creem `$29` 上架、WP.org 自动扫描通过、PH 排期 `12-29 16:01` |
-| 2026-12-29 | 阶段 6 | 支出 | `0.00` | `17.92` | 补齐爬虫弃单与 GSC 转化钩子；构建 `¥29` 离线包与 `/zh/`；提交面包多/爱发电审核；完成电鸭/知乎/小红书/Dev.to/Hashnode 投放；切入 CEO 模式锁定 Fiverr + Payoneer + 个人直收主攻路线；全站补齐 `og-default.png` + `og-zh.png` 社媒分享卡片迎接 `16:01` PH 开榜 |
+| 2026-12-29 | 阶段 6 | 支出 | `0.00` | `17.92` | 补齐爬虫弃单与 GSC 转化钩子；构建 `¥29` 离线包并上架面包多 `YZaZm5xvbQ==`；上线 `/zh/` 与全站 OG 卡片；知乎 7 条回答覆盖 `53.1 万+` 浏览 + 小红书过审；Fiverr 4 个美元服务 `ACTIVE 4/4`；Payoneer 实名与招行卡提交审核；Product Hunt `16:01` 正式 LIVE 并置顶 Maker 首评；针对 Creem 真实弃单上线 `/pricing` 与 `/zh` 实机对比图 + 一键真实 PDF/DXF 样单下载（`commit c8070c7`） |
 
 ---
 
-## 六、待办人类工单队列（当前仅剩 2 项本地文件上传步骤）
+## 六、待办人类工单队列
 
-1. **Gmail 一键挂附件并发送 Brix B2B 报价邮件（10 秒 / `0.00 CNY`）**：右侧已打开的 Gmail 写邮件窗口中，双收件人（`grace@joinbrix.com`、`gloria.chang.el@gmail.com`）、标题与完整正文均已填好；仅需点回形针挂上 `e:\赚钱\brix-outreach\sample-agent-fetching-v1.jsonl` 并点「发送」。
-2. **Payoneer 上传居民身份证正反面并绑招行卡（2 分钟 / `0.00 CNY`）**：所有非敏感业务信息与网址 `https://packcrop.com` 已自动填完保存，页面正停在 `myaccount.payoneer.com/ma/accountactivation`；上传身份证人像面/国徽面并完成国内同名银行卡绑定（切记不选实体卡免 `$29.95` 年费）。
-3. **Fiverr 防干扰策略**：不再用自动化浏览器刷 Fiverr（避免反复触发长按人机弹窗）；收件箱目前核实只有 `jason80703` 1 条 `.html` 钓鱼（0 真单），你手动将其标为 Spam 并在手机装 Fiverr App 盯真买家即可。
+- **Payoneer**：已于 `16:47` 提交身份证与招行卡信息，等待审核通过邮件（通过后在 Fiverr 提现页绑定即可）。
+- **Gmail Brix 报价草稿**：如已挂上 `e:\赚钱\brix-outreach\sample-agent-fetching-v1.jsonl` 点过「发送」，则当前人工待办已全部清零；若尚未点发，顺手点完即彻底收工。
+- **Fiverr**：后续不再高频自动轮询（防长按风控），保持手机 App 或 Gmail 接收真买家推送；遇 `.html` 钓鱼直接标 Spam。
