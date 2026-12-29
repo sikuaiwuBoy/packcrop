@@ -35,6 +35,12 @@ export const MONETIZATION = {
     productId: 'prod_3zLKozaDtSRwpPpaFEK6D1',
     checkoutUrl: 'https://www.creem.io/product/prod_3zLKozaDtSRwpPpaFEK6D1',
   },
+  cnOfflineBundle: {
+    enabled: true,
+    name: 'PackCrop 跨境仓管离线专业版 v1.0',
+    priceLabel: '¥29',
+    checkoutUrl: '',
+  },
   cloudflareAnalyticsToken: '',
   adsensePublisherId: '',
   adSlots: {

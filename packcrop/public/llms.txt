@@ -12,6 +12,7 @@
 - [3D Box Dieline Studio (SVG/PDF/DXF)](https://packcrop.com/box-dieline/): Generate parametric RSC, mailer, and tuck-end packaging dielines in SVG, PDF, and AutoCAD R12 DXF.
 - [EU E-Invoice Validator & PDF/A-3 Extractor](https://packcrop.com/einvoice/): Validate ZUGFeRD 2.6, Factur-X 1.10, XRechnung 3.0 & Peppol BIS 3.0 XML or hybrid PDF/A-3 invoices 100% locally in the browser (GDPR-safe, zero upload).
 - [FeedLite for WooCommerce](https://packcrop.com/feedlite/): Lightweight, streaming Google Merchant Center RSS 2.0 XML & Meta Catalog CSV product feed plugin for WooCommerce.
+- [PackCrop Chinese Cross-Border Seller Edition](https://packcrop.com/zh/): Simplified Chinese landing page for Temu, SHEIN, Amazon FBA, Shopee, Lazada & TikTok Shop sellers (offline 4x6 label cropping, SKU sorting, FNSKU barcodes, ZPL & EU e-invoices).
 
 ## Pricing & One-Time Upgrades
 - [Pricing & Pro Licenses](https://packcrop.com/pricing/):

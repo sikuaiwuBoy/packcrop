@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MONETIZATION } from '../../data/monetization';
+
+const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
+const cnBuyUrl = MONETIZATION.cnOfflineBundle.checkoutUrl || MONETIZATION.batchPro.checkoutUrl;
+const hasMbd = Boolean(MONETIZATION.cnOfflineBundle.checkoutUrl);
+
+const presets = [
+  { href: '/crop/temu-seller-4x6', name: 'Temu 跨境面单 4×6', tag: '热门' },
+  { href: '/crop/shein-marketplace-4x6', name: 'SHEIN 希音面单 4×6', tag: '热门' },
+  { href: '/crop/amazon-fba-4x6', name: '亚马逊 FBA 发货/箱唛', tag: 'FBA' },
+  { href: '/crop/tiktok-shop-4x6', name: 'TikTok Shop 美区/英区', tag: '热门' },
+  { href: '/crop/shopee-awb-a6', name: '虾皮 Shopee A6 面单', tag: '东南亚' },
+  { href: '/crop/lazada-awb-a6', name: 'Lazada A6 面单', tag: '东南亚' },
+  { href: '/crop/aliexpress-4x6', name: '速卖通 / 菜鸟面单', tag: '全球' },
+  { href: '/crop/ups-label-crop', name: 'UPS / FedEx 横版自动旋转', tag: '快递' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'PackCrop 跨境电商热敏面单与仓管本地工具（中文专版）',
+  inLanguage: 'zh-CN',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Windows / macOS 浏览器（100% 本地离线）',
+  url: `${siteOrigin}/zh/`,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+  description:
+    '专为 Temu、SHEIN、亚马逊 FBA、Shopee、TikTok Shop 卖家打造的纯浏览器本地 4x6 面单裁切、SKU 排序、去空白页、批量 FNSKU 条码、ZPL 转 PDF 与欧盟电子发票校验工具。',
+};
+---
+
+<BaseLayout
+  title="跨境面单 4×6 裁切 & SKU 自动排序（Temu/亚马逊/SHEIN 断网本地工具）| PackCrop 中文版"
+  description="免费零上传跨境热敏面单工具：支持 Temu、SHEIN、亚马逊 FBA、虾皮、TikTok Shop 4×6 矢量裁切、SKU 自动排序、跳过空白页、批量 FNSKU 条码、斑马 ZPL 转 PDF 及欧盟电子发票本地校验。"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <!-- Hero -->
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-800">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        100% 浏览器本地运算 • 买家地址零上传 • 断网可用
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        跨境电商 <span class="text-orange-600">4×6 热敏面单</span> 与仓管本地工具箱
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+        专为 <strong>Temu / SHEIN / 亚马逊 FBA / TikTok Shop / 虾皮 Shopee / 独立站</strong> 卖家与仓库打造：
+        真矢量 <code>MediaBox</code> 裁切不模糊、自动剔除空白页与装箱单、按 SKU 升序重排面单、底部安全区印拣货码、批量生成 FNSKU 条码，全部在本地浏览器秒完成。
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/crop/temu-seller-4x6"
+          class="rounded-xl bg-orange-600 px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+        >
+          立即免费裁切面单 →
+        </a>
+        <a
+          href="#cn-offline-pro"
+          class="rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
+        >
+          查看 ¥29 断网离线专业版
+        </a>
+      </div>
+    </div>
+
+    <!-- 8 Popular Cross-border Presets -->
+    <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-slate-900">一键跨境平台热敏预设（免费不限量）</h2>
+      <p class="mt-1 text-xs text-slate-600">
+        已针对佳博、汉印、斑马、Rollo 等 203/300 DPI 热敏机优化，重写真实页面边界，拒绝模糊与截断。
+      </p>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {presets.map((p) => (
+          <a
+            href={p.href}
+            class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:border-orange-400 hover:bg-orange-50/50 hover:text-orange-800"
+          >
+            <span>{p.name}</span>
+            <span class="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold text-orange-700 ring-1 ring-orange-200">
+              {p.tag}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4 Core Tools -->
+    <section class="mt-8 grid gap-5 md:grid-cols-2">
+      <a href="/crop" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400">
+        <span class="rounded-lg bg-orange-100 px-2.5 py-1 text-xs font-bold text-orange-800">核心高频</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">1. 面单 4×6 批量裁切 + SKU 排序 + 拣货码</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+          支持多 PDF 合并、奇偶页过滤、自动跳过空白页与纯装箱单页、提取 SKU/FNSKU 按 A–Z 重排并在底部安全区印制矢量拣货码，导出 Excel 拣货汇总 CSV。
+        </p>
+      </a>
+      <a href="/barcode-generator/amazon-fnsku-barcode-generator" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400">
+        <span class="rounded-lg bg-cyan-100 px-2.5 py-1 text-xs font-bold text-cyan-800">FBA / 仓位</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">2. 批量 FNSKU / 仓位 / UPC / EAN 矢量条码</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+          从 Excel 粘贴 CSV 一次生成最多 1,000 张高清矢量条码，支持热敏卷纸和半张 Avery 5160 / A4 24 格跳过已用贴纸格省耗材。
+        </p>
+      </a>
+      <a href="/zpl-viewer" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400">
+        <span class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">替代 Labelary</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">3. 本地斑马 ZPL II 查看器 &amp; 转 4×6 PDF</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+          无需上传买家收件地址到国外接口，无频次限制，断网批量解析 ^XA...^XZ 与 ^GFA 位图并导出矢量 PDF。
+        </p>
+      </a>
+      <a href="/einvoice" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-orange-400">
+        <span class="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">欧洲 2027 刚需</span>
+        <h3 class="mt-3 text-lg font-bold text-slate-900">4. 欧盟电子发票 ZUGFeRD / Factur-X / XRechnung 校验</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+          做德国/法国 B2B 与欧洲站卖家必备：本地解压 PDF/A-3 嵌入 XML，校验 EN 16931 税额算术（BR-CO-14/15/S-09）并导出会计 CSV，零上传符合 GDPR。
+        </p>
+      </a>
+    </section>
+
+    <!-- ¥29 Offline Pro Bundle Card -->
+    <section
+      id="cn-offline-pro"
+      class="mt-10 rounded-2xl border-2 border-orange-500 bg-gradient-to-br from-slate-900 to-slate-800 p-6 text-white shadow-lg sm:p-8"
+    >
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <span class="inline-flex rounded-full bg-orange-500/20 px-3 py-1 text-xs font-bold text-orange-300 ring-1 ring-orange-400/30">
+            一次性买断 • 零年费 • 断网双击即用
+          </span>
+          <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-white">
+            PackCrop 跨境仓管离线专业版（4 合 1 单文件包）
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            专为仓库电脑设计：下载压缩包后，用 Chrome / Edge 直接双击单个 HTML 文件即可在<strong>完全断网、无需翻墙、无需安装任何软件</strong>的环境下使用全套无限量专业功能（无 3 张预览限制）：
+          </p>
+          <ul class="mt-4 grid gap-2 text-xs text-slate-200 sm:grid-cols-2">
+            <li>✓ 无限量面单 SKU 自动排序 + 去空白页 + 底部拣货码</li>
+            <li>✓ 一键导出带 UTF-8 BOM 的 Excel 拣货汇总表</li>
+            <li>✓ 批量 FNSKU / 仓位条码 PDF 生成（最高 1,000 张/次）</li>
+            <li>✓ 斑马 ZPL 转 4×6 矢量 PDF + 欧盟电子发票批量校验</li>
+            <li>✓ 附赠佳博/汉印/斑马热敏 4×6 防模糊设置指南</li>
+            <li>✓ 14 天不满意全额退款保障（support@packcrop.com）</li>
+          </ul>
+        </div>
+        <div class="flex shrink-0 flex-col items-stretch gap-3 rounded-2xl border border-slate-700 bg-slate-900/70 p-5 text-center lg:w-64">
+          <div class="text-xs font-semibold text-slate-400">跨境卖家专享一次性买断</div>
+          <div class="text-4xl font-extrabold text-white">
+            {hasMbd ? MONETIZATION.cnOfflineBundle.priceLabel : '$15'}
+          </div>
+          <div class="text-[11px] text-emerald-300">
+            {hasMbd ? '支持微信 / 支付宝付款 • 拍后秒发压缩包' : '支持银行卡 / Apple Pay / Google Pay • 3 台设备终身'}
+          </div>
+          <button
+            type="button"
+            data-checkout-url={cnBuyUrl}
+            class="mt-1 cursor-pointer rounded-xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-500"
+          >
+            {hasMbd ? '立即获取离线专业版 →' : '获取在线 Batch Pro ($15) →'}
+          </button>
+          <a href="/pricing" class="text-xs font-semibold text-slate-300 hover:text-white hover:underline">
+            查看全部版本对比（含 WooCommerce FeedLite）
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WooCommerce FeedLite CN Callout -->
+    <section class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-orange-700">独立站卖家配套</span>
+        <h3 class="mt-1 text-base font-bold text-slate-900">
+          也在做 WooCommerce 独立站投放 Google Shopping / Meta 广告？
+        </h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600">
+          看看我们的轻量化 <strong>FeedLite for WooCommerce</strong>：O(1) 流式写入仅占 ~4 MB 内存不报 504 超时，支持多变体 JSON-LD 价格同步防 Google Merchant Center 拒审。
+        </p>
+      </div>
+      <a href="/feedlite" class="rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-bold text-white hover:bg-slate-800">
+        了解 FeedLite →
+      </a>
+    </section>
+  </div>
+</BaseLayout>
