@@ -147,6 +147,14 @@ const isNavActive = (href: string) =>
 
       <!-- Mobile Scrollable Sub-Nav -->
       <div class="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 lg:hidden">
+        <a
+          href="/zh"
+          class={`shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold ${
+            isNavActive('/zh') ? 'bg-slate-900 text-white' : 'bg-orange-50 text-orange-800'
+          }`}
+        >
+          中文版
+        </a>
         {navLinks.map((link) => {
           const isActive = isNavActive(link.href);
           return (
@@ -160,16 +168,40 @@ const isNavActive = (href: string) =>
             </a>
           );
         })}
-        <a
-          href="/zh"
-          class={`shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold ${
-            isNavActive('/zh') ? 'bg-slate-900 text-white' : 'bg-orange-50 text-orange-800'
-          }`}
-        >
-          中文
-        </a>
       </div>
     </header>
+
+    {!isNavActive('/zh') && (
+      <div
+        id="zh-locale-banner"
+        class="hidden border-b border-orange-200 bg-orange-50/95 px-4 py-2 text-xs text-slate-800 sm:text-sm"
+        role="region"
+        aria-label="中文跨境卖家入口"
+      >
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+          <p class="font-medium leading-snug">
+            <span class="mr-1.5 inline-block rounded bg-orange-600 px-1.5 py-0.5 text-[11px] font-bold text-white">中文跨境版</span>
+            Temu / 亚马逊 FBA 30-up 跳过废格 + 4×6 批量裁剪 + 断网离线专业版（¥29 买断 / 支持 1 对 1 定制）
+          </p>
+          <div class="flex shrink-0 items-center gap-2">
+            <a
+              href="/zh"
+              class="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-slate-700"
+            >
+              切换中文版 →
+            </a>
+            <button
+              type="button"
+              id="zh-locale-banner-close"
+              class="rounded px-1.5 py-0.5 text-slate-500 hover:bg-orange-100 hover:text-slate-900"
+              aria-label="关闭提示"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
 
     <main id="main-content" class="flex-1">
       <slot />
@@ -240,6 +272,24 @@ const isNavActive = (href: string) =>
       </div>
     </footer>
     <script is:inline>
+      (function () {
+        try {
+          const banner = document.getElementById('zh-locale-banner');
+          if (banner && !sessionStorage.getItem('pc_zh_banner_dismissed')) {
+            const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
+            if (langs.includes('zh')) {
+              banner.classList.remove('hidden');
+            }
+          }
+          const closeBtn = document.getElementById('zh-locale-banner-close');
+          if (closeBtn && banner) {
+            closeBtn.addEventListener('click', () => {
+              banner.classList.add('hidden');
+              try { sessionStorage.setItem('pc_zh_banner_dismissed', '1'); } catch (_) {}
+            });
+          }
+        } catch (_) {}
+      })();
       document.addEventListener('click', (event) => {
         const target = event.target;
         const btn = target && target.closest ? target.closest('[data-checkout-url]') : null;
