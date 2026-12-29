@@ -10,7 +10,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description, canonicalPath, ogImage, jsonLd } = Astro.props;
+const { title, description, canonicalPath, ogImage = '/og-default.png', jsonLd } = Astro.props;
 const siteOrigin = (Astro.site?.toString() || 'https://packcrop.com').replace(/\/+$/, '');
 const path = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = `${siteOrigin}${path.startsWith('/') ? path : `/${path}`}`;
