@@ -52,6 +52,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'FeedLite Pro for WooCommerce — Lifetime Add-on',
+    image: `${siteOrigin}/pro-pack-preview.png`,
+    brand: { '@type': 'Brand', name: 'PackCrop' },
     description:
       'Companion pro add-on for FeedLite: conditional exclusion rules, dynamic title & PMax custom_label_0..4 templates, custom GTIN/MPN/Brand meta mapper, variable-product JSON-LD price-sync fixer, multi-channel presets & error email alerts.',
     url: `${siteOrigin}/feedlite/`,
@@ -61,6 +63,14 @@ const jsonLd = [
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: `${siteOrigin}/feedlite/`,
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'US',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 14,
+        returnMethod: 'https://schema.org/ReturnByMail',
+        returnFees: 'https://schema.org/FreeReturn',
+      },
     },
   },
   {
