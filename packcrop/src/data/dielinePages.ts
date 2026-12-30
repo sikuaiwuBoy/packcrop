@@ -39,7 +39,7 @@ export const DIELINE_PAGES: DielineLandingPage[] = [
       {
         question: 'Is this dieline download completely free with no watermark?',
         answer:
-          'Yes — unlike paywalled mockup tools, PackCrop exports full 1:1 scale vector SVG and PDF files free inside your browser.',
+          'Yes — PackCrop exports full 1:1 scale vector SVG files (Illustrator, Inkscape, Affinity) 100% free inside your browser with zero watermark. Optional one-time Pro ($15) unlocks custom Press-Ready PDF and AutoCAD R12 DXF.',
       },
       {
         question: 'What do the red, blue, and green lines mean?',
@@ -86,7 +86,7 @@ export const DIELINE_PAGES: DielineLandingPage[] = [
       {
         question: 'How does this compare to paid 3D dieline generators?',
         answer:
-          'PackCrop runs 100% free locally in your browser with instant SVG/PDF downloads and zero account lock-in.',
+          'PackCrop runs 100% locally in your browser with free 1:1 SVG exports and optional one-time $15 Pro CAD PDF/DXF exports — zero $29/mo subscription lock-in.',
       },
     ],
     relatedSlugs: ['tuck-end-box', 'rsc-shipping-box', 'rigid-lid-box'],

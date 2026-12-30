@@ -1,8 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
+  CheckCircle2,
   Download,
   FileCode2,
+  KeyRound,
+  Lock,
   Pause,
   Play,
   Ruler,
@@ -15,6 +18,14 @@ import {
   generateDieline,
   type BoxStyleId,
 } from '../lib/dieline';
+import { MONETIZATION, openCreemCheckout } from '../data/monetization';
+import {
+  activateLicenseKey,
+  clearStoredLicense,
+  loadStoredLicense,
+  validateStoredLicense,
+  type StoredLicense,
+} from '../lib/creemLicense';
 
 interface Props {
   initialStyle?: BoxStyleId;
@@ -345,6 +356,40 @@ export default function BoxDielineApp({
     }
   }, [viewMode, style, lengthMm, widthMm, heightMm, foldPct, yawDeg, pitchDeg]);
 
+  const [proLicense, setProLicense] = useState<StoredLicense | null>(null);
+  const [showCadUnlock, setShowCadUnlock] = useState(false);
+  const [licenseInput, setLicenseInput] = useState('');
+  const [licenseBusy, setLicenseBusy] = useState(false);
+  const [licenseMsg, setLicenseMsg] = useState<string | null>(null);
+
+  const isProUnlocked = Boolean(proLicense);
+
+  useEffect(() => {
+    const stored = loadStoredLicense();
+    if (stored) {
+      setProLicense(stored);
+      void validateStoredLicense(MONETIZATION.batchPro.productId).then((res) => {
+        if (!res.ok) setProLicense(null);
+        else if (res.license) setProLicense(res.license);
+      });
+    }
+  }, []);
+
+  const handleActivateLicense = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLicenseBusy(true);
+    setLicenseMsg(null);
+    const res = await activateLicenseKey(licenseInput, MONETIZATION.batchPro.productId);
+    setLicenseBusy(false);
+    if (res.ok && res.license) {
+      setProLicense(res.license);
+      setLicenseInput('');
+      setLicenseMsg('PackCrop Pro unlocked! Custom 1:1 mm Press PDF & AutoCAD R12 DXF are now active offline.');
+    } else {
+      setLicenseMsg(res.error || 'Could not activate license key.');
+    }
+  };
+
   const handleDownloadSvg = () => {
     const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -358,6 +403,10 @@ export default function BoxDielineApp({
   };
 
   const handleDownloadPdf = async () => {
+    if (!isProUnlocked) {
+      setShowCadUnlock(true);
+      return;
+    }
     setBusy(true);
     try {
       const bytes = await dielineToPdf(geom, input);
@@ -376,6 +425,10 @@ export default function BoxDielineApp({
   };
 
   const handleDownloadDxf = () => {
+    if (!isProUnlocked) {
+      setShowCadUnlock(true);
+      return;
+    }
     const dxf = dielineToDxf(geom, input);
     const blob = new Blob([dxf], { type: 'application/dxf;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -577,7 +630,7 @@ export default function BoxDielineApp({
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-5">
           <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
             <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-            Free 1:1 SVG, PDF &amp; AutoCAD DXF exports — zero paywall, zero upload.
+            Free 1:1 SVG &amp; 3D preview forever — zero upload. Pro key unlocks Press PDF &amp; AutoCAD DXF.
           </div>
 
           {/* Style selector */}
@@ -695,28 +748,128 @@ export default function BoxDielineApp({
             <button
               type="button"
               onClick={handleDownloadSvg}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
             >
               <FileCode2 className="h-4 w-4" />
-              Download Vector SVG (1:1 Scale)
+              Download Free Vector SVG (1:1 Scale)
             </button>
             <button
               type="button"
               onClick={() => void handleDownloadPdf()}
               disabled={busy}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:opacity-50"
             >
-              <Download className="h-4 w-4" />
-              {busy ? 'Generating PDF...' : 'Download Print-Ready PDF (1:1)'}
+              {isProUnlocked ? <Download className="h-4 w-4 text-emerald-600" /> : <Lock className="h-3.5 w-3.5 text-orange-600" />}
+              {busy
+                ? 'Generating PDF...'
+                : isProUnlocked
+                  ? 'Download Print-Ready PDF (1:1)'
+                  : 'Print-Ready Press PDF (Pro Key)'}
             </button>
             <button
               type="button"
               onClick={handleDownloadDxf}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:border-orange-400 hover:bg-orange-50/40"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 transition hover:border-orange-400 hover:bg-orange-50/40"
             >
-              <Ruler className="h-4 w-4 text-orange-600" />
-              Download AutoCAD DXF (1:1 mm)
+              {isProUnlocked ? <Ruler className="h-4 w-4 text-emerald-600" /> : <Lock className="h-3.5 w-3.5 text-orange-600" />}
+              {isProUnlocked
+                ? 'Download AutoCAD R12 DXF (1:1 mm)'
+                : 'AutoCAD R12 DXF — CUT/CREASE/BLEED (Pro)'}
             </button>
+
+            {isProUnlocked ? (
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-800">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  Pro CAD Unlocked ({proLicense?.key.slice(0, 8)}…)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearStoredLicense();
+                    setProLicense(null);
+                  }}
+                  className="cursor-pointer text-slate-500 underline hover:text-slate-800"
+                >
+                  Remove
+                </button>
+              </div>
+            ) : (
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowCadUnlock((v) => !v)}
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-orange-700"
+                >
+                  <KeyRound className="h-3 w-3" />
+                  {showCadUnlock ? 'Hide Pro CAD Unlock' : 'Already have a $15 Pro key? Activate here'}
+                </button>
+              </div>
+            )}
+
+            {showCadUnlock && !isProUnlocked && (
+              <div className="rounded-xl border border-orange-200 bg-orange-50/80 p-3.5 text-xs space-y-3">
+                <div>
+                  <p className="font-bold text-slate-900">
+                    Unlock Custom AutoCAD DXF &amp; Press PDF ({MONETIZATION.batchPro.priceLabel} Once)
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
+                    One lifetime key unlocks unlimited custom 1:1 mm DXF/PDF exports here, plus SKU Batch Pro on{' '}
+                    <a href="/crop" className="underline">/crop</a> &amp; EU E-Invoice batch audits on{' '}
+                    <a href="/einvoice" className="underline">/einvoice</a> (3 devices, works offline — vs $29/mo SaaS).
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openCreemCheckout(MONETIZATION.batchPro.checkoutUrl)}
+                    className="flex-1 cursor-pointer rounded-lg bg-orange-600 px-3 py-2 text-[11px] font-bold text-white shadow-xs hover:bg-orange-700"
+                  >
+                    Buy Lifetime Pro Key ({MONETIZATION.batchPro.priceLabel}) →
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openCreemCheckout(MONETIZATION.proPack.checkoutUrl)}
+                    className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-[11px] font-bold text-slate-800 hover:bg-slate-50"
+                  >
+                    32-Box ZIP ({MONETIZATION.proPack.priceLabel})
+                  </button>
+                </div>
+
+                <form onSubmit={handleActivateLicense} className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={licenseInput}
+                    onChange={(e) => setLicenseInput(e.target.value)}
+                    placeholder="Paste Creem license key..."
+                    className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-mono text-slate-900"
+                  />
+                  <button
+                    type="submit"
+                    disabled={licenseBusy}
+                    className="cursor-pointer rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 disabled:opacity-50"
+                  >
+                    {licenseBusy ? '...' : 'Activate'}
+                  </button>
+                </form>
+
+                {licenseMsg && (
+                  <p className="text-[11px] font-semibold text-orange-800">{licenseMsg}</p>
+                )}
+
+                <div className="border-t border-orange-200/80 pt-2 text-[11px] text-slate-600">
+                  Want to verify our AutoCAD R12 layers first?{' '}
+                  <a
+                    href="/samples/packcrop-mailer-200x150x60mm-sample.dxf"
+                    download
+                    className="font-bold text-orange-800 underline hover:text-orange-900"
+                  >
+                    Download Free Sample 1:1 mm DXF ↓
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

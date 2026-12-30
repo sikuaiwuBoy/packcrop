@@ -179,14 +179,36 @@ describe.skipIf(!hasDist)('packcrop/dist built HTML invariants', () => {
     expect(zhHome).toContain('¥99–¥299');
   });
 
+  it('has zero dead Fiverr links across all dist HTML files', () => {
+    let deadFiverrLinks = 0;
+    for (const file of htmlFiles) {
+      const html = fs.readFileSync(file, 'utf8');
+      const matches = html.match(/fiverr\.com/gi);
+      if (matches) deadFiverrLinks += matches.length;
+    }
+    expect(deadFiverrLinks).toBe(0);
+  });
+
   it.each([
     'crop/index.html',
     'box-dieline/index.html',
     'box-packer/index.html',
     'barcode-generator/index.html',
-  ])('includes Fiverr service cross-link in %s', (relPath) => {
+    'feedlite/index.html',
+    'einvoice/index.html',
+    'zpl-viewer/index.html',
+  ])('includes direct fixed-fee engineering CTA in %s', (relPath) => {
     const html = fs.readFileSync(path.join(distDir, ...relPath.split('/')), 'utf8');
-    expect(html).toContain('fiverr.com/s/');
+    expect(html).toContain('/contact?service=');
+    expect(html).not.toContain('fiverr.com');
+  });
+
+  it('ships instant FeedLite Core GPLv2 zip download on /feedlite', () => {
+    const zipPath = path.join(distDir, 'downloads', 'feedlite-for-woocommerce-v1.0.0.zip');
+    expect(fs.existsSync(zipPath)).toBe(true);
+    const feedliteHtml = fs.readFileSync(path.join(distDir, 'feedlite', 'index.html'), 'utf8');
+    expect(feedliteHtml).toContain('/downloads/feedlite-for-woocommerce-v1.0.0.zip');
+    expect(feedliteHtml).toContain('$99');
   });
 
   it('includes Batch Pro $15 callout on /einvoice', () => {
