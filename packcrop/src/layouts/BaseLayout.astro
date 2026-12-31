@@ -33,6 +33,8 @@ const navLinks = [
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isNavActive = (href: string) =>
   currentPath === href || currentPath.startsWith(`${href}/`);
+const isSupportersPage = currentPath === '/supporters';
+const apiBase = 'https://pgsweihrwdbfnzablysj.supabase.co/functions/v1';
 ---
 
 <!doctype html>
@@ -115,10 +117,16 @@ const isNavActive = (href: string) =>
         </nav>
 
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <span class="hidden shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 xl:inline-flex">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
-            Works Offline
-          </span>
+          <a
+            href="/supporters"
+            class={`hidden shrink-0 whitespace-nowrap items-center rounded-lg border px-2 py-1.5 text-xs font-semibold transition xl:inline-flex ${
+              isSupportersPage
+                ? 'border-emerald-700 bg-emerald-700 text-white'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+            }`}
+          >
+            Support
+          </a>
           <a
             href="/zh"
             class={`hidden shrink-0 whitespace-nowrap items-center rounded-lg border px-2 py-1.5 text-xs font-semibold transition sm:inline-flex ${
@@ -154,6 +162,14 @@ const isNavActive = (href: string) =>
           }`}
         >
           中文版
+        </a>
+        <a
+          href="/supporters"
+          class={`shrink-0 rounded-md px-2.5 py-1 text-xs font-semibold ${
+            isSupportersPage ? 'bg-slate-900 text-white' : 'bg-emerald-50 text-emerald-800'
+          }`}
+        >
+          Support
         </a>
         {navLinks.map((link) => {
           const isActive = isNavActive(link.href);
@@ -207,6 +223,116 @@ const isNavActive = (href: string) =>
       <slot />
     </main>
 
+    <!-- Quiet, Dismissible Voluntary Support Micro-Widget -->
+    {!isSupportersPage && (
+      <div
+        id="pc-support-pill"
+        class="fixed bottom-4 right-4 z-30 hidden items-center gap-2 rounded-lg border border-slate-300 bg-white/95 px-3 py-2 text-xs shadow-sm backdrop-blur-xs sm:inline-flex"
+      >
+        <a
+          href="/supporters"
+          class="inline-flex items-center gap-2 font-semibold text-slate-800 hover:text-orange-700"
+        >
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+          <span>Support PackCrop · Wall</span>
+        </a>
+        <button
+          type="button"
+          id="pc-support-pill-close"
+          aria-label="Dismiss support link"
+          class="ml-1 cursor-pointer text-slate-400 hover:text-slate-900"
+        >
+          ×
+        </button>
+      </div>
+    )}
+
+    <!-- Abandoned-Checkout Exit Reason Modal (Max 1x/session after returning from checkout without Pro) -->
+    <div
+      id="pc-exit-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pc-exit-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4"
+    >
+      <div class="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-orange-700">
+              Quick anonymous question
+            </p>
+            <h2 id="pc-exit-title" class="mt-1 text-base font-bold text-slate-900">
+              What held you back from completing checkout?
+            </h2>
+          </div>
+          <button
+            type="button"
+            id="pc-exit-close"
+            aria-label="Close"
+            class="cursor-pointer rounded px-1.5 py-0.5 text-sm text-slate-400 hover:bg-slate-100 hover:text-slate-900"
+          >
+            ×
+          </button>
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+          Completely optional and anonymous. I read every reply personally to improve pricing, presets, or missing features.
+        </p>
+
+        <form id="pc-exit-form" class="mt-4 space-y-2.5 text-xs">
+          <input type="text" id="pc-exit-hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+          <div class="space-y-1.5">
+            <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 hover:border-orange-400">
+              <input type="radio" name="pc_reason" value="price_too_high" checked class="h-3.5 w-3.5 accent-orange-600" />
+              <span>Price is too high for my volume</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 hover:border-orange-400">
+              <input type="radio" name="pc_reason" value="accidental_or_browsing" class="h-3.5 w-3.5 accent-orange-600" />
+              <span>Just checking / clicked by mistake</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 hover:border-orange-400">
+              <input type="radio" name="pc_reason" value="payment_or_invoice" class="h-3.5 w-3.5 accent-orange-600" />
+              <span>Payment method or invoice issue</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 hover:border-orange-400">
+              <input type="radio" name="pc_reason" value="missing_feature" class="h-3.5 w-3.5 accent-orange-600" />
+              <span>A specific preset or feature is missing</span>
+            </label>
+            <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 hover:border-orange-400">
+              <input type="radio" name="pc_reason" value="other" class="h-3.5 w-3.5 accent-orange-600" />
+              <span>Other (write your own reason)</span>
+            </label>
+          </div>
+
+          <textarea
+            id="pc-exit-note"
+            rows="3"
+            maxlength="600"
+            placeholder="Optional: tell me what you needed or what felt unclear…"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
+          ></textarea>
+
+          <div id="pc-exit-status" class="hidden rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800"></div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              id="pc-exit-skip"
+              class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 hover:text-slate-900"
+            >
+              Dismiss
+            </button>
+            <button
+              type="submit"
+              id="pc-exit-submit"
+              class="cursor-pointer rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+            >
+              Send feedback
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <footer class="mt-16 border-t border-slate-200 bg-white">
       <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -253,6 +379,8 @@ const isNavActive = (href: string) =>
               <li><a href="/guides/fnsku-vs-upc-barcode-labels" class="hover:text-orange-600">FNSKU vs UPC Guide</a></li>
               <li><a href="/guides/dimensional-weight-guide" class="hover:text-orange-600">2026 Dim-Weight Guide</a></li>
               <li><a href="/pricing" class="hover:text-orange-600">Pricing (Pro Pack)</a></li>
+              <li><a href="/supporters" class="hover:text-orange-600 font-semibold text-emerald-700">Support PackCrop &amp; Thank-You Wall</a></li>
+              <li><a href="/#feedback" class="hover:text-orange-600">Open Feedback &amp; Requests</a></li>
               <li><a href="/about#services" class="hover:text-orange-600 font-semibold text-emerald-700">24h ADA / Schema / n8n Fixes</a></li>
               <li><a href="/contact" class="hover:text-orange-600 font-semibold text-slate-800">Contact &amp; Custom Quotes</a></li>
               <li><a href="/privacy" class="hover:text-orange-600">Privacy Policy (Zero Upload)</a></li>
@@ -273,34 +401,136 @@ const isNavActive = (href: string) =>
         </div>
       </div>
     </footer>
-    <script is:inline>
+    <script is:inline define:vars={{ apiBase, pageLang: lang }}>
       (function () {
         try {
-          const banner = document.getElementById('zh-locale-banner');
+          var banner = document.getElementById('zh-locale-banner');
           if (banner && !sessionStorage.getItem('pc_zh_banner_dismissed')) {
-            const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
+            var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
             if (langs.includes('zh')) {
               banner.classList.remove('hidden');
             }
           }
-          const closeBtn = document.getElementById('zh-locale-banner-close');
+          var closeBtn = document.getElementById('zh-locale-banner-close');
           if (closeBtn && banner) {
-            closeBtn.addEventListener('click', () => {
+            closeBtn.addEventListener('click', function () {
               banner.classList.add('hidden');
               try { sessionStorage.setItem('pc_zh_banner_dismissed', '1'); } catch (_) {}
             });
           }
         } catch (_) {}
-      })();
-      document.addEventListener('click', (event) => {
-        const target = event.target;
-        const btn = target && target.closest ? target.closest('[data-checkout-url]') : null;
-        if (!btn) return;
-        const url = btn.getAttribute('data-checkout-url');
-        if (url && /^https:\/\//.test(url)) {
-          window.open(url, '_blank', 'noopener,noreferrer');
+
+        var pill = document.getElementById('pc-support-pill');
+        var pillClose = document.getElementById('pc-support-pill-close');
+        try {
+          if (pill && sessionStorage.getItem('pc_pill_hidden') === '1') {
+            pill.classList.add('hidden');
+            pill.classList.remove('sm:inline-flex');
+          }
+        } catch (_) {}
+        if (pillClose && pill) {
+          pillClose.addEventListener('click', function () {
+            pill.classList.add('hidden');
+            pill.classList.remove('sm:inline-flex');
+            try { sessionStorage.setItem('pc_pill_hidden', '1'); } catch (_) {}
+          });
         }
-      });
+
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          var btn = target && target.closest ? target.closest('[data-checkout-url]') : null;
+          if (!btn) return;
+          var kind = btn.getAttribute('data-checkout-kind') || 'pro';
+          if (kind !== 'donation') {
+            try {
+              sessionStorage.setItem('pc_pending_checkout', JSON.stringify({ plan: kind, openedAt: Date.now() }));
+            } catch (_) {}
+          }
+          var url = btn.getAttribute('data-checkout-url');
+          if (url && /^https:\/\//.test(url)) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+          }
+        });
+
+        var modal = document.getElementById('pc-exit-modal');
+        var form = document.getElementById('pc-exit-form');
+        var mClose = document.getElementById('pc-exit-close');
+        var mSkip = document.getElementById('pc-exit-skip');
+        var noteEl = document.getElementById('pc-exit-note');
+        var hpEl = document.getElementById('pc-exit-hp');
+        var statusEl = document.getElementById('pc-exit-status');
+        var submitBtn = document.getElementById('pc-exit-submit');
+        var activePlan = 'pro';
+
+        function hideModal() {
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+
+        function maybePromptExitReason() {
+          if (!modal || window.__PC_PRO_ACTIVE) return;
+          try {
+            if (sessionStorage.getItem('pc_feedback_done') === '1') return;
+            var raw = sessionStorage.getItem('pc_pending_checkout');
+            if (!raw) return;
+            var parsed = JSON.parse(raw);
+            if (!parsed || !parsed.openedAt || Date.now() - parsed.openedAt < 2000) return;
+            activePlan = parsed.plan || 'pro';
+            sessionStorage.removeItem('pc_pending_checkout');
+            sessionStorage.setItem('pc_feedback_done', '1');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          } catch (_) {}
+        }
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') maybePromptExitReason();
+        });
+        window.addEventListener('focus', maybePromptExitReason);
+        if (mClose) mClose.addEventListener('click', hideModal);
+        if (mSkip) mSkip.addEventListener('click', hideModal);
+        if (modal) {
+          modal.addEventListener('click', function (ev) {
+            if (ev.target === modal) hideModal();
+          });
+        }
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') hideModal();
+        });
+
+        if (form) {
+          form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var checked = form.querySelector('input[name="pc_reason"]:checked');
+            var reasonCode = checked ? checked.value : 'other';
+            var customNote = noteEl ? noteEl.value.trim() : '';
+            var hp = hpEl ? hpEl.value : '';
+            if (submitBtn) submitBtn.disabled = true;
+            fetch(apiBase + '/community-api', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                kind: 'checkout_feedback',
+                site: 'packcrop',
+                plan: activePlan,
+                locale: pageLang && pageLang.startsWith('zh') ? 'zh' : 'en',
+                reason_code: reasonCode,
+                custom_note: customNote,
+                hp: hp,
+              }),
+            })
+              .catch(function () {})
+              .finally(function () {
+                if (statusEl) {
+                  statusEl.textContent = 'Thank you for your candid feedback.';
+                  statusEl.classList.remove('hidden');
+                }
+                setTimeout(hideModal, 1400);
+              });
+          });
+        }
+      })();
     </script>
   </body>
 </html>

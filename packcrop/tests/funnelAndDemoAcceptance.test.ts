@@ -211,10 +211,16 @@ describe.skipIf(!hasDist)('packcrop/dist built HTML invariants', () => {
     expect(feedliteHtml).toContain('$99');
   });
 
-  it('includes Batch Pro $15 callout on /einvoice', () => {
+  it('includes Batch Pro $15 callout on /einvoice and unified exit modal, feedback board & supporters wall', () => {
     const einvoiceHtml = fs.readFileSync(path.join(distDir, 'einvoice', 'index.html'), 'utf8');
     expect(einvoiceHtml).toContain('Batch Pro');
     expect(einvoiceHtml).toContain('$15');
     expect(einvoiceHtml).toContain('data-checkout-url');
+    expect(einvoiceHtml).toContain('pc-exit-modal');
+
+    const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+    expect(homeHtml).toContain('id="feedback"');
+    expect(homeHtml).toContain('/supporters');
+    expect(fs.existsSync(path.join(distDir, 'supporters', 'index.html'))).toBe(true);
   });
 });

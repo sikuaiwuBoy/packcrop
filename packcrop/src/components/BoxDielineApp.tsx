@@ -11,18 +11,17 @@ import {
   Ruler,
   ShieldCheck,
 } from 'lucide-react';
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import {
-  dielineToDxf,
-  dielineToPdf,
   dielineToSvg,
   generateDieline,
   type BoxStyleId,
 } from '../lib/dieline';
+import type { PackCropProEngine } from '../lib/freeBatchPreview';
 import { MONETIZATION, openCreemCheckout } from '../data/monetization';
 import {
   activateLicenseKey,
   clearStoredLicense,
-  loadStoredLicense,
   validateStoredLicense,
   type StoredLicense,
 } from '../lib/creemLicense';
@@ -357,22 +356,35 @@ export default function BoxDielineApp({
   }, [viewMode, style, lengthMm, widthMm, heightMm, foldPct, yawDeg, pitchDeg]);
 
   const [proLicense, setProLicense] = useState<StoredLicense | null>(null);
+  const [proEngine, setProEngine] = useState<PackCropProEngine | null>(null);
   const [showCadUnlock, setShowCadUnlock] = useState(false);
   const [licenseInput, setLicenseInput] = useState('');
   const [licenseBusy, setLicenseBusy] = useState(false);
   const [licenseMsg, setLicenseMsg] = useState<string | null>(null);
 
-  const isProUnlocked = Boolean(proLicense);
+  const isProUnlocked = Boolean(proEngine);
 
   useEffect(() => {
-    const stored = loadStoredLicense();
-    if (stored) {
-      setProLicense(stored);
-      void validateStoredLicense(MONETIZATION.batchPro.productId).then((res) => {
-        if (!res.ok) setProLicense(null);
-        else if (res.license) setProLicense(res.license);
-      });
+    if (typeof window !== 'undefined') {
+      window.__PC_PRO_ACTIVE = isProUnlocked;
     }
+  }, [isProUnlocked]);
+
+  useEffect(() => {
+    let active = true;
+    void validateStoredLicense(MONETIZATION.batchPro.productId).then((res) => {
+      if (!active) return;
+      if (res.ok && res.license && res.proEngine) {
+        setProLicense(res.license);
+        setProEngine(res.proEngine);
+      } else {
+        setProLicense(null);
+        setProEngine(null);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleActivateLicense = async (e: React.FormEvent) => {
@@ -381,10 +393,11 @@ export default function BoxDielineApp({
     setLicenseMsg(null);
     const res = await activateLicenseKey(licenseInput, MONETIZATION.batchPro.productId);
     setLicenseBusy(false);
-    if (res.ok && res.license) {
+    if (res.ok && res.license && res.proEngine) {
       setProLicense(res.license);
+      setProEngine(res.proEngine);
       setLicenseInput('');
-      setLicenseMsg('PackCrop Pro unlocked! Custom 1:1 mm Press PDF & AutoCAD R12 DXF are now active offline.');
+      setLicenseMsg('PackCrop Pro verified via Frankfurt EU server. Custom 1:1 mm Press PDF & AutoCAD R12 DXF are now active.');
     } else {
       setLicenseMsg(res.error || 'Could not activate license key.');
     }
@@ -403,13 +416,13 @@ export default function BoxDielineApp({
   };
 
   const handleDownloadPdf = async () => {
-    if (!isProUnlocked) {
+    if (!proEngine) {
       setShowCadUnlock(true);
       return;
     }
     setBusy(true);
     try {
-      const bytes = await dielineToPdf(geom, input);
+      const bytes = await proEngine.buildDielinePdf(geom, input, { PDFDocument, StandardFonts, rgb });
       const blob = new Blob([bytes as BlobPart], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -425,11 +438,11 @@ export default function BoxDielineApp({
   };
 
   const handleDownloadDxf = () => {
-    if (!isProUnlocked) {
+    if (!proEngine) {
       setShowCadUnlock(true);
       return;
     }
-    const dxf = dielineToDxf(geom, input);
+    const dxf = proEngine.buildDielineDxf(geom, input);
     const blob = new Blob([dxf], { type: 'application/dxf;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -788,6 +801,7 @@ export default function BoxDielineApp({
                   onClick={() => {
                     clearStoredLicense();
                     setProLicense(null);
+                    setProEngine(null);
                   }}
                   className="cursor-pointer text-slate-500 underline hover:text-slate-800"
                 >

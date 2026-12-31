@@ -8,25 +8,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Privacy Policy</h1>
-    <p class="mt-2 text-xs text-slate-500">Last updated: December 27, 2026</p>
+    <p class="mt-2 text-xs text-slate-500">Last updated: December 31, 2026</p>
 
     <div class="mt-8 space-y-6 text-sm leading-relaxed text-slate-700">
       <section class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-900">
         <h2 class="text-base font-bold">Core Guarantee: Zero File Uploads</h2>
         <p class="mt-1.5">
           PackCrop has no backend server for PDF processing. Every shipping label, FBA barcode sheet,
-          buyer name, street address, tracking number, and box calculation runs 100% locally in your
+          buyer name, street address, tracking number, e-invoice, and box calculation runs 100% locally in your
           browser memory using client-side JavaScript. Your PDFs never leave your device.
         </p>
       </section>
 
       <section>
-        <h2 class="text-lg font-bold text-slate-900">Cookies &amp; Third-Party Advertising</h2>
+        <h2 class="text-lg font-bold text-slate-900">Server-Side Pro License Verification (EU Frankfurt)</h2>
         <p class="mt-2">
-          We do not require accounts or collect personal profiles. If advertising services (such as
-          Google AdSense) or affiliate links are enabled to support free hosting, those third-party
-          partners may set cookies according to their own privacy policies to measure clicks or serve
-          relevant ads. You can manage or disable cookies anytime in your browser settings.
+          If you enter an optional Batch Pro or Commercial Pro license key, only the license key string
+          (never any PDF, label, or invoice content) is verified through our EU server in Frankfurt
+          (Supabase, region <code>eu-central-1</code>) against Creem to confirm active license status.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">Optional Feedback, Comments &amp; Supporters Wall</h2>
+        <p class="mt-2">
+          If you voluntarily submit a comment on the open feedback board, an anonymous checkout exit note,
+          or an optional entry on the Supporters Thank-You Wall (<code>/supporters/</code>), your submitted
+          text is stored in our EU database in Frankfurt. Anti-spam rate limiting uses only a salted,
+          non-reversible SHA-256 IP hash — no raw IP addresses and no cross-site ad tracking cookies.
         </p>
       </section>
 
@@ -42,9 +51,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section>
         <h2 class="text-lg font-bold text-slate-900">Paid Digital Purchases &amp; Contact</h2>
         <p class="mt-2">
-          Purchases of optional digital packs (such as the PackCrop Commercial Pro Pack) are
-          processed securely by our Merchant of Record. PackCrop never collects, sees, or stores
-          your payment card details. For privacy inquiries or refund requests, email{' '}
+          Purchases of optional digital packs or voluntary contributions are processed securely by our
+          Merchant of Record (Creem). PackCrop never collects, sees, or stores your payment card details.
+          For privacy inquiries, data deletion, or refund requests, email{' '}
           <a href="mailto:support@packcrop.com" class="font-semibold text-orange-700 hover:underline">
             support@packcrop.com
           </a>.

@@ -1,12 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import {
-  CREEM_CLIENT_ACTIVATE_URL,
-  CREEM_CLIENT_VALIDATE_URL,
+  CREEM_LICENSE_STORAGE_KEY,
+  LICENSE_GATE_URL,
   activateLicenseKey,
   clearStoredLicense,
   loadStoredLicense,
   validateStoredLicense,
 } from '../src/lib/creemLicense';
+import {
+  FREE_WEB_BATCH_CAP,
+  planFreeBatchPreview,
+} from '../src/lib/freeBatchPreview';
+import type { ExtractedPageMeta } from '../src/lib/batchPro';
 
 function createMemoryStorage(): Storage {
   const map = new Map<string, string>();
@@ -32,8 +37,21 @@ function createMemoryStorage(): Storage {
   };
 }
 
-describe('creemLicense client-side verifier', () => {
-  it('activates a valid license key and persists instance_id locally', async () => {
+const MOCK_PRO_RUNTIME = `
+(function(){
+  return {
+    planUnlimitedBatchPages(pages){ return { totalSourcePages: pages.length, skippedBlankCount: 0, skippedKeywordCount: 0, matchedLabelsCount: pages.length, exportedLabelsCount: pages.length, isPreviewCapped: false, skusDetectedCount: pages.length, includedItems: pages.map(meta => ({ meta })), skippedPages: [], pickSummary: [], pickSummaryCsv: 'SKU,Label Count' }; },
+    buildDielineDxf(){ return '0\\nSECTION\\n2\\nHEADER\\n0\\nEOF\\n'; },
+    async buildDielinePdf(){ return new Uint8Array([37,80,68,70]); },
+    exportEinvoiceSummaryCsv(r){ return 'rows:' + r.length; },
+    exportEinvoiceLineItemsCsv(r){ return 'lines:' + r.length; },
+    exportEinvoiceJson(r){ return JSON.stringify(r); }
+  };
+})()
+`.trim();
+
+describe('Zero-Trust PackCrop license-gate verifier (Anti-F12)', () => {
+  it('activates a valid license via Frankfurt license-gate and compiles server-delivered Pro runtime', async () => {
     const storage = createMemoryStorage();
     let calledUrl = '';
     let sentBody = '';
@@ -43,99 +61,99 @@ describe('creemLicense client-side verifier', () => {
       sentBody = String(init?.body ?? '');
       return new Response(
         JSON.stringify({
-          key: 'ABCD-EFGH-1234',
-          status: 'active',
-          product_id: 'prod_batch_123',
-          instance: { id: 'lki_xyz', status: 'active', name: 'dev-1' },
+          ok: true,
+          site: 'packcrop',
+          tier: 'batch-pro',
+          license: {
+            key: 'ABCD-EFGH-1234',
+            instanceId: 'lki_xyz',
+            productId: 'prod_3WkdFfsJGDSqAvJFFVPof2',
+            validatedAt: '2026-12-31T12:00:00.000Z',
+          },
+          proRuntime: MOCK_PRO_RUNTIME,
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } }
       );
     };
 
-    const res = await activateLicenseKey('abcd-efgh-1234', 'prod_batch_123', {
+    const res = await activateLicenseKey('abcd-efgh-1234', 'prod_3WkdFfsJGDSqAvJFFVPof2', {
       instanceName: 'dev-1',
       fetchFn: mockFetch,
       storage,
     });
 
-    expect(calledUrl).toBe(CREEM_CLIENT_ACTIVATE_URL);
-    expect(JSON.parse(sentBody)).toEqual({ key: 'ABCD-EFGH-1234', instance_name: 'dev-1' });
+    expect(calledUrl).toBe(LICENSE_GATE_URL);
+    expect(JSON.parse(sentBody)).toEqual({
+      site: 'packcrop',
+      action: 'activate',
+      key: 'ABCD-EFGH-1234',
+      instanceName: 'dev-1',
+    });
     expect(res.ok).toBe(true);
     expect(res.license?.instanceId).toBe('lki_xyz');
+    expect(typeof res.proEngine?.buildDielineDxf).toBe('function');
+    expect(res.proEngine?.buildDielineDxf({} as never, {} as never)).toContain('SECTION');
     expect(loadStoredLicense(storage)?.key).toBe('ABCD-EFGH-1234');
   });
 
-  it('rejects keys belonging to a different product ID', async () => {
+  it('rejects forged localStorage entries and clears local cache on 403/404, and never unlocks offline', async () => {
     const storage = createMemoryStorage();
-    const mockFetch = async () =>
-      new Response(
-        JSON.stringify({
-          key: 'OTHER-KEY-9999',
-          status: 'active',
-          product_id: 'prod_other',
-          instance: { id: 'lki_other', status: 'active' },
-        }),
-        { status: 200 }
-      );
+    storage.setItem(
+      CREEM_LICENSE_STORAGE_KEY,
+      JSON.stringify({
+        key: 'F12-TAMPERED-KEY',
+        instanceId: 'fake-inst',
+        productId: 'prod_3WkdFfsJGDSqAvJFFVPof2',
+      })
+    );
 
-    const res = await activateLicenseKey('OTHER-KEY-9999', 'prod_batch_123', {
-      fetchFn: mockFetch,
-      storage,
-    });
-    expect(res.ok).toBe(false);
-    expect(res.error).toContain('different product');
-    expect(loadStoredLicense(storage)).toBeNull();
-  });
-
-  it('keeps stored license when offline/5xx, clears on 404 or inactive status', async () => {
-    const storage = createMemoryStorage();
-    // Seed valid stored license
-    await activateLicenseKey('LIVE-KEY-0001', 'prod_batch_123', {
-      fetchFn: async () =>
-        new Response(
-          JSON.stringify({
-            key: 'LIVE-KEY-0001',
-            status: 'active',
-            product_id: 'prod_batch_123',
-            instance: { id: 'lki_001', status: 'active' },
-          }),
-          { status: 200 }
-        ),
-      storage,
-    });
-
-    // Offline network error preserves local unlock
-    const offlineRes = await validateStoredLicense('prod_batch_123', {
+    // Offline failure MUST NOT grant Pro engine
+    const offlineRes = await validateStoredLicense('prod_3WkdFfsJGDSqAvJFFVPof2', {
       fetchFn: async () => {
         throw new Error('Failed to fetch');
       },
       storage,
     });
-    expect(offlineRes.ok).toBe(true);
-    expect(offlineRes.offlineKept).toBe(true);
-    expect(loadStoredLicense(storage)).not.toBeNull();
+    expect(offlineRes.ok).toBe(false);
+    expect(offlineRes.proEngine).toBeUndefined();
 
-    // 503 preserves local unlock
-    const outageRes = await validateStoredLicense('prod_batch_123', {
-      fetchFn: async (url) => {
-        expect(url).toBe(CREEM_CLIENT_VALIDATE_URL);
-        return new Response('down', { status: 503 });
-      },
+    // Server 403 rejection wipes forged localStorage key
+    const forgedRes = await validateStoredLicense('prod_3WkdFfsJGDSqAvJFFVPof2', {
+      fetchFn: async () =>
+        new Response(JSON.stringify({ ok: false, error: 'License key invalid' }), { status: 403 }),
       storage,
     });
-    expect(outageRes.ok).toBe(true);
-    expect(outageRes.offlineKept).toBe(true);
-
-    // 404 clears stored license
-    const revokedRes = await validateStoredLicense('prod_batch_123', {
-      fetchFn: async () => new Response('not found', { status: 404 }),
-      storage,
-    });
-    expect(revokedRes.ok).toBe(false);
+    expect(forgedRes.ok).toBe(false);
+    expect(forgedRes.proEngine).toBeUndefined();
     expect(loadStoredLicense(storage)).toBeNull();
 
-    // Clear helper sanity
     clearStoredLicense(storage);
     expect(loadStoredLicense(storage)).toBeNull();
+  });
+
+  it('hard-caps public planFreeBatchPreview to 3 labels with no client boolean bypass', () => {
+    const pages: ExtractedPageMeta[] = Array.from({ length: 6 }, (_, i) => ({
+      fileIndex: 0,
+      pageIndex: i,
+      fileName: 'batch.pdf',
+      pageNumber: i + 1,
+      text: `USPS TRACKING SKU: ITEM-0${i + 1}`,
+      opCount: 30,
+      sku: `ITEM-0${i + 1}`,
+      orderId: `ORD-${i + 1}`,
+      qty: 1,
+    }));
+    const summary = planFreeBatchPreview(pages, {
+      enabled: true,
+      skipBlankPages: true,
+      skipKeywords: [],
+      sortOrder: 'asc',
+      stampFooter: true,
+    });
+    expect(FREE_WEB_BATCH_CAP).toBe(3);
+    expect(summary.matchedLabelsCount).toBe(6);
+    expect(summary.exportedLabelsCount).toBe(3);
+    expect(summary.includedItems).toHaveLength(3);
+    expect(summary.isPreviewCapped).toBe(true);
   });
 });

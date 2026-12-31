@@ -41,6 +41,14 @@ export const MONETIZATION = {
     priceLabel: '¥29',
     checkoutUrl: 'https://mbd.pub/o/bread/YZaZm5xvbQ==',
   },
+  supportDonation: {
+    enabled: true,
+    name: 'PackCrop — Voluntary Project Support',
+    productId: 'prod_4bG0s9AZKcwmZxVb7di9BJ',
+    checkoutUrl: 'https://www.creem.io/product/prod_4bG0s9AZKcwmZxVb7di9BJ',
+    processorMinUsd: 1.0,
+    wallMinUsd: 0.01,
+  },
   cloudflareAnalyticsToken: '37fd3ce8176a43cb83b755cd6a594748',
   adsensePublisherId: '',
   adSlots: {
@@ -95,8 +103,18 @@ export function hasCloudflareAnalytics(): boolean {
   return Boolean(MONETIZATION.cloudflareAnalyticsToken.trim());
 }
 
-export function openCreemCheckout(url: string): void {
+export function openCreemCheckout(url: string, planKind = 'pro'): void {
   if (typeof window === 'undefined' || !url) return;
+  if (planKind !== 'donation') {
+    try {
+      window.sessionStorage.setItem(
+        'pc_pending_checkout',
+        JSON.stringify({ plan: planKind, openedAt: Date.now() })
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }
   if (/^https:\/\//.test(url)) {
     window.open(url, '_blank', 'noopener,noreferrer');
   } else {

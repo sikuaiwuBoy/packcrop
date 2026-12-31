@@ -378,6 +378,203 @@ const homeSchema = {
       </div>
 
       <GearRecommendations />
+
+      <!-- Open Community Comments & Feature Requests Board -->
+      <div id="feedback" class="mt-14 border-t border-slate-200 pt-12">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-700">
+              Open feedback &amp; feature requests
+            </span>
+            <h2 class="mt-1.5 text-lg font-bold text-slate-900">
+              Missing a preset, label size, or box dieline feature?
+            </h2>
+            <p class="mt-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-900">
+              Leave a note below (with your name or anonymously). As the independent maintainer of PackCrop, I personally read every single entry and prioritise updates around real seller workflows.
+            </p>
+
+            <form id="pc-comment-form" class="mt-4 space-y-3 text-xs">
+              <input type="text" id="pc-c-hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="pc-c-topic" class="block font-semibold text-slate-800">Topic</label>
+                  <select id="pc-c-topic" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900">
+                    <option value="feature">Feature / preset request</option>
+                    <option value="question">Question</option>
+                    <option value="bug">PDF / printer issue</option>
+                    <option value="feedback">General feedback</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pc-c-name" class="block font-semibold text-slate-800">Name or shop (optional)</label>
+                  <input id="pc-c-name" type="text" maxlength="60" placeholder="e.g. Sam · Etsy seller" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs text-slate-900" />
+                </div>
+              </div>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-600">
+                <input id="pc-c-anon" type="checkbox" class="h-3.5 w-3.5 rounded accent-orange-600" />
+                <span>Post anonymously</span>
+              </label>
+              <div>
+                <label for="pc-c-body" class="block font-semibold text-slate-800">Your message</label>
+                <textarea id="pc-c-body" rows="4" maxlength="1200" required placeholder="Tell me which carrier, marketplace preset, thermal printer, or packaging workflow you need…" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="submit" id="pc-c-submit" class="cursor-pointer rounded-lg bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800">
+                  Post note
+                </button>
+                <span class="font-mono text-[10.5px] text-slate-500">No account · links blocked</span>
+              </div>
+              <div id="pc-c-msg" class="hidden rounded-lg border px-3 py-2 text-xs"></div>
+            </form>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="text-sm font-bold text-slate-900">Published notes</h3>
+                <span id="pc-c-count" class="font-mono text-[11px] text-slate-500">Loading…</span>
+              </div>
+              <div id="pc-c-list" class="mt-4 space-y-3 text-xs"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+              <div class="text-slate-600">
+                <strong class="text-slate-900">Did PackCrop save you time or sticker sheets today?</strong> Support independent hosting with any amount (from $0.01) and optionally join the thank-you wall.
+              </div>
+              <a href="/supporters" class="shrink-0 rounded-lg border border-emerald-700 bg-white px-3.5 py-2 font-bold text-emerald-800 hover:bg-emerald-700 hover:text-white">
+                Support &amp; Thank-You Wall →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      var API_BASE = 'https://pgsweihrwdbfnzablysj.supabase.co/functions/v1';
+      var listEl = document.getElementById('pc-c-list');
+      var countEl = document.getElementById('pc-c-count');
+      var form = document.getElementById('pc-comment-form');
+      var msgEl = document.getElementById('pc-c-msg');
+      var anonEl = document.getElementById('pc-c-anon');
+      var nameEl = document.getElementById('pc-c-name');
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      if (anonEl && nameEl) {
+        anonEl.addEventListener('change', function () {
+          nameEl.disabled = anonEl.checked;
+          if (anonEl.checked) nameEl.value = '';
+        });
+      }
+
+      var currentItems = [
+        {
+          author_name: 'Maintainer · PackCrop',
+          is_maker: true,
+          topic: 'feedback',
+          body: 'Welcome to the open feedback board. Missing a marketplace crop preset, running into an unusual thermal PDF or box dieline size, or wishing for a new local workflow? Leave a note here (with your name or anonymously) — I personally read every single entry.',
+          created_at: '2026-12-31T11:45:00Z',
+        },
+      ];
+
+      function render(items) {
+        if (countEl) countEl.textContent = items.length + (items.length === 1 ? ' note' : ' notes');
+        if (!listEl) return;
+        listEl.innerHTML = items
+          .map(function (it) {
+            var d = new Date(it.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+            var badge = it.is_maker
+              ? '<span class="rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">Maintainer</span>'
+              : '';
+            return (
+              '<article class="rounded-xl border ' +
+              (it.is_maker ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60') +
+              ' p-4">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="font-bold text-slate-900">' + esc(it.author_name) + '</span>' +
+              badge +
+              '<span class="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">' + esc(it.topic) + '</span>' +
+              '</div>' +
+              '<time class="font-mono text-[10.5px] text-slate-500">' + esc(d) + '</time>' +
+              '</div>' +
+              '<p class="mt-2 whitespace-pre-line leading-relaxed text-slate-700">' + esc(it.body) + '</p>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      render(currentItems);
+
+      fetch(API_BASE + '/community-api?site=packcrop&kind=comments')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+            currentItems = data.items;
+            render(currentItems);
+          }
+        })
+        .catch(function () {});
+
+      if (form) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var bodyEl = document.getElementById('pc-c-body');
+          var topicEl = document.getElementById('pc-c-topic');
+          var hpEl = document.getElementById('pc-c-hp');
+          var btn = document.getElementById('pc-c-submit');
+          var text = bodyEl ? bodyEl.value.trim() : '';
+          if (text.length < 5) return;
+          if (btn) btn.disabled = true;
+          fetch(API_BASE + '/community-api', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              kind: 'comment',
+              site: 'packcrop',
+              locale: 'en',
+              author_name: anonEl && anonEl.checked ? '' : nameEl ? nameEl.value.trim() : '',
+              is_anonymous: Boolean(anonEl && anonEl.checked),
+              topic: topicEl ? topicEl.value : 'feedback',
+              body: text,
+              hp: hpEl ? hpEl.value : '',
+            }),
+          })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (res.ok && res.d && res.d.ok) {
+                if (res.d.item) {
+                  var makers = currentItems.filter(function (x) { return x.is_maker; });
+                  var rest = currentItems.filter(function (x) { return !x.is_maker; });
+                  currentItems = makers.concat([res.d.item], rest);
+                  render(currentItems);
+                }
+                if (bodyEl) bodyEl.value = '';
+                if (msgEl) {
+                  msgEl.className = 'rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800';
+                  msgEl.textContent = 'Thank you — your note has been published. I read every entry personally.';
+                }
+              } else if (msgEl) {
+                msgEl.className = 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800';
+                msgEl.textContent = (res.d && res.d.error) || 'Could not publish note.';
+              }
+            })
+            .catch(function () {
+              if (msgEl) {
+                msgEl.className = 'rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800';
+                msgEl.textContent = 'Network error — please try again.';
+              }
+            })
+            .finally(function () {
+              if (btn) btn.disabled = false;
+            });
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

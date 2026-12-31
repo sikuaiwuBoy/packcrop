@@ -29,10 +29,13 @@ import {
   DEFAULT_SKIP_KEYWORDS,
   extractSkuAndOrder,
   parseSkipKeywordsInput,
-  planBatchPages,
   type ExtractedPageMeta,
   type SkuSortOrder,
 } from '../lib/batchPro';
+import {
+  planFreeBatchPreview,
+  type PackCropProEngine,
+} from '../lib/freeBatchPreview';
 import {
   activateLicenseKey,
   clearStoredLicense,
@@ -98,8 +101,9 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
   const [scanningMeta, setScanningMeta] = useState<boolean>(false);
   const [metaVersion, setMetaVersion] = useState<number>(0);
 
-  // Creem client-side license state
+  // Zero-Trust Server-Verified Pro license state
   const [licenseInfo, setLicenseInfo] = useState<StoredLicense | null>(null);
+  const [proEngine, setProEngine] = useState<PackCropProEngine | null>(null);
   const [showLicenseDrawer, setShowLicenseDrawer] = useState<boolean>(false);
   const [licenseKeyInput, setLicenseKeyInput] = useState<string>('');
   const [licenseBusy, setLicenseBusy] = useState<boolean>(false);
@@ -115,7 +119,13 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
   const pdfDocRef = useRef<unknown>(null);
   const pageMetaCacheRef = useRef<Map<string, ExtractedPageMeta[]>>(new Map());
 
-  const isProUnlocked = Boolean(licenseInfo);
+  const isProUnlocked = Boolean(proEngine);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.__PC_PRO_ACTIVE = isProUnlocked;
+    }
+  }, [isProUnlocked]);
   const primaryFile = files[0] ?? null;
   const totalInputPages = useMemo(
     () => files.reduce((sum, f) => sum + f.pageCount, 0),
@@ -130,16 +140,18 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
     return pdfjs;
   }, []);
 
-  // Silently re-validate any stored Creem license key on mount (offline tolerant)
+  // Zero-Trust startup validation via Frankfurt license-gate (never unlocks from localStorage alone)
   useEffect(() => {
     let active = true;
     const check = async () => {
       const res = await validateStoredLicense(MONETIZATION.batchPro.productId);
       if (!active) return;
-      if (res.ok && res.license) {
+      if (res.ok && res.license && res.proEngine) {
         setLicenseInfo(res.license);
+        setProEngine(res.proEngine);
       } else {
         setLicenseInfo(null);
+        setProEngine(null);
       }
     };
     void check();
@@ -230,10 +242,8 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
       }
     });
     if (allPages.length === 0) return null;
-    return planBatchPages(allPages, {
+    const batchOpts = {
       enabled: true,
-      isProUnlocked,
-      freePreviewLimit: MONETIZATION.batchPro.freePreviewLimit,
       skipBlankPages,
       skipKeywords: parseSkipKeywordsInput(skipKeywordsInput),
       preserveCarrierLabelPages: true,
@@ -241,13 +251,16 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
       stampFooter,
       stampPrefix,
       customSkuRegex,
-    });
+    };
+    return proEngine
+      ? proEngine.planUnlimitedBatchPages(allPages, batchOpts)
+      : planFreeBatchPreview(allPages, batchOpts);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     batchProEnabled,
     files,
     metaVersion,
-    isProUnlocked,
+    proEngine,
     skipBlankPages,
     skipKeywordsInput,
     sortOrder,
@@ -426,12 +439,13 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
     setLicenseFeedback(null);
     const res = await activateLicenseKey(licenseKeyInput, MONETIZATION.batchPro.productId);
     setLicenseBusy(false);
-    if (res.ok && res.license) {
+    if (res.ok && res.license && res.proEngine) {
       setLicenseInfo(res.license);
+      setProEngine(res.proEngine);
       setLicenseKeyInput('');
       setLicenseFeedback({
         type: 'ok',
-        text: 'Batch Pro unlocked on this device. Works offline!',
+        text: 'Batch Pro verified via Frankfurt EU server & unlocked in local RAM (zero PDFs uploaded).',
       });
     } else {
       setLicenseFeedback({
@@ -444,6 +458,7 @@ export default function LabelCropperApp({ initialPresetSlug }: Props) {
   const handleDeactivateLocal = () => {
     clearStoredLicense();
     setLicenseInfo(null);
+    setProEngine(null);
     setLicenseFeedback({
       type: 'ok',
       text: 'Removed license from this browser.',

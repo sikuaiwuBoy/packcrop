@@ -16,16 +16,19 @@ import {
 import {
   SAMPLE_XRECHNUNG_XML,
   SAMPLE_ZUGFERD_XML,
-  buildBatchLineItemsCsv,
-  buildBatchSummaryCsv,
   processInvoiceBytes,
   validateInvoiceXml,
   type EInvoiceResult,
 } from '../lib/euEinvoice';
 import {
+  buildFreeSingleEinvoiceJson,
+  buildFreeSingleEinvoiceLinesCsv,
+  buildFreeSingleEinvoiceSummaryCsv,
+  type PackCropProEngine,
+} from '../lib/freeBatchPreview';
+import {
   activateLicenseKey,
   clearStoredLicense,
-  loadStoredLicense,
   validateStoredLicense,
   type StoredLicense,
 } from '../lib/creemLicense';
@@ -86,8 +89,9 @@ export default function EuEinvoiceApp() {
   const [statusMsg, setStatusMsg] = useState<string>('');
   const [cappedCount, setCappedCount] = useState<number>(0);
 
-  // Batch Pro license state (shared key with /crop!)
+  // Zero-Trust Server-Verified Pro license state (shared key with /crop & /box-dieline)
   const [license, setLicense] = useState<StoredLicense | null>(null);
+  const [proEngine, setProEngine] = useState<PackCropProEngine | null>(null);
   const [showKeyDrawer, setShowKeyDrawer] = useState(false);
   const [keyInput, setKeyInput] = useState('');
   const [keyBusy, setKeyBusy] = useState(false);
@@ -96,21 +100,30 @@ export default function EuEinvoiceApp() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const stored = loadStoredLicense();
-    if (stored) {
-      setLicense(stored);
-      validateStoredLicense(MONETIZATION.batchPro.productId).then((check) => {
-        if (check.ok && check.license) {
-          setLicense(check.license);
-        } else if (!check.ok) {
-          setLicense(null);
-        }
-      });
-    }
-  }, []);
+  const isPro = Boolean(proEngine);
 
-  const isPro = Boolean(license);
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.__PC_PRO_ACTIVE = isPro;
+    }
+  }, [isPro]);
+
+  useEffect(() => {
+    let active = true;
+    void validateStoredLicense(MONETIZATION.batchPro.productId).then((check) => {
+      if (!active) return;
+      if (check.ok && check.license && check.proEngine) {
+        setLicense(check.license);
+        setProEngine(check.proEngine);
+      } else {
+        setLicense(null);
+        setProEngine(null);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const selected = results[selectedIdx] ?? results[0] ?? null;
 
@@ -243,11 +256,12 @@ export default function EuEinvoiceApp() {
     setKeyNotice('');
     try {
       const check = await activateLicenseKey(keyInput, MONETIZATION.batchPro.productId);
-      if (check.ok && check.license) {
+      if (check.ok && check.license && check.proEngine) {
         setLicense(check.license);
+        setProEngine(check.proEngine);
         setKeyInput('');
         setCappedCount(0);
-        setKeyNotice('Batch Pro activated! Unlimited batch validation & combined CSV exports unlocked (shared with /crop).');
+        setKeyNotice('Batch Pro verified & unlocked! Unlimited batch validation & combined CSV exports active.');
       } else {
         setKeyError(check.error || 'Activation failed.');
       }
@@ -259,6 +273,7 @@ export default function EuEinvoiceApp() {
   const handleDeactivateKey = () => {
     clearStoredLicense();
     setLicense(null);
+    setProEngine(null);
     setKeyNotice('License removed from this browser.');
   };
 
@@ -270,27 +285,36 @@ export default function EuEinvoiceApp() {
   };
 
   const handleExportBatchSummary = () => {
-    if (!isPro && results.length > 1) {
+    if (!proEngine && results.length > 1) {
       setShowKeyDrawer(true);
       return;
     }
-    downloadBlob(buildBatchSummaryCsv(results), 'einvoice-audit-summary.csv', 'text/csv;charset=utf-8');
+    const csv = proEngine
+      ? proEngine.exportEinvoiceSummaryCsv(results)
+      : buildFreeSingleEinvoiceSummaryCsv(results);
+    downloadBlob(csv, 'einvoice-audit-summary.csv', 'text/csv;charset=utf-8');
   };
 
   const handleExportBatchLines = () => {
-    if (!isPro && results.length > 1) {
+    if (!proEngine && results.length > 1) {
       setShowKeyDrawer(true);
       return;
     }
-    downloadBlob(buildBatchLineItemsCsv(results), 'einvoice-line-items.csv', 'text/csv;charset=utf-8');
+    const csv = proEngine
+      ? proEngine.exportEinvoiceLineItemsCsv(results)
+      : buildFreeSingleEinvoiceLinesCsv(results);
+    downloadBlob(csv, 'einvoice-line-items.csv', 'text/csv;charset=utf-8');
   };
 
   const handleExportBatchJson = () => {
-    if (!isPro && results.length > 1) {
+    if (!proEngine && results.length > 1) {
       setShowKeyDrawer(true);
       return;
     }
-    downloadBlob(JSON.stringify(results, null, 2), 'einvoice-audit-report.json', 'application/json;charset=utf-8');
+    const json = proEngine
+      ? proEngine.exportEinvoiceJson(results)
+      : buildFreeSingleEinvoiceJson(results);
+    downloadBlob(json, 'einvoice-audit-report.json', 'application/json;charset=utf-8');
   };
 
   return (
